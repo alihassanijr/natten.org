@@ -708,8 +708,8 @@ Just refer to our website, <a href="https://www.shi-labs.com/natten/">shi-labs.c
 select your PyTorch version and backend (CUDA + version or CPU),
 copy-paste the command and install in seconds (subject to your network bandwidth :D )!</p>
 <p>For example, if you're on PyTorch 2.2 with CUDA, and it was tagged with <code>cu121</code>, the command would look like:</p>
-<pre><code class="language-bash">pip3 install natten==0.15.1+torch220cu121 -f https://shi-labs.com/natten/wheels/
-</code></pre>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>pip3<span class="w"> </span>install<span class="w"> </span><span class="nv">natten</span><span class="o">==</span><span class="m">0</span>.15.1+torch220cu121<span class="w"> </span>-f<span class="w"> </span>https://shi-labs.com/natten/wheels/
+</span></code></pre></div>
 <h3 id="mac">Mac</h3>
 <p>NATTEN can be installed via PyPI, but we're not able to build Mac wheels at this time.</p>
 <p>You can simply do <code>pip3 install natten</code>, and the CPU build will be compiled and installed.</p>
@@ -724,69 +724,69 @@ If you're using WSL, please follow the same steps as building for Linux below.</
 <p>In order to build from source, please make sure that you have your preferred PyTorch build installed,
 since the NATTEN setup script depends heavily on PyTorch.
 Once set up, simply clone and build:</p>
-<pre><code class="language-bash">git clone --recursive https://github.com/SHI-Labs/NATTEN
-cd NATTEN
-
-pip install -r requirements.txt
-
-make
-</code></pre>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/SHI-Labs/NATTEN
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="nb">cd</span><span class="w"> </span>NATTEN
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>make
+</span></code></pre></div>
 <p>NOTE: NATTEN will use the PyTorch API to detect your GPU architecture (if you have an NVIDIA GPU with CUDA set up).
-If you want to specify your architecture(s) manually:</p>
-<pre><code class="language-bash"># Build targeting SM89 (Ada Lovelace)
-make CUDA_ARCH=&quot;8.9&quot;
-
-# Build targeting SM90 (Hopper)
-make CUDA_ARCH=&quot;9.0&quot;
-</code></pre>
+If you want to specify your architecture(s) manually:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1"># Build targeting SM89 (Ada Lovelace)</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>make<span class="w"> </span><span class="nv">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.9&quot;</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># Build targeting SM90 (Hopper)</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>make<span class="w"> </span><span class="nv">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;9.0&quot;</span>
+</span></code></pre></div></p>
 <p>It will by default attempt to use 1/4th of the number of processor threads on your system, but if you can, we recommend using
 up to 64 in order to maximize parallelization.
-You can do so by passing in the following arguments:</p>
-<pre><code class="language-bash"># Build with 64 workers
-make WORKERS=64
-</code></pre>
-<p>It is highly recommended to run all unit tests when you build from source:</p>
-<pre><code class="language-bash">make test
-</code></pre>
+You can do so by passing in the following arguments:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="c1"># Build with 64 workers</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>make<span class="w"> </span><span class="nv">WORKERS</span><span class="o">=</span><span class="m">64</span>
+</span></code></pre></div></p>
+<p>It is highly recommended to run all unit tests when you build from source:
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>make<span class="w"> </span><span class="nb">test</span>
+</span></code></pre></div></p>
 <h4 id="build-with-msvc">Build with MSVC</h4>
 <p><strong>NOTE: Windows builds are experimental and not regularly tested.</strong></p>
 <p>First clone NATTEN, and make sure to fetch all submodules. If you're cloning with Visual Studio,
 it might clone submodules by default. If you're using a command line tool like git bash (MinGW) or WSL,
 it should be the same as linux:</p>
-<pre><code class="language-bash">git clone --recursive https://github.com/SHI-Labs/NATTEN
-</code></pre>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/SHI-Labs/NATTEN
+</span></code></pre></div>
 <p>If you've already cloned, you can manually fetch submodules:</p>
-<pre><code class="language-bash">git submodule update --init --recursive
-</code></pre>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>git<span class="w"> </span>submodule<span class="w"> </span>update<span class="w"> </span>--init<span class="w"> </span>--recursive
+</span></code></pre></div>
 <p>To build with MSVC, please open the "Native Tools Command Prompt for Visual Studio".
 The exact name may depend on your version of Windows, Visual Studio, and cpu architecture (in our case it was 
 "x64 Native Tools Command Prompt for VS".)</p>
 <p>Once in the command prompt, make sure your correct Python environment is in the system path. If you're using anaconda, you
 should be able to do <code>conda activate $YOUR_ENV_NAME</code>.</p>
 <p>Then simply confirm you have PyTorch installed, and use our Windows batch script to build:</p>
-<pre><code>WindowsBuilder.bat install 
-
-# Build with 8 parallel workers
-WindowsBuilder.bat install WORKERS=8
-
-# Build targeting SM89 (Ada Lovelace)
-WindowsBuilder.bat install CUDA_ARCH=8.9
-</code></pre>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>WindowsBuilder.bat install 
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a># Build with 8 parallel workers
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>WindowsBuilder.bat install WORKERS=8
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a># Build targeting SM89 (Ada Lovelace)
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>WindowsBuilder.bat install CUDA_ARCH=8.9
+</span></code></pre></div>
 <p>Note that depending on how many workers you end up using, build time may vary, and the MSVC compiler tends to throw plenty of
 warnings at you, but as long as it does not fail and give you back the command prompt, just let it keep building.</p>
-<p>Once it's done building, it is highly recommended to run the unit tests to make sure everything went as expected:</p>
-<pre><code>WindowsBuilder.bat test
-</code></pre>
+<p>Once it's done building, it is highly recommended to run the unit tests to make sure everything went as expected:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>WindowsBuilder.bat test
+</span></code></pre></div></p>
 <h5 id="pytorch-issue-nvtoolsext-not-found">PyTorch issue: nvToolsExt not found</h5>
 <p>Windows users may come across this issue when building NATTEN from source with CUDA 12.0 and newer.
 The build process fails with an error indicating "nvtoolsext" cannot be found on your system.
 This is because nvtoolsext binaries are no longer part of the CUDA toolkit for Windows starting CUDA 12.0, but the PyTorch
 cmake still looks for it (as of torch==2.2.1).</p>
-<p>The only workaround is to modify the following files:</p>
-<pre><code>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Torch\TorchConfig.cmake
-$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\Caffe2Targets.cmake
-$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\public\cuda.cmake
-</code></pre>
+<p>The only workaround is to modify the following files:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Torch\TorchConfig.cmake
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\Caffe2Targets.cmake
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\public\cuda.cmake
+</span></code></pre></div></p>
 <p>find all mentions of nvtoolsext (or nvToolsExt), and comment them out, to get past it.</p>
 <p>More information on the issue: <a href="https://github.com/pytorch/pytorch/pull/116926">pytorch/pytorch#116926</a></p>
 <h3 id="ngc-docker-images">NGC docker images</h3>
@@ -794,10 +794,10 @@ $PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\public\cuda.
 NVIDIA's <a href="https://catalog.ngc.nvidia.com/orgs/nvidia/containers/pytorch">NGC container images</a>.</p>
 <p>If you're building NATTEN within a <code>Dockerfile</code>, be sure to specify the <code>CUDA_ARCH</code> and
 <code>WITH_CUDA</code> flags to make:</p>
-<pre><code class="language-dockerfile">RUN make \
-  WITH_CUDA=1 \
-  CUDA_ARCH=&quot;8.0;8.6&quot;
-</code></pre>
+<div class="language-dockerfile highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="k">RUN</span><span class="w"> </span>make<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">  </span><span class="nv">WITH_CUDA</span><span class="o">=</span><span class="m">1</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">  </span><span class="nv">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.0;8.6&quot;</span>
+</span></code></pre></div>
 <p>For a minimal example you can refer to <a href="../dev/docker">dev/docker</a>.</p>
 <p>Note that our PyPI wheels are only compatible with PyPI releases of PyTorch, which means you will have to build NATTEN
 from source if you built PyTorch from source (assuming you're on linux.)</p>
@@ -838,11 +838,11 @@ from source if you built PyTorch from source (assuming you're on linux.)</p>
 <p>It depends on 1. whether you have an NVIDIA GPU, 2. whether it's SM50 or later. We'll trust users with figuring out 1. As
   for 2, you can either look up your GPU model and check the architecture or compute capability. Additionally, if you have
   PyTorch set up, you can run the following:
-  <code>python3
-  import torch
-  major, minor = torch.cuda.get_device_capability(device_index)
-  sm = major * 10 + minor
-  print(sm)</code>
+  <div class="language-python3 highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="n">major</span><span class="p">,</span> <span class="n">minor</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">get_device_capability</span><span class="p">(</span><span class="n">device_index</span><span class="p">)</span>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">sm</span> <span class="o">=</span> <span class="n">major</span> <span class="o">*</span> <span class="mi">10</span> <span class="o">+</span> <span class="n">minor</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a><span class="nb">print</span><span class="p">(</span><span class="n">sm</span><span class="p">)</span>
+</span></code></pre></div>
   If the number you see is equal to or greater than 50, you can use Fused Neighborhood Attention kernels with both FP16 and
   FP32 data types. If it's 80 or above, you can also do BF16.</p>
 </li>

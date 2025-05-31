@@ -595,33 +595,33 @@
 <p>This page describes the package's user-facing modules and operations in PyTorch.</p>
 <h3 id="modules">Modules</h3>
 <p>Using our modules are recommended if you intend to plug Neighborhood Attention into your existing architecture.
-Simply import <code>NeighborhoodAttention1D</code>, <code>NeighborhoodAttention2D</code>, or <code>NeighborhoodAttention3D</code> from <code>natten</code>:</p>
-<pre><code class="language-python">from natten import NeighborhoodAttention1D
-from natten import NeighborhoodAttention2D
-from natten import NeighborhoodAttention3D
-
-na1d = NeighborhoodAttention1D(dim=128, num_heads=4, kernel_size=7, dilation=2, is_causal=True)
-na2d = NeighborhoodAttention2D(dim=128, num_heads=4, kernel_size=7, dilation=2)
-na3d = NeighborhoodAttention3D(dim=128, num_heads=4, kernel_size=7, dilation=2)
-</code></pre>
-<p>You can also pass in tuples for <code>kernel_size</code>, <code>dilation</code>, and <code>is_causal</code>:</p>
-<pre><code class="language-python">na3d_video = NeighborhoodAttention3D(
-  dim=128,
-  kernel_size=(7, 9, 9),
-  dilation=(1, 1, 1),
-  is_causal=(True, False, False),
-  num_heads=4)
-</code></pre>
+Simply import <code>NeighborhoodAttention1D</code>, <code>NeighborhoodAttention2D</code>, or <code>NeighborhoodAttention3D</code> from <code>natten</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborhoodAttention1D</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborhoodAttention2D</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborhoodAttention3D</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">na1d</span> <span class="o">=</span> <span class="n">NeighborhoodAttention1D</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">num_heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">is_causal</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">na2d</span> <span class="o">=</span> <span class="n">NeighborhoodAttention2D</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">num_heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">na3d</span> <span class="o">=</span> <span class="n">NeighborhoodAttention3D</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">num_heads</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+</span></code></pre></div></p>
+<p>You can also pass in tuples for <code>kernel_size</code>, <code>dilation</code>, and <code>is_causal</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">na3d_video</span> <span class="o">=</span> <span class="n">NeighborhoodAttention3D</span><span class="p">(</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>  <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>  <span class="n">dilation</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>  <span class="n">is_causal</span><span class="o">=</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>  <span class="n">num_heads</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</span></code></pre></div></p>
 <p>Relative positional biases (RPB) is available in all modules as long as causal masking
-is not enabled:</p>
-<pre><code class="language-python">na3d_with_bias = NeighborhoodAttention3D(
-  dim=128,
-  kernel_size=(7, 9, 9),
-  dilation=(1, 1, 1),
-  is_causal=False,
-  rel_pos_bias=True,
-  num_heads=4)
-</code></pre>
+is not enabled:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">na3d_with_bias</span> <span class="o">=</span> <span class="n">NeighborhoodAttention3D</span><span class="p">(</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>  <span class="n">dim</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a>  <span class="n">dilation</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a>  <span class="n">is_causal</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a>  <span class="n">rel_pos_bias</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>  <span class="n">num_heads</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span>
+</span></code></pre></div></p>
 <p>Modules expect inputs of shape <code>[batch_size, *, dim]</code>:</p>
 <ul>
 <li>NeighborhoodAttention1D: <code>[batch_size, sequence_length, dim]</code></li>
@@ -636,14 +636,14 @@ you're dealing with large problem sizes.</p>
 <p>Note that this feature is very new, and unlike the previous BMM-style implementations, offers a number
 of different settings, which you may want to adjust to your use case.</p>
 <p>To force NATTEN torch modules (<code>NeighborhoodAttention1D</code>, <code>NeighborhoodAttention2D</code>, and <code>NeighborhoodAttention3D</code>) to use FNA:</p>
-<pre><code class="language-python">from natten import use_fused_na
-
-use_fused_na()
-# Modules will start using fused neighborhood attention
-
-use_fused_na(False)
-# Go back to BMM-style (default)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">use_fused_na</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="n">use_fused_na</span><span class="p">()</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="c1"># Modules will start using fused neighborhood attention</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="n">use_fused_na</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="c1"># Go back to BMM-style (default)</span>
+</span></code></pre></div>
 <p>We highly recommend referring to <a href="fna/fna-quickstart.md">FNA quick start</a> or 
 the <a href="fna/fused-vs-unfused.md">fused vs unfused NA</a> guide before
 starting to use FNA, since the interface, memory layout, and feature set can differ from
@@ -665,29 +665,29 @@ different kernel configurations, which can affect your reproducibility.</p>
 <p>NOTE: auto-tuner cannot be used when
 <a href="https://pytorch.org/docs/stable/generated/torch.use_deterministic_algorithms.html">PyTorch's deterministic mode</a>
 is enabled.</p>
-<pre><code class="language-python">from natten import (
-  use_fused_na,
-  use_autotuner,
-  disable_autotuner,
-)
-
-use_fused_na(True)
-# FNA runs according to the default configuration for
-# every problem size.
-
-use_autotuner(forward_pass=True, backward_pass=False)
-# FNA optimizes the configuration according
-# to problem size. Enable for forward pass,
-# disable for backward pass.
-
-use_fused_na(False)
-# Disable Fused NA (default)
-
-disable_autotuner()
-# Disable auto-tuner
-# Or alternatively:
-# use_autotuner(False, False)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>  <span class="n">use_fused_na</span><span class="p">,</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>  <span class="n">use_autotuner</span><span class="p">,</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>  <span class="n">disable_autotuner</span><span class="p">,</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="p">)</span>
+</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="n">use_fused_na</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="c1"># FNA runs according to the default configuration for</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="c1"># every problem size.</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>
+</span><span id="__span-4-11"><a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a><span class="n">use_autotuner</span><span class="p">(</span><span class="n">forward_pass</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">backward_pass</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-4-12"><a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a><span class="c1"># FNA optimizes the configuration according</span>
+</span><span id="__span-4-13"><a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a><span class="c1"># to problem size. Enable for forward pass,</span>
+</span><span id="__span-4-14"><a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a><span class="c1"># disable for backward pass.</span>
+</span><span id="__span-4-15"><a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>
+</span><span id="__span-4-16"><a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a><span class="n">use_fused_na</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-4-17"><a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a><span class="c1"># Disable Fused NA (default)</span>
+</span><span id="__span-4-18"><a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>
+</span><span id="__span-4-19"><a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a><span class="n">disable_autotuner</span><span class="p">()</span>
+</span><span id="__span-4-20"><a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a><span class="c1"># Disable auto-tuner</span>
+</span><span id="__span-4-21"><a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a><span class="c1"># Or alternatively:</span>
+</span><span id="__span-4-22"><a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a><span class="c1"># use_autotuner(False, False)</span>
+</span></code></pre></div>
 <p>For more information, refer to <a href="fna/autotuner.md">autotuner guide</a>.</p>
 <h4 id="memory-usage-in-fna">Memory usage in FNA</h4>
 <p>Training with Fused Neighborhood Attention can be accelerated at the expense of using more global memory by changing
@@ -696,50 +696,50 @@ you can consider this option.</p>
 <p>KV parallelism is enabled by default, but it makes the backward pass non-deterministic, which means that it can't be used with
 <a href="https://pytorch.org/docs/stable/generated/torch.use_deterministic_algorithms.html">PyTorch's deterministic mode</a>.</p>
 <p>To disable/re-enable this feature:</p>
-<pre><code class="language-python">from natten import (
-  use_kv_parallelism_in_fused_na,
-  is_kv_parallelism_in_fused_na_enabled
-)
-
-use_kv_parallelism_in_fused_na(True)
-# Enables using KV parallelism
-
-use_kv_parallelism_in_fused_na(False)
-# Go back to no KV parallelism (default)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>  <span class="n">use_kv_parallelism_in_fused_na</span><span class="p">,</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>  <span class="n">is_kv_parallelism_in_fused_na_enabled</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="p">)</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="n">use_kv_parallelism_in_fused_na</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="c1"># Enables using KV parallelism</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="n">use_kv_parallelism_in_fused_na</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="c1"># Go back to no KV parallelism (default)</span>
+</span></code></pre></div>
 <p>If you're limited by memory capacity, but would still like to use KV parallelism, you can try adjusting
 NATTEN's memory preference settings:</p>
-<pre><code class="language-python">from natten import set_memory_usage_preference
-
-set_memory_usage_preference(&quot;strict&quot;)
-# Strict: limits KV parallelism more than default.
-
-set_memory_usage_preference(&quot;unrestricted&quot;)
-# Unrestricted: no limit on KV parallelism other than
-# maximum grid size.
-
-set_memory_usage_preference(&quot;default&quot;)
-# Default: limits KV parallelism, but not as aggressively
-# as strict.
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_memory_usage_preference</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">set_memory_usage_preference</span><span class="p">(</span><span class="s2">&quot;strict&quot;</span><span class="p">)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="c1"># Strict: limits KV parallelism more than default.</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="n">set_memory_usage_preference</span><span class="p">(</span><span class="s2">&quot;unrestricted&quot;</span><span class="p">)</span>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="c1"># Unrestricted: no limit on KV parallelism other than</span>
+</span><span id="__span-6-8"><a id="__codelineno-6-8" name="__codelineno-6-8" href="#__codelineno-6-8"></a><span class="c1"># maximum grid size.</span>
+</span><span id="__span-6-9"><a id="__codelineno-6-9" name="__codelineno-6-9" href="#__codelineno-6-9"></a>
+</span><span id="__span-6-10"><a id="__codelineno-6-10" name="__codelineno-6-10" href="#__codelineno-6-10"></a><span class="n">set_memory_usage_preference</span><span class="p">(</span><span class="s2">&quot;default&quot;</span><span class="p">)</span>
+</span><span id="__span-6-11"><a id="__codelineno-6-11" name="__codelineno-6-11" href="#__codelineno-6-11"></a><span class="c1"># Default: limits KV parallelism, but not as aggressively</span>
+</span><span id="__span-6-12"><a id="__codelineno-6-12" name="__codelineno-6-12" href="#__codelineno-6-12"></a><span class="c1"># as strict.</span>
+</span></code></pre></div>
 <p>Future versions may offer more fine-grained control over this.</p>
 <p>For more information, refer to <a href="fna/kv-parallelism.md">KV parallelism</a>.</p>
 <h4 id="using-flexattention-backend">Using FlexAttention Backend</h4>
 <p>NATTEN also supports using <a href="https://pytorch.org/blog/flexattention/">FlexAttention</a> as a backend
 for FNA, which can be enabled as follows:</p>
-<pre><code class="language-python">from natten import use_flex_attention
-
-use_flex_attention()
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">use_flex_attention</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">use_flex_attention</span><span class="p">()</span>
+</span></code></pre></div>
 <p>or directly via <code>use_fused_na</code>:</p>
-<pre><code class="language-python">from natten import use_fused_na
-
-use_fused_na(True, use_flex_attention=True)
-# FNA runs with Flex Attention.
-
-use_fused_na(False)
-# Disable Fused NA (default)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">use_fused_na</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">use_fused_na</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">use_flex_attention</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="c1"># FNA runs with Flex Attention.</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="n">use_fused_na</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-8-7"><a id="__codelineno-8-7" name="__codelineno-8-7" href="#__codelineno-8-7"></a><span class="c1"># Disable Fused NA (default)</span>
+</span></code></pre></div>
 <p>FlexAttention can potentially bring speedups to your application on newer hardware architectures
 until we create specialized kernels for them. FlexAttention can also speed up certain problem sizes
 in 2D/3D NA, when the software predication overhead undoes the FLOP savings (refer to the FNA paper
@@ -761,190 +761,190 @@ All unfused operations support:
 * Relative positional biases (RPB)
   * RPB is not implemented for causal neighborhood attention
   * RPB is not supported in forward-mode autodiff</p>
-<p>1-D example (with causal masking):</p>
-<pre><code class="language-python">from natten.functional import na1d_qk, na1d_av
-
-attn_1d = na1d_qk(
-  query_1d, key_1d,
-  kernel_size=7, dilation=4, is_casual=True,
-)
-attn_1d = attn_1d.softmax(dim=-1)
-output_1d = na1d_av(
-  attn_1d, value_1d,
-  kernel_size=7, dilation=4, is_casual=True,
-)
-</code></pre>
-<p>2-D example (with RPB):</p>
-<pre><code class="language-python">from natten.functional import na2d_qk, na2d_av
-
-attn_2d = na2d_qk(
-  query_2d, key_2d,
-  rpb=rpb_2d,
-  kernel_size=7, dilation=4,
-)
-attn_2d = attn_2d.softmax(dim=-1)
-output_2d = na2d_av(
-  attn_2d, value_2d,
-  kernel_size=7, dilation=4,
-)
-</code></pre>
-<p>3-D example (with varying parameters):</p>
-<pre><code class="language-python">from natten.functional import na3d_qk, na3d_av
-
-attn_3d = na3d_qk(
-  query_3d, key_3d,
-  kernel_size=(7, 9, 9),
-  dilation=(1, 1, 1),
-  is_causal=(True, False, False),
-)
-attn_3d = attn_3d.softmax(dim=-1)
-output_3d = na3d_av(
-  attn_3d, value_3d,
-  kernel_size=(7, 9, 9),
-  dilation=(1, 1, 1),
-  is_causal=(True, False, False),
-)
-</code></pre>
+<p>1-D example (with causal masking):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">na1d_qk</span><span class="p">,</span> <span class="n">na1d_av</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">attn_1d</span> <span class="o">=</span> <span class="n">na1d_qk</span><span class="p">(</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>  <span class="n">query_1d</span><span class="p">,</span> <span class="n">key_1d</span><span class="p">,</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">is_casual</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="p">)</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">attn_1d</span> <span class="o">=</span> <span class="n">attn_1d</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a><span class="n">output_1d</span> <span class="o">=</span> <span class="n">na1d_av</span><span class="p">(</span>
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>  <span class="n">attn_1d</span><span class="p">,</span> <span class="n">value_1d</span><span class="p">,</span>
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">is_casual</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="p">)</span>
+</span></code></pre></div></p>
+<p>2-D example (with RPB):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">na2d_qk</span><span class="p">,</span> <span class="n">na2d_av</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">attn_2d</span> <span class="o">=</span> <span class="n">na2d_qk</span><span class="p">(</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>  <span class="n">query_2d</span><span class="p">,</span> <span class="n">key_2d</span><span class="p">,</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a>  <span class="n">rpb</span><span class="o">=</span><span class="n">rpb_2d</span><span class="p">,</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="p">)</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a><span class="n">attn_2d</span> <span class="o">=</span> <span class="n">attn_2d</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="n">output_2d</span> <span class="o">=</span> <span class="n">na2d_av</span><span class="p">(</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a>  <span class="n">attn_2d</span><span class="p">,</span> <span class="n">value_2d</span><span class="p">,</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="p">)</span>
+</span></code></pre></div></p>
+<p>3-D example (with varying parameters):
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">na3d_qk</span><span class="p">,</span> <span class="n">na3d_av</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="n">attn_3d</span> <span class="o">=</span> <span class="n">na3d_qk</span><span class="p">(</span>
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>  <span class="n">query_3d</span><span class="p">,</span> <span class="n">key_3d</span><span class="p">,</span>
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span>
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>  <span class="n">dilation</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>  <span class="n">is_causal</span><span class="o">=</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+</span><span id="__span-11-8"><a id="__codelineno-11-8" name="__codelineno-11-8" href="#__codelineno-11-8"></a><span class="p">)</span>
+</span><span id="__span-11-9"><a id="__codelineno-11-9" name="__codelineno-11-9" href="#__codelineno-11-9"></a><span class="n">attn_3d</span> <span class="o">=</span> <span class="n">attn_3d</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-11-10"><a id="__codelineno-11-10" name="__codelineno-11-10" href="#__codelineno-11-10"></a><span class="n">output_3d</span> <span class="o">=</span> <span class="n">na3d_av</span><span class="p">(</span>
+</span><span id="__span-11-11"><a id="__codelineno-11-11" name="__codelineno-11-11" href="#__codelineno-11-11"></a>  <span class="n">attn_3d</span><span class="p">,</span> <span class="n">value_3d</span><span class="p">,</span>
+</span><span id="__span-11-12"><a id="__codelineno-11-12" name="__codelineno-11-12" href="#__codelineno-11-12"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span>
+</span><span id="__span-11-13"><a id="__codelineno-11-13" name="__codelineno-11-13" href="#__codelineno-11-13"></a>  <span class="n">dilation</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+</span><span id="__span-11-14"><a id="__codelineno-11-14" name="__codelineno-11-14" href="#__codelineno-11-14"></a>  <span class="n">is_causal</span><span class="o">=</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+</span><span id="__span-11-15"><a id="__codelineno-11-15" name="__codelineno-11-15" href="#__codelineno-11-15"></a><span class="p">)</span>
+</span></code></pre></div></p>
 <h4 id="fused-neighborhood-attention">Fused neighborhood attention</h4>
 <p>These ops are a very recent addition, and their behavior and signatures may change in the future.</p>
-<pre><code class="language-python">from natten.functional import na1d, na2d, na3d
-
-output_1d = na1d(
-  query_1d, key_1d, value_1d,
-  kernel_size=7, stride=1, dilation=4, is_casual=True
-)
-output_2d = na2d(
-  query_2d, key_2d, value_2d,
-  kernel_size=7, stride=1, dilation=4, is_casual=False
-)
-output_3d = na3d(
-  query_3d, key_3d, value_3d,
-  kernel_size=7, stride=1, dilation=4, is_casual=False
-)
-</code></pre>
-<p>Similarly to modules, you can tuples for <code>kernel_size</code>, <code>dilation</code>, and <code>is_causal</code>:</p>
-<pre><code class="language-python">output_2d = na2d(
-  query_2d, key_2d, value_2d,
-  kernel_size=(7, 3), stride=(1, 1), dilation=(1, 3), is_casual=(False, False)
-)
-output_3d = na3d(
-  query_3d, key_3d, value_3d,
-  kernel_size=(7, 3, 5), stride(1, 2, 2), dilation=(1, 1, 1), is_casual=(True, False, False)
-)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">na1d</span><span class="p">,</span> <span class="n">na2d</span><span class="p">,</span> <span class="n">na3d</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">output_1d</span> <span class="o">=</span> <span class="n">na1d</span><span class="p">(</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>  <span class="n">query_1d</span><span class="p">,</span> <span class="n">key_1d</span><span class="p">,</span> <span class="n">value_1d</span><span class="p">,</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">is_casual</span><span class="o">=</span><span class="kc">True</span>
+</span><span id="__span-12-6"><a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a><span class="p">)</span>
+</span><span id="__span-12-7"><a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="n">output_2d</span> <span class="o">=</span> <span class="n">na2d</span><span class="p">(</span>
+</span><span id="__span-12-8"><a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a>  <span class="n">query_2d</span><span class="p">,</span> <span class="n">key_2d</span><span class="p">,</span> <span class="n">value_2d</span><span class="p">,</span>
+</span><span id="__span-12-9"><a id="__codelineno-12-9" name="__codelineno-12-9" href="#__codelineno-12-9"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">is_casual</span><span class="o">=</span><span class="kc">False</span>
+</span><span id="__span-12-10"><a id="__codelineno-12-10" name="__codelineno-12-10" href="#__codelineno-12-10"></a><span class="p">)</span>
+</span><span id="__span-12-11"><a id="__codelineno-12-11" name="__codelineno-12-11" href="#__codelineno-12-11"></a><span class="n">output_3d</span> <span class="o">=</span> <span class="n">na3d</span><span class="p">(</span>
+</span><span id="__span-12-12"><a id="__codelineno-12-12" name="__codelineno-12-12" href="#__codelineno-12-12"></a>  <span class="n">query_3d</span><span class="p">,</span> <span class="n">key_3d</span><span class="p">,</span> <span class="n">value_3d</span><span class="p">,</span>
+</span><span id="__span-12-13"><a id="__codelineno-12-13" name="__codelineno-12-13" href="#__codelineno-12-13"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span> <span class="n">stride</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">is_casual</span><span class="o">=</span><span class="kc">False</span>
+</span><span id="__span-12-14"><a id="__codelineno-12-14" name="__codelineno-12-14" href="#__codelineno-12-14"></a><span class="p">)</span>
+</span></code></pre></div>
+<p>Similarly to modules, you can tuples for <code>kernel_size</code>, <code>dilation</code>, and <code>is_causal</code>:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">output_2d</span> <span class="o">=</span> <span class="n">na2d</span><span class="p">(</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>  <span class="n">query_2d</span><span class="p">,</span> <span class="n">key_2d</span><span class="p">,</span> <span class="n">value_2d</span><span class="p">,</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">stride</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">dilation</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">is_casual</span><span class="o">=</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="p">)</span>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">output_3d</span> <span class="o">=</span> <span class="n">na3d</span><span class="p">(</span>
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>  <span class="n">query_3d</span><span class="p">,</span> <span class="n">key_3d</span><span class="p">,</span> <span class="n">value_3d</span><span class="p">,</span>
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">stride</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">dilation</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">is_casual</span><span class="o">=</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a><span class="p">)</span>
+</span></code></pre></div></p>
 <p>:bangbang: <strong>NOTE</strong>: Fused ops <strong>will</strong> apply the default attention scale (square root of head dim in Q/K).
 Unfused ops <strong>won't</strong> apply the default attention scale (square root of head dim in Q/K).
 Some implementations scale the query, some scale both query and key, and this can result
 in different outcomes when training.</p>
-<pre><code class="language-python"># Default option:
-# Don't specify scale, default to qk_dim ** -0.5
-o = na2d(
-  q_1, k, v,
-  kernel_size=(7, 3),
-)
-
-# Option 1:
-# apply out of op, and to Q only
-q_1 = q * attn_scale
-o_1 = na2d(
-  q_1, k, v,
-  kernel_size=(7, 3),
-  scale=1.0,
-)
-
-# Option 2:
-# apply out of op, and to both Q and K
-q_2 = q * attn_scale_sqrt
-k_2 = k * attn_scale_sqrt
-o_2 = na2d(
-  q_2, k_2, v,
-  kernel_size=(7, 3),
-  scale=1.0,
-)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="c1"># Default option:</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="c1"># Don&#39;t specify scale, default to qk_dim ** -0.5</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">o</span> <span class="o">=</span> <span class="n">na2d</span><span class="p">(</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>  <span class="n">q_1</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="p">)</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="c1"># Option 1:</span>
+</span><span id="__span-14-9"><a id="__codelineno-14-9" name="__codelineno-14-9" href="#__codelineno-14-9"></a><span class="c1"># apply out of op, and to Q only</span>
+</span><span id="__span-14-10"><a id="__codelineno-14-10" name="__codelineno-14-10" href="#__codelineno-14-10"></a><span class="n">q_1</span> <span class="o">=</span> <span class="n">q</span> <span class="o">*</span> <span class="n">attn_scale</span>
+</span><span id="__span-14-11"><a id="__codelineno-14-11" name="__codelineno-14-11" href="#__codelineno-14-11"></a><span class="n">o_1</span> <span class="o">=</span> <span class="n">na2d</span><span class="p">(</span>
+</span><span id="__span-14-12"><a id="__codelineno-14-12" name="__codelineno-14-12" href="#__codelineno-14-12"></a>  <span class="n">q_1</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span>
+</span><span id="__span-14-13"><a id="__codelineno-14-13" name="__codelineno-14-13" href="#__codelineno-14-13"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-14-14"><a id="__codelineno-14-14" name="__codelineno-14-14" href="#__codelineno-14-14"></a>  <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-14-15"><a id="__codelineno-14-15" name="__codelineno-14-15" href="#__codelineno-14-15"></a><span class="p">)</span>
+</span><span id="__span-14-16"><a id="__codelineno-14-16" name="__codelineno-14-16" href="#__codelineno-14-16"></a>
+</span><span id="__span-14-17"><a id="__codelineno-14-17" name="__codelineno-14-17" href="#__codelineno-14-17"></a><span class="c1"># Option 2:</span>
+</span><span id="__span-14-18"><a id="__codelineno-14-18" name="__codelineno-14-18" href="#__codelineno-14-18"></a><span class="c1"># apply out of op, and to both Q and K</span>
+</span><span id="__span-14-19"><a id="__codelineno-14-19" name="__codelineno-14-19" href="#__codelineno-14-19"></a><span class="n">q_2</span> <span class="o">=</span> <span class="n">q</span> <span class="o">*</span> <span class="n">attn_scale_sqrt</span>
+</span><span id="__span-14-20"><a id="__codelineno-14-20" name="__codelineno-14-20" href="#__codelineno-14-20"></a><span class="n">k_2</span> <span class="o">=</span> <span class="n">k</span> <span class="o">*</span> <span class="n">attn_scale_sqrt</span>
+</span><span id="__span-14-21"><a id="__codelineno-14-21" name="__codelineno-14-21" href="#__codelineno-14-21"></a><span class="n">o_2</span> <span class="o">=</span> <span class="n">na2d</span><span class="p">(</span>
+</span><span id="__span-14-22"><a id="__codelineno-14-22" name="__codelineno-14-22" href="#__codelineno-14-22"></a>  <span class="n">q_2</span><span class="p">,</span> <span class="n">k_2</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span>
+</span><span id="__span-14-23"><a id="__codelineno-14-23" name="__codelineno-14-23" href="#__codelineno-14-23"></a>  <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span>
+</span><span id="__span-14-24"><a id="__codelineno-14-24" name="__codelineno-14-24" href="#__codelineno-14-24"></a>  <span class="n">scale</span><span class="o">=</span><span class="mf">1.0</span><span class="p">,</span>
+</span><span id="__span-14-25"><a id="__codelineno-14-25" name="__codelineno-14-25" href="#__codelineno-14-25"></a><span class="p">)</span>
+</span></code></pre></div>
 <h3 id="static-functions">Static functions</h3>
 <h4 id="environment-checks">Environment checks</h4>
 <p><em>Check compute capability on CUDA device:</em></p>
-<pre><code class="language-python">from natten.utils import get_device_cc
-print(get_device_cc())  # Default torch cuda device
-print(get_device_cc(0)) # cuda:0
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_device_cc</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">get_device_cc</span><span class="p">())</span>  <span class="c1"># Default torch cuda device</span>
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">get_device_cc</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="c1"># cuda:0</span>
+</span></code></pre></div>
 <p><em>Check whether your NATTEN installation supports CUDA:</em></p>
 <p>Indicates whether your local NATTEN and PyTorch were compiled with CUDA, and
 a compatible CUDA device is detected:</p>
-<pre><code class="language-python">from natten import has_cuda
-print(has_cuda())
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_cuda</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_cuda</span><span class="p">())</span>
+</span></code></pre></div>
 <p><em>Check whether your NATTEN installation supports FP16:</em></p>
-<pre><code class="language-python">from natten import has_half
-print(has_half())  # Default torch cuda device
-print(has_half(0)) # cuda:0
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_half</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_half</span><span class="p">())</span>  <span class="c1"># Default torch cuda device</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_half</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="c1"># cuda:0</span>
+</span></code></pre></div>
 <p><em>Check whether your NATTEN installation supports BFP16:</em></p>
-<pre><code class="language-python">from natten import has_bfloat
-print(has_bfloat())  # Default torch cuda device
-print(has_bfloat(0)) # cuda:0
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_bfloat</span>
+</span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_bfloat</span><span class="p">())</span>  <span class="c1"># Default torch cuda device</span>
+</span><span id="__span-18-3"><a id="__codelineno-18-3" name="__codelineno-18-3" href="#__codelineno-18-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_bfloat</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="c1"># cuda:0</span>
+</span></code></pre></div>
 <p><em>Check whether your NATTEN installation has Fused Neighborhood Attention (FNA) kernels:</em></p>
 <p>Indicates whether your local NATTEN was compiled with our FNA kernels,
 and whether your CUDA device is compatible with it.</p>
-<pre><code class="language-python">from natten import has_fna
-print(has_fna())  # Default torch cuda device
-print(has_fna(0)) # cuda:0
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_fna</span>
+</span><span id="__span-19-2"><a id="__codelineno-19-2" name="__codelineno-19-2" href="#__codelineno-19-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_fna</span><span class="p">())</span>  <span class="c1"># Default torch cuda device</span>
+</span><span id="__span-19-3"><a id="__codelineno-19-3" name="__codelineno-19-3" href="#__codelineno-19-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_fna</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="c1"># cuda:0</span>
+</span></code></pre></div>
 <p><em>Check whether your NATTEN installation has GEMM kernels:</em></p>
 <p>Indicates whether your local NATTEN was compiled with our GEMM kernels,
 and whether your CUDA device is compatible with it.</p>
-<pre><code class="language-python">from natten.functional import has_gemm
-print(has_gemm())  # Default torch cuda device
-print(has_gemm(0)) # cuda:0
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_gemm</span>
+</span><span id="__span-20-2"><a id="__codelineno-20-2" name="__codelineno-20-2" href="#__codelineno-20-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_gemm</span><span class="p">())</span>  <span class="c1"># Default torch cuda device</span>
+</span><span id="__span-20-3"><a id="__codelineno-20-3" name="__codelineno-20-3" href="#__codelineno-20-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_gemm</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="c1"># cuda:0</span>
+</span></code></pre></div>
 <p><em>Check whether your GEMM kernels support TF32/FP32 (full precision):</em></p>
 <p>Indicates whether your local NATTEN was compiled with our full precision 
 GEMM kernels, and whether your CUDA device is compatible with it.</p>
-<pre><code class="language-python">from natten.functional import has_tf32_gemm, has_fp32_gemm
-print(has_fp32_gemm())  # Default torch cuda device
-print(has_tf32_gemm(0)) # cuda:0
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_tf32_gemm</span><span class="p">,</span> <span class="n">has_fp32_gemm</span>
+</span><span id="__span-21-2"><a id="__codelineno-21-2" name="__codelineno-21-2" href="#__codelineno-21-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_fp32_gemm</span><span class="p">())</span>  <span class="c1"># Default torch cuda device</span>
+</span><span id="__span-21-3"><a id="__codelineno-21-3" name="__codelineno-21-3" href="#__codelineno-21-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_tf32_gemm</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="c1"># cuda:0</span>
+</span></code></pre></div>
 <p><em>Check whether your GEMM kernels support FP64 (double precision):</em></p>
 <p>Indicates whether your local NATTEN was compiled with our double precision 
 GEMM kernels, and whether your CUDA device is compatible with it.</p>
-<pre><code class="language-python">from natten.functional import has_fp64_gemm
-print(has_fp64_gemm())  # Default torch cuda device
-print(has_fp64_gemm(0)) # cuda:0
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">has_fp64_gemm</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_fp64_gemm</span><span class="p">())</span>  <span class="c1"># Default torch cuda device</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="nb">print</span><span class="p">(</span><span class="n">has_fp64_gemm</span><span class="p">(</span><span class="mi">0</span><span class="p">))</span> <span class="c1"># cuda:0</span>
+</span></code></pre></div>
 <h4 id="dispatcher-settings">Dispatcher settings</h4>
 <p>Since our GEMM and naive backends use the same interface, we've designated
 certain methods in Python that allow you to change the dispatcher settings.
 This allows you to disable our GEMM kernels and force the NATTEN dispatcher
 to only call naive kernels.
 Read more about available backends <a href="backend.md">here</a>.</p>
-<pre><code class="language-python">from natten.functional import disable_gemm_na, enable_gemm_na
-
-# Disables dispatching to GEMM kernels
-# Calls to NATTEN ops that follow will only
-# dispatch naive or tiled backends.
-disable_gemm_na()
-
-# Enables dispatching to GEMM kernels
-# It is however NOT guaranteed.
-# Refer to backend docs for more information.
-enable_gemm_na()
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">disable_gemm_na</span><span class="p">,</span> <span class="n">enable_gemm_na</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a>
+</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="c1"># Disables dispatching to GEMM kernels</span>
+</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="c1"># Calls to NATTEN ops that follow will only</span>
+</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="c1"># dispatch naive or tiled backends.</span>
+</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="n">disable_gemm_na</span><span class="p">()</span>
+</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a>
+</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a><span class="c1"># Enables dispatching to GEMM kernels</span>
+</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="c1"># It is however NOT guaranteed.</span>
+</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="c1"># Refer to backend docs for more information.</span>
+</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="n">enable_gemm_na</span><span class="p">()</span>
+</span></code></pre></div>
 <p>In addition, you can disable our tiled kernels as well (2-D problems only, and
 only under certain conditions, refer to <a href="backend.md">backend docs</a> for more information.)</p>
-<pre><code class="language-python">from natten.functional import disable_tiled_na, enable_tiled_na
-
-# Disables dispatching to tiled kernels
-# Calls to NATTEN ops that follow will only
-# dispatch naive or GEMM backends.
-disable_tiled_na()
-
-# Enables dispatching to GEMM kernels
-# It is however NOT guaranteed.
-# Refer to backend docs for more information.
-enable_tiled_na()
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">disable_tiled_na</span><span class="p">,</span> <span class="n">enable_tiled_na</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="c1"># Disables dispatching to tiled kernels</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="c1"># Calls to NATTEN ops that follow will only</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="c1"># dispatch naive or GEMM backends.</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="n">disable_tiled_na</span><span class="p">()</span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a><span class="c1"># Enables dispatching to GEMM kernels</span>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="c1"># It is however NOT guaranteed.</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="c1"># Refer to backend docs for more information.</span>
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="n">enable_tiled_na</span><span class="p">()</span>
+</span></code></pre></div>
 <h3 id="counting-flops">Counting FLOPs</h3>
 <p>Please refer to our <a href="flops.md">FLOP counting guide</a> for more information.</p>
 

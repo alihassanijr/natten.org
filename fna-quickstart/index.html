@@ -481,14 +481,14 @@
 <h2 id="if-you-use-natten-modules">If you use NATTEN modules</h2>
 <p>If you import our PyTorch modules (<code>NeighborhoodAttention1D</code>, <code>NeighborhoodAttention2D</code>, <code>NeighborhoodAttention3D</code>), then all
 you really need is to enable FNA by importing and calling <code>natten.use_fused_na</code>:</p>
-<pre><code class="language-python">import natten
-
-# Use FNA with KV parallelism in backward pass (default)
-natten.use_fused_na()
-
-# Use FNA without KV parallelism in backward pass
-natten.use_fused_na(True, kv_parallel=False)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">natten</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="c1"># Use FNA with KV parallelism in backward pass (default)</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">natten</span><span class="o">.</span><span class="n">use_fused_na</span><span class="p">()</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="c1"># Use FNA without KV parallelism in backward pass</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="n">natten</span><span class="o">.</span><span class="n">use_fused_na</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">kv_parallel</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></code></pre></div>
 <h2 id="if-you-write-your-own-modules-and-need-just-the-op">If you write your own modules and need just the op</h2>
 <p>If you have your own module and would like to insert neighborhood attention, or you have an existing
 self attention module which you'd like to turn into a neighborhood attention module, then you're in the right place.</p>
@@ -496,30 +496,30 @@ self attention module which you'd like to turn into a neighborhood attention mod
 (depending on the version of NATTEN they might have been <code>natten2d</code> + <code>qkrpb</code>/<code>av</code>, or <code>na2d</code> + <code>qk</code>/<code>av</code>, or other such
 variations.)</p>
 <p>The typical use case for <strong>unfused</strong> neighborhood attention was and still is:</p>
-<pre><code class="language-python">from natten.functional import na2d_qk, na2d_av
-
-# Given Q, K and V;
-# where q/k/v.shape is [batch, heads, height, width, head_dim]
-
-# Self attn: attn = q @ k.transpose(-2, -1)
-attn = na2d_qk(q, k, kernel_size=kernel_size, dilation=dilation)
-
-attn = (attn * attn_scale).softmax(dim=-1)
-
-# Self attn: output = attn @ v
-output = na2d_av(attn, v, kernel_size=kernel_size, dilation=dilation)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">na2d_qk</span><span class="p">,</span> <span class="n">na2d_av</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="c1"># Given Q, K and V;</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># where q/k/v.shape is [batch, heads, height, width, head_dim]</span>
+</span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>
+</span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="c1"># Self attn: attn = q @ k.transpose(-2, -1)</span>
+</span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">attn</span> <span class="o">=</span> <span class="n">na2d_qk</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="n">dilation</span><span class="p">)</span>
+</span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>
+</span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="n">attn</span> <span class="o">=</span> <span class="p">(</span><span class="n">attn</span> <span class="o">*</span> <span class="n">attn_scale</span><span class="p">)</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+</span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="c1"># Self attn: output = attn @ v</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="n">output</span> <span class="o">=</span> <span class="n">na2d_av</span><span class="p">(</span><span class="n">attn</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="n">dilation</span><span class="p">)</span>
+</span></code></pre></div>
 <p>Now let's look at the same example, but with <strong>fused</strong> neighborhood attention:</p>
-<pre><code class="language-python">from natten.functional import na2d
-
-# Given Q, K and V;
-# where q/k/v.shape is [batch, height, width, heads, head_dim]
-# NOTE: layout is different from unfused;
-# it's batch, spatial extent, then heads, then head_dim.
-
-# Self attn: output = sdpa(q, k, v, scale=attn_scale)
-output = na2d(q, k, v, kernel_size=kernel_size, dilation=dilation)
-</code></pre>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten.functional</span><span class="w"> </span><span class="kn">import</span> <span class="n">na2d</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="c1"># Given Q, K and V;</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="c1"># where q/k/v.shape is [batch, height, width, heads, head_dim]</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="c1"># NOTE: layout is different from unfused;</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="c1"># it&#39;s batch, spatial extent, then heads, then head_dim.</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="c1"># Self attn: output = sdpa(q, k, v, scale=attn_scale)</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="n">output</span> <span class="o">=</span> <span class="n">na2d</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="n">kernel_size</span><span class="p">,</span> <span class="n">dilation</span><span class="o">=</span><span class="n">dilation</span><span class="p">)</span>
+</span></code></pre></div>
 <p>And that's it!</p>
 <h2 id="recommendations">Recommendations</h2>
 <p>Here's a list of recommendations if you're just starting to use NATTEN or FNA:</p>
