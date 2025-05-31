@@ -1,0 +1,624 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Fused vs unfused - NATTEN</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varta:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Varta";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/style.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#differences-between-fused-and-unfused-ops" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <!--
+  Copyright (c) 2016-2025 Martin Donath <martin.donath@squidfunk.com>
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+<!-- Determine classes -->
+
+
+  
+
+
+<!-- Header -->
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="Header"
+  >
+
+    <!-- Link to home -->
+    <a
+      href=".."
+      title="NATTEN"
+      class="md-header__button md-logo"
+      aria-label="NATTEN"
+      data-md-component="logo"
+    >
+      
+  <img src="../assets/natten_dark.png" alt="logo">
+
+    </a>
+
+    <!-- Button to open drawer -->
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+
+    <!-- Header title -->
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Fused vs unfused
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color palette toggle -->
+    
+      
+    
+
+    <!-- User preference: color palette -->
+    
+
+    <!-- Site language selector -->
+    
+
+    <!-- Button to open search modal -->
+    
+
+    <!-- Repository information -->
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SHI-Labs/NATTEN" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+
+  <!-- Navigation tabs (sticky) -->
+  
+</header>
+
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NATTEN" class="md-nav__button md-logo" aria-label="NATTEN" data-md-component="logo">
+      
+  <img src="../assets/natten_dark.png" alt="logo">
+
+    </a>
+    NATTEN
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SHI-Labs/NATTEN" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    About NATTEN
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Backends
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Operations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#differences-between-fused-and-unfused-ops" class="md-nav__link">
+    <span class="md-ellipsis">
+      Differences between fused and unfused ops
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Differences between fused and unfused ops">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      Features
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memory-layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      Memory layout
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>Fused vs unfused</h1>
+
+<h2 id="differences-between-fused-and-unfused-ops">Differences between fused and unfused ops</h2>
+<p>This document will highlight key differences between our fused and unfused implementations and interfaces, which users should
+mind. The eventual goal is to minimize these differences and provide a single consistent interface, but given that unfused ops
+have existed in NATTEN for far longer than fused ops, we plan to execute these changes in multiple phases.</p>
+<h3 id="features">Features</h3>
+<p>Unfused ops have a few additional features that fused operations do not, some of which will be supported in the future.</p>
+<ul>
+<li>Relative positional bias:</li>
+<li>Fused ops only support RPB in the forward pass, and only when there is no causal masking. </li>
+<li>RPB support will be dropped from NATTEN in the future, as attention biases and customized masking generally tend to limit
+  the performance of attention kernels greatly.</li>
+<li>
+<p>Given that there are many better alternatives to using RPB, we currently do not have any plans in extending its support,
+  and only offer it for inference to support running inference on legacy models trained with it.</p>
+</li>
+<li>
+<p>Forward mode automatic differentiation</p>
+</li>
+<li>
+<p>This feature is not yet implemented. We encourage users to open an issue or pull request if you happen to figure out the 
+    pass for all cases (with/without causal masking, etc.)</p>
+</li>
+<li>
+<p>Support for double precision</p>
+</li>
+<li>
+<p>Fused kernels only support full and half precision; unfused kernels support double precision as well.</p>
+<ul>
+<li>GEMM-based kernels only support full and double precision on Ampere and newer architectures.</li>
+<li>Bfloat16 support in all implementations is only supported on Ampere and newer architectures.</li>
+</ul>
+</li>
+<li>
+<p>Attention dropout, masking, etc.</p>
+</li>
+<li>Unfused ops give users direct access to the attention weight tensor, which means custom biases, masking, and dropout can be
+  implemented easily.</li>
+<li>Fused ops do not offer any such fine-grained control over the attention weight tensor, as it is never fully stored to
+  global memory.</li>
+<li>Fused ops also do not offer dropout support. Given that neighborhood attention by definition "drops" attention weights, but
+  in a deterministic manner, it was not a priority in the first release.</li>
+<li>If you happen to have a use case for dropout, please open an issue.</li>
+</ul>
+<h3 id="memory-layout">Memory layout</h3>
+<p>Unfused ops started out by forcing the "heads first" layout, meaning inputs are always <code>[batch, heads, *, head_dim]</code>.
+This layout follows standard BMM-style implementations of multi-headed attention, which move the <code>heads</code> mode next to batch in
+order to easily support all BMM operations.</p>
+<p>The alternative, which, if supported by the underlying BMM op, could potentially be faster, is not moving the <code>heads</code> mode at
+all, and just viewing the <code>[batch, *, embedding_dim]</code> tensor (where <code>embedding_dim = heads * heads_dim</code>) as a
+<code>[batch, *, heads, head_dim]</code> tensor. This requires no data movement or additional kernel launches.</p>
+<p>Fused operations typically make this change, as supporting the "heads last" layout is usually trivial, and the new
+implementation could save the additional overhead and activation space from the permute op.</p>
+<p>Users are encouraged to pay attention to this detail, because it means your attention module should prepare the <code>Q</code>, <code>K</code>, and
+<code>V</code> tensors according to the operation being called.</p>
+<p>A reference is NATTEN's native torch modules, i.e. <a href="../../src/natten/natten2d.py">NeighborhoodAttention2D</a>.
+Below is an annotated and slightly modified version of the <code>forward</code> call in 2-D neighborhood attention.</p>
+<pre><code class="language-python"># NATTEN context flag indicating whether Fused NA is enabled
+from natten import is_fna_enabled
+
+# Fused Neighborhood Attention op
+from natten.functional import na2d
+
+# Standard unfused ops
+from natten.functional import na2d_qk, na2d_av
+
+
+def forward(self, x: Tensor) -&gt; Tensor:
+    B, H, W, C = x.shape
+    assert C == self.heads * self.head_dim
+
+    if is_fna_enabled():
+        # [B, H, W, C] -&gt; [B, H, W, 3C]
+        qkv = self.qkv(x)
+        # [B, H, W, 3C] -&gt; [B, H, W, 3, heads, head_dim]
+        qkv = qkv.reshape(B, H, W, 3, self.heads, self.head_dim)
+        # [B, H, W, 3, heads, head_dim] -&gt; [3, B, H, W, heads, head_dim]
+        qkv = qkv.permute(3, 0, 1, 2, 4, 5)
+        # 3 x [B, H, W, heads, head_dim] - &gt; Q, K, V
+        q, k, v = qkv[0], qkv[1], qkv[2]
+        # Call Fused Neighborhood Attention
+        # Output: [B, H, W, heads, head_dim]
+        x = na2d(
+            q,
+            k,
+            v,
+            kernel_size=self.kernel_size,
+            dilation=self.dilation,
+            scale=self.scale,
+        )
+        # [B, H, W, heads, head_dim] -&gt; [B, H, W, C]
+        x = x.reshape(B, H, W, C)
+
+    else:
+        # [B, H, W, C] -&gt; [B, H, W, 3C]
+        qkv = self.qkv(x)
+        # [B, H, W, 3C] -&gt; [B, H, W, 3, heads, head_dim]
+        qkv = qkv.reshape(B, H, W, 3, self.heads, self.head_dim)
+        # [B, H, W, 3, heads, head_dim] -&gt; [3, B, heads, H, W, head_dim]
+        qkv = qkv.permute(3, 0, 4, 1, 2, 5)
+        # 3 x [B, heads, H, W, head_dim] - &gt; Q, K, V
+        q, k, v = qkv[0], qkv[1], qkv[2]
+        # Call unfused QK operation
+        # Output: [B, heads, H, W, prod(self.kernel_size)]
+        attn = na2d_qk(
+            q,
+            k,
+            kernel_size=self.kernel_size,
+            dilation=self.dilation,
+        )
+        attn = attn * self.scale
+        attn = attn.softmax(dim=-1)
+        # Call unfused AV/PV operation
+        # Output: [B, heads, H, W, head_dim]
+        x = na2d_av(
+            attn,
+            v,
+            kernel_size=self.kernel_size,
+            dilation=self.dilation,
+            is_causal=self.is_causal,
+        )
+        # [B, heads, H, W, head_dim] -&gt; [B, H, W, heads, head_dim]
+        x = x.permute(0, 2, 3, 1, 4)
+        # [B, H, W, heads, head_dim] -&gt; [B, H, W, C]
+        x = x.reshape(B, H, W, C)
+
+    return self.proj(x)
+</code></pre>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>

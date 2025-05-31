@@ -1,0 +1,961 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Frontend - NATTEN</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varta:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Varta";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/style.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#front-end" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <!--
+  Copyright (c) 2016-2025 Martin Donath <martin.donath@squidfunk.com>
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+<!-- Determine classes -->
+
+
+  
+
+
+<!-- Header -->
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="Header"
+  >
+
+    <!-- Link to home -->
+    <a
+      href=".."
+      title="NATTEN"
+      class="md-header__button md-logo"
+      aria-label="NATTEN"
+      data-md-component="logo"
+    >
+      
+  <img src="../assets/natten_dark.png" alt="logo">
+
+    </a>
+
+    <!-- Button to open drawer -->
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+
+    <!-- Header title -->
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Frontend
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color palette toggle -->
+    
+      
+    
+
+    <!-- User preference: color palette -->
+    
+
+    <!-- Site language selector -->
+    
+
+    <!-- Button to open search modal -->
+    
+
+    <!-- Repository information -->
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SHI-Labs/NATTEN" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+      </div>
+    
+  </nav>
+
+  <!-- Navigation tabs (sticky) -->
+  
+</header>
+
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NATTEN" class="md-nav__button md-logo" aria-label="NATTEN" data-md-component="logo">
+      
+  <img src="../assets/natten_dark.png" alt="logo">
+
+    </a>
+    NATTEN
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SHI-Labs/NATTEN" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    GitHub
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../about/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    About NATTEN
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Backends
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Operations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#front-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      Front-end
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Front-end">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#modules" class="md-nav__link">
+    <span class="md-ellipsis">
+      Modules
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Modules">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#using-fused-neighborhood-attention" class="md-nav__link">
+    <span class="md-ellipsis">
+      Using Fused Neighborhood Attention
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#optimizing-fna" class="md-nav__link">
+    <span class="md-ellipsis">
+      Optimizing FNA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memory-usage-in-fna" class="md-nav__link">
+    <span class="md-ellipsis">
+      Memory usage in FNA
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#using-flexattention-backend" class="md-nav__link">
+    <span class="md-ellipsis">
+      Using FlexAttention Backend
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#operations" class="md-nav__link">
+    <span class="md-ellipsis">
+      Operations
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Operations">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#bmm-style-neighborhood-attention" class="md-nav__link">
+    <span class="md-ellipsis">
+      BMM-style neighborhood attention
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fused-neighborhood-attention" class="md-nav__link">
+    <span class="md-ellipsis">
+      Fused neighborhood attention
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#static-functions" class="md-nav__link">
+    <span class="md-ellipsis">
+      Static functions
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Static functions">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#environment-checks" class="md-nav__link">
+    <span class="md-ellipsis">
+      Environment checks
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dispatcher-settings" class="md-nav__link">
+    <span class="md-ellipsis">
+      Dispatcher settings
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#counting-flops" class="md-nav__link">
+    <span class="md-ellipsis">
+      Counting FLOPs
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+  <h1>Frontend</h1>
+
+<h2 id="front-end">Front-end</h2>
+<p>This page describes the package's user-facing modules and operations in PyTorch.</p>
+<h3 id="modules">Modules</h3>
+<p>Using our modules are recommended if you intend to plug Neighborhood Attention into your existing architecture.
+Simply import <code>NeighborhoodAttention1D</code>, <code>NeighborhoodAttention2D</code>, or <code>NeighborhoodAttention3D</code> from <code>natten</code>:</p>
+<pre><code class="language-python">from natten import NeighborhoodAttention1D
+from natten import NeighborhoodAttention2D
+from natten import NeighborhoodAttention3D
+
+na1d = NeighborhoodAttention1D(dim=128, num_heads=4, kernel_size=7, dilation=2, is_causal=True)
+na2d = NeighborhoodAttention2D(dim=128, num_heads=4, kernel_size=7, dilation=2)
+na3d = NeighborhoodAttention3D(dim=128, num_heads=4, kernel_size=7, dilation=2)
+</code></pre>
+<p>You can also pass in tuples for <code>kernel_size</code>, <code>dilation</code>, and <code>is_causal</code>:</p>
+<pre><code class="language-python">na3d_video = NeighborhoodAttention3D(
+  dim=128,
+  kernel_size=(7, 9, 9),
+  dilation=(1, 1, 1),
+  is_causal=(True, False, False),
+  num_heads=4)
+</code></pre>
+<p>Relative positional biases (RPB) is available in all modules as long as causal masking
+is not enabled:</p>
+<pre><code class="language-python">na3d_with_bias = NeighborhoodAttention3D(
+  dim=128,
+  kernel_size=(7, 9, 9),
+  dilation=(1, 1, 1),
+  is_causal=False,
+  rel_pos_bias=True,
+  num_heads=4)
+</code></pre>
+<p>Modules expect inputs of shape <code>[batch_size, *, dim]</code>:</p>
+<ul>
+<li>NeighborhoodAttention1D: <code>[batch_size, sequence_length, dim]</code></li>
+<li>NeighborhoodAttention2D: <code>[batch_size, height, width, dim]</code></li>
+<li>NeighborhoodAttention3D: <code>[batch_size, depth, height, width, dim]</code></li>
+</ul>
+<h4 id="using-fused-neighborhood-attention">Using Fused Neighborhood Attention</h4>
+<p>NATTEN can switch from the standard BMM-style backend implementation to our more recent Fused Neighborhood Attention (FNA), 
+which operates similarly to Flash Attention in that attention weights are not stored to global memory.
+You can expect improved performance, especially in half precision, and a potentially reduced memory footprint, especially if
+you're dealing with large problem sizes.</p>
+<p>Note that this feature is very new, and unlike the previous BMM-style implementations, offers a number
+of different settings, which you may want to adjust to your use case.</p>
+<p>To force NATTEN torch modules (<code>NeighborhoodAttention1D</code>, <code>NeighborhoodAttention2D</code>, and <code>NeighborhoodAttention3D</code>) to use FNA:</p>
+<pre><code class="language-python">from natten import use_fused_na
+
+use_fused_na()
+# Modules will start using fused neighborhood attention
+
+use_fused_na(False)
+# Go back to BMM-style (default)
+</code></pre>
+<p>We highly recommend referring to <a href="fna/fna-quickstart.md">FNA quick start</a> or 
+the <a href="fna/fused-vs-unfused.md">fused vs unfused NA</a> guide before
+starting to use FNA, since the interface, memory layout, and feature set can differ from
+all unfused ops in NATTEN.</p>
+<h4 id="optimizing-fna">Optimizing FNA</h4>
+<p>Fused neighborhood attention can automatically tune its performance and provide additional gains in performance when
+NATTEN's new autotuner is enabled.</p>
+<p>Auto-tuner benchmarks every new problem (identified by problem size, data type, and NA parameters) once and caches
+its optimal kernel configuration, which is reused throughout the lifetime of your program.</p>
+<p>This means that when auto-tuner is activated, your first forward pass is expected to take longer than typical, 
+but iterations that follow will likely be more performant than without auto-tuning.</p>
+<p>Note that this feature only makes sense in static or mostly static runtimes (you don't expect your tensor shapes to change
+very frequently after a certain point.)</p>
+<p>This feature is still in early stages and relatively untested, and is not part of libnatten, and is therefore experimental and 
+subject to change. Bug reports related to it and FNA in general are strongly appreciated.</p>
+<p>NOTE: using auto-tuner during training, especially distributed training jobs, is not recommended at this time, as each
+individual subprocess will have its own auto-tuner cache, and this can easily result in different processes using very
+different kernel configurations, which can affect your reproducibility.</p>
+<p>NOTE: auto-tuner cannot be used when
+<a href="https://pytorch.org/docs/stable/generated/torch.use_deterministic_algorithms.html">PyTorch's deterministic mode</a>
+is enabled.</p>
+<pre><code class="language-python">from natten import (
+  use_fused_na,
+  use_autotuner,
+  disable_autotuner,
+)
+
+use_fused_na(True)
+# FNA runs according to the default configuration for
+# every problem size.
+
+use_autotuner(forward_pass=True, backward_pass=False)
+# FNA optimizes the configuration according
+# to problem size. Enable for forward pass,
+# disable for backward pass.
+
+use_fused_na(False)
+# Disable Fused NA (default)
+
+disable_autotuner()
+# Disable auto-tuner
+# Or alternatively:
+# use_autotuner(False, False)
+</code></pre>
+<p>For more information, refer to <a href="fna/autotuner.md">autotuner guide</a>.</p>
+<h4 id="memory-usage-in-fna">Memory usage in FNA</h4>
+<p>Training with Fused Neighborhood Attention can be accelerated at the expense of using more global memory by changing
+KV parallelization settings. Depending on your use case (how big your memory footprint already is and what your memory cap is),
+you can consider this option.</p>
+<p>KV parallelism is enabled by default, but it makes the backward pass non-deterministic, which means that it can't be used with
+<a href="https://pytorch.org/docs/stable/generated/torch.use_deterministic_algorithms.html">PyTorch's deterministic mode</a>.</p>
+<p>To disable/re-enable this feature:</p>
+<pre><code class="language-python">from natten import (
+  use_kv_parallelism_in_fused_na,
+  is_kv_parallelism_in_fused_na_enabled
+)
+
+use_kv_parallelism_in_fused_na(True)
+# Enables using KV parallelism
+
+use_kv_parallelism_in_fused_na(False)
+# Go back to no KV parallelism (default)
+</code></pre>
+<p>If you're limited by memory capacity, but would still like to use KV parallelism, you can try adjusting
+NATTEN's memory preference settings:</p>
+<pre><code class="language-python">from natten import set_memory_usage_preference
+
+set_memory_usage_preference(&quot;strict&quot;)
+# Strict: limits KV parallelism more than default.
+
+set_memory_usage_preference(&quot;unrestricted&quot;)
+# Unrestricted: no limit on KV parallelism other than
+# maximum grid size.
+
+set_memory_usage_preference(&quot;default&quot;)
+# Default: limits KV parallelism, but not as aggressively
+# as strict.
+</code></pre>
+<p>Future versions may offer more fine-grained control over this.</p>
+<p>For more information, refer to <a href="fna/kv-parallelism.md">KV parallelism</a>.</p>
+<h4 id="using-flexattention-backend">Using FlexAttention Backend</h4>
+<p>NATTEN also supports using <a href="https://pytorch.org/blog/flexattention/">FlexAttention</a> as a backend
+for FNA, which can be enabled as follows:</p>
+<pre><code class="language-python">from natten import use_flex_attention
+
+use_flex_attention()
+</code></pre>
+<p>or directly via <code>use_fused_na</code>:</p>
+<pre><code class="language-python">from natten import use_fused_na
+
+use_fused_na(True, use_flex_attention=True)
+# FNA runs with Flex Attention.
+
+use_fused_na(False)
+# Disable Fused NA (default)
+</code></pre>
+<p>FlexAttention can potentially bring speedups to your application on newer hardware architectures
+until we create specialized kernels for them. FlexAttention can also speed up certain problem sizes
+in 2D/3D NA, when the software predication overhead undoes the FLOP savings (refer to the FNA paper
+for more details on this.)</p>
+<p>However, note that the FlexAttention backend is still experimental, and use of <code>dilation</code>
+significantly reduces the likelihood of speedup compared to full self attention.
+Bug reports related to this backend in general are strongly appreciated.</p>
+<h3 id="operations">Operations</h3>
+<p>Operations are one level below our modules, and are intended to give you full control over the module-level
+details, and only use the underlying neighborhood attention operators directly.
+In other words, NATTEN operations are to NATTEN modules (above) what <code>torch.nn.functional.conv2d</code> is to <code>torch.nn.Conv2d</code>.</p>
+<h4 id="bmm-style-neighborhood-attention">BMM-style neighborhood attention</h4>
+<p>Standard unfused implementation.
+All unfused operations support:
+* Additional KV tensors
+  * Allows cross-attending to an additional key-value pair alongside neighborhood attention efficiently.
+* Nested tensors (forward-pass only)
+* Both forward mode and reverse automatic differentiation
+* Relative positional biases (RPB)
+  * RPB is not implemented for causal neighborhood attention
+  * RPB is not supported in forward-mode autodiff</p>
+<p>1-D example (with causal masking):</p>
+<pre><code class="language-python">from natten.functional import na1d_qk, na1d_av
+
+attn_1d = na1d_qk(
+  query_1d, key_1d,
+  kernel_size=7, dilation=4, is_casual=True,
+)
+attn_1d = attn_1d.softmax(dim=-1)
+output_1d = na1d_av(
+  attn_1d, value_1d,
+  kernel_size=7, dilation=4, is_casual=True,
+)
+</code></pre>
+<p>2-D example (with RPB):</p>
+<pre><code class="language-python">from natten.functional import na2d_qk, na2d_av
+
+attn_2d = na2d_qk(
+  query_2d, key_2d,
+  rpb=rpb_2d,
+  kernel_size=7, dilation=4,
+)
+attn_2d = attn_2d.softmax(dim=-1)
+output_2d = na2d_av(
+  attn_2d, value_2d,
+  kernel_size=7, dilation=4,
+)
+</code></pre>
+<p>3-D example (with varying parameters):</p>
+<pre><code class="language-python">from natten.functional import na3d_qk, na3d_av
+
+attn_3d = na3d_qk(
+  query_3d, key_3d,
+  kernel_size=(7, 9, 9),
+  dilation=(1, 1, 1),
+  is_causal=(True, False, False),
+)
+attn_3d = attn_3d.softmax(dim=-1)
+output_3d = na3d_av(
+  attn_3d, value_3d,
+  kernel_size=(7, 9, 9),
+  dilation=(1, 1, 1),
+  is_causal=(True, False, False),
+)
+</code></pre>
+<h4 id="fused-neighborhood-attention">Fused neighborhood attention</h4>
+<p>These ops are a very recent addition, and their behavior and signatures may change in the future.</p>
+<pre><code class="language-python">from natten.functional import na1d, na2d, na3d
+
+output_1d = na1d(
+  query_1d, key_1d, value_1d,
+  kernel_size=7, stride=1, dilation=4, is_casual=True
+)
+output_2d = na2d(
+  query_2d, key_2d, value_2d,
+  kernel_size=7, stride=1, dilation=4, is_casual=False
+)
+output_3d = na3d(
+  query_3d, key_3d, value_3d,
+  kernel_size=7, stride=1, dilation=4, is_casual=False
+)
+</code></pre>
+<p>Similarly to modules, you can tuples for <code>kernel_size</code>, <code>dilation</code>, and <code>is_causal</code>:</p>
+<pre><code class="language-python">output_2d = na2d(
+  query_2d, key_2d, value_2d,
+  kernel_size=(7, 3), stride=(1, 1), dilation=(1, 3), is_casual=(False, False)
+)
+output_3d = na3d(
+  query_3d, key_3d, value_3d,
+  kernel_size=(7, 3, 5), stride(1, 2, 2), dilation=(1, 1, 1), is_casual=(True, False, False)
+)
+</code></pre>
+<p>:bangbang: <strong>NOTE</strong>: Fused ops <strong>will</strong> apply the default attention scale (square root of head dim in Q/K).
+Unfused ops <strong>won't</strong> apply the default attention scale (square root of head dim in Q/K).
+Some implementations scale the query, some scale both query and key, and this can result
+in different outcomes when training.</p>
+<pre><code class="language-python"># Default option:
+# Don't specify scale, default to qk_dim ** -0.5
+o = na2d(
+  q_1, k, v,
+  kernel_size=(7, 3),
+)
+
+# Option 1:
+# apply out of op, and to Q only
+q_1 = q * attn_scale
+o_1 = na2d(
+  q_1, k, v,
+  kernel_size=(7, 3),
+  scale=1.0,
+)
+
+# Option 2:
+# apply out of op, and to both Q and K
+q_2 = q * attn_scale_sqrt
+k_2 = k * attn_scale_sqrt
+o_2 = na2d(
+  q_2, k_2, v,
+  kernel_size=(7, 3),
+  scale=1.0,
+)
+</code></pre>
+<h3 id="static-functions">Static functions</h3>
+<h4 id="environment-checks">Environment checks</h4>
+<p><em>Check compute capability on CUDA device:</em></p>
+<pre><code class="language-python">from natten.utils import get_device_cc
+print(get_device_cc())  # Default torch cuda device
+print(get_device_cc(0)) # cuda:0
+</code></pre>
+<p><em>Check whether your NATTEN installation supports CUDA:</em></p>
+<p>Indicates whether your local NATTEN and PyTorch were compiled with CUDA, and
+a compatible CUDA device is detected:</p>
+<pre><code class="language-python">from natten import has_cuda
+print(has_cuda())
+</code></pre>
+<p><em>Check whether your NATTEN installation supports FP16:</em></p>
+<pre><code class="language-python">from natten import has_half
+print(has_half())  # Default torch cuda device
+print(has_half(0)) # cuda:0
+</code></pre>
+<p><em>Check whether your NATTEN installation supports BFP16:</em></p>
+<pre><code class="language-python">from natten import has_bfloat
+print(has_bfloat())  # Default torch cuda device
+print(has_bfloat(0)) # cuda:0
+</code></pre>
+<p><em>Check whether your NATTEN installation has Fused Neighborhood Attention (FNA) kernels:</em></p>
+<p>Indicates whether your local NATTEN was compiled with our FNA kernels,
+and whether your CUDA device is compatible with it.</p>
+<pre><code class="language-python">from natten import has_fna
+print(has_fna())  # Default torch cuda device
+print(has_fna(0)) # cuda:0
+</code></pre>
+<p><em>Check whether your NATTEN installation has GEMM kernels:</em></p>
+<p>Indicates whether your local NATTEN was compiled with our GEMM kernels,
+and whether your CUDA device is compatible with it.</p>
+<pre><code class="language-python">from natten.functional import has_gemm
+print(has_gemm())  # Default torch cuda device
+print(has_gemm(0)) # cuda:0
+</code></pre>
+<p><em>Check whether your GEMM kernels support TF32/FP32 (full precision):</em></p>
+<p>Indicates whether your local NATTEN was compiled with our full precision 
+GEMM kernels, and whether your CUDA device is compatible with it.</p>
+<pre><code class="language-python">from natten.functional import has_tf32_gemm, has_fp32_gemm
+print(has_fp32_gemm())  # Default torch cuda device
+print(has_tf32_gemm(0)) # cuda:0
+</code></pre>
+<p><em>Check whether your GEMM kernels support FP64 (double precision):</em></p>
+<p>Indicates whether your local NATTEN was compiled with our double precision 
+GEMM kernels, and whether your CUDA device is compatible with it.</p>
+<pre><code class="language-python">from natten.functional import has_fp64_gemm
+print(has_fp64_gemm())  # Default torch cuda device
+print(has_fp64_gemm(0)) # cuda:0
+</code></pre>
+<h4 id="dispatcher-settings">Dispatcher settings</h4>
+<p>Since our GEMM and naive backends use the same interface, we've designated
+certain methods in Python that allow you to change the dispatcher settings.
+This allows you to disable our GEMM kernels and force the NATTEN dispatcher
+to only call naive kernels.
+Read more about available backends <a href="backend.md">here</a>.</p>
+<pre><code class="language-python">from natten.functional import disable_gemm_na, enable_gemm_na
+
+# Disables dispatching to GEMM kernels
+# Calls to NATTEN ops that follow will only
+# dispatch naive or tiled backends.
+disable_gemm_na()
+
+# Enables dispatching to GEMM kernels
+# It is however NOT guaranteed.
+# Refer to backend docs for more information.
+enable_gemm_na()
+</code></pre>
+<p>In addition, you can disable our tiled kernels as well (2-D problems only, and
+only under certain conditions, refer to <a href="backend.md">backend docs</a> for more information.)</p>
+<pre><code class="language-python">from natten.functional import disable_tiled_na, enable_tiled_na
+
+# Disables dispatching to tiled kernels
+# Calls to NATTEN ops that follow will only
+# dispatch naive or GEMM backends.
+disable_tiled_na()
+
+# Enables dispatching to GEMM kernels
+# It is however NOT guaranteed.
+# Refer to backend docs for more information.
+enable_tiled_na()
+</code></pre>
+<h3 id="counting-flops">Counting FLOPs</h3>
+<p>Please refer to our <a href="flops.md">FLOP counting guide</a> for more information.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  </body>
+</html>
