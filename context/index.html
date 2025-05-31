@@ -1,0 +1,1345 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="NATTEN: Neighborhood Attention Extension.">
+      
+      
+        <meta name="author" content="Ali Hassani">
+      
+      
+        <link rel="canonical" href="https://natten.net/context/">
+      
+      
+        <link rel="prev" href="../backends/">
+      
+      
+        <link rel="next" href="../profiler/">
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Global context - NATTEN</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varta:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Varta";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/style.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+   <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
+    html.glightbox-open { overflow: initial; height: 100%; }
+    .gslide-title { margin-top: 0px; user-select: text; }
+    .gslide-desc { color: #666; user-select: text; }
+    .gslide-image img { background: white; }
+    .gscrollbar-fixer { padding-right: 15px; }
+    .gdesc-inner { font-size: 0.75rem; }
+    body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color);}
+    body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color);}
+    body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color);}</style> <script src="../assets/javascripts/glightbox.min.js"></script></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#global-context" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <!--
+  Copyright (c) 2016-2025 Martin Donath <martin.donath@squidfunk.com>
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+<!-- Determine classes -->
+
+
+
+<!-- Header -->
+<header class="md-header" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="Header"
+  >
+
+    <!-- Link to home -->
+    <a
+      href=".."
+      title="NATTEN"
+      class="md-header__button md-logo"
+      aria-label="NATTEN"
+      data-md-component="logo"
+    >
+      
+  <img src="../assets/natten_dark.png" alt="logo">
+
+    </a>
+
+    <!-- Button to open drawer -->
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+
+    <!-- Header title -->
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Global context
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color palette toggle -->
+    
+      
+    
+
+    <!-- User preference: color palette -->
+    
+
+    <!-- Site language selector -->
+    
+
+    <!-- Button to open search modal -->
+    
+      
+
+      <!-- Check if search is actually enabled - see https://t.ly/DT_0V -->
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+
+        <!-- Search interface -->
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+
+    <!-- Repository information -->
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SHI-Labs/NATTEN" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NATTEN
+  </div>
+</a>
+      </div>
+    
+  </nav>
+
+  <!-- Navigation tabs (sticky) -->
+  
+</header>
+
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../install/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../operations/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../modules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Modules
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Global context
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../profiler/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Profiler
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NATTEN" class="md-nav__button md-logo" aria-label="NATTEN" data-md-component="logo">
+      
+  <img src="../assets/natten_dark.png" alt="logo">
+
+    </a>
+    NATTEN
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SHI-Labs/NATTEN" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NATTEN
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Operations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Backends
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Global context
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Global context
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#kv-parallelism-in-fna" class="md-nav__link">
+    <span class="md-ellipsis">
+      KV parallelism in FNA
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="KV parallelism in FNA">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#controlling-kv-parallelism" class="md-nav__link">
+    <span class="md-ellipsis">
+      Controlling KV parallelism
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Controlling KV parallelism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.use_kv_parallelism_in_fused_na" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;use_kv_parallelism_in_fused_na
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.is_kv_parallelism_in_fused_na_enabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_kv_parallelism_in_fused_na_enabled
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#memory-usage-preference" class="md-nav__link">
+    <span class="md-ellipsis">
+      Memory usage preference
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Memory usage preference">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.set_memory_usage_preference" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;set_memory_usage_preference
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.is_memory_usage_default" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_memory_usage_default
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.is_memory_usage_strict" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_memory_usage_strict
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.is_memory_usage_unrestricted" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_memory_usage_unrestricted
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#flex-attention-torchcompile" class="md-nav__link">
+    <span class="md-ellipsis">
+      Flex Attention + torch.compile
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Flex Attention + torch.compile">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.allow_flex_compile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;allow_flex_compile
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.allow_flex_compile_backprop" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;allow_flex_compile_backprop
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.disable_flex_compile" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;disable_flex_compile
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.disable_flex_compile_backprop" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;disable_flex_compile_backprop
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.is_flex_compile_allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_flex_compile_allowed
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.context.is_flex_compile_backprop_allowed" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;is_flex_compile_backprop_allowed
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profiler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Profiler
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+<h1 id="global-context">Global context</h1>
+<p>Certain features in NATTEN are guarded by a global context. Those features are:</p>
+<ul>
+<li><em>KV parallelism in FNA backward</em>: necessary for speeding up training, but can introduce
+    non-deterministic behavior, and increased memory footprint. This is standard in almost all
+    fused attention implementations. <a href="#kv-parallelism-in-fna">Read more</a>.</li>
+<li><em>Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></em>: Heavily experimental, and may lead to incorrect behavior, but
+    users can choose to allow it at their own risk. <a href="#flex-attention-torchcompile">Read more</a>.</li>
+</ul>
+<h2 id="kv-parallelism-in-fna">KV parallelism in FNA</h2>
+<p>FNA backward pass does not parallelize across the input sequence by default, because it results in
+a race condition on the query gradient. If we parallelize the outer loop over KV tiles, then
+multiple KV tiles will try to update the same tile in <code class="language-python highlight"><span class="n">dQ</span></code>.</p>
+<p>This can be avoided with a mutex lock, but this also may increase the amount of scratch memory
+required by the kernel.  In addition, the race makes parallelizing across KV non-deterministic.</p>
+<p>In this document, we outline how you can specify your preference for using KV parallelism.</p>
+<h3 id="controlling-kv-parallelism">Controlling KV parallelism</h3>
+<p>KV parallelism is <em>enabled</em> by default, but you can choose to disable it explicitly using the
+following operations, or just enable PyTorch's deterministic mode to disable KV parallelism.</p>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.use_kv_parallelism_in_fused_na" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.use_kv_parallelism_in_fused_na</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">use_kv_parallelism_in_fused_na</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Sets guards for using KV Parallelism in backpropagation in <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code>/<code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code>
+backends.</p>
+
+
+<details class="warning" open>
+  <summary>Warning</summary>
+  <p>Disabling KV parallelism can significantly slow down training, particularly in
+small-batch/head and large-token problems.</p>
+</details>
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>mode</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code class="language-python highlight"><span class="kc">True</span></code>, allows KV parallelism (default setting), and otherwise disables it.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div><p>You can additionally check the current setting:</p>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.is_kv_parallelism_in_fused_na_enabled" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.is_kv_parallelism_in_fused_na_enabled</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_kv_parallelism_in_fused_na_enabled</span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Returns whether KV parallelism in <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> and <code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code> backends is enabled.</p>
+
+
+    </div>
+
+</div><h3 id="memory-usage-preference">Memory usage preference</h3>
+<p>In addition to a global context flag for whether or not KV parallelism is enabled, NATTEN also
+offers "memory usage preferences", which controls the upper bound for parallelism.</p>
+<p>Presently there are 3 modes, but we plan to improve this interface in the future by giving more
+fine-grained control and improving the heuristic:</p>
+<ol>
+<li>Default</li>
+<li>Strict</li>
+<li>Unrestricted</li>
+</ol>
+<p>Default and strict limit the upper bound for KV parallelism by factoring in how much parallelism is
+already gained across batch size and attention heads.</p>
+<p>Unrestricted does not limit the upper bound of KV parallelism and defaults to as much as permitted.</p>
+<p>To change memory preferences, use the following function:</p>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.set_memory_usage_preference" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.set_memory_usage_preference</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">set_memory_usage_preference</span><span class="p">(</span><span class="n">pref</span><span class="o">=</span><span class="s1">&#39;default&#39;</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Sets memory usage preference for KV parallelism in <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> and <code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code>
+backends.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>pref</code>
+            </td>
+            <td>
+                  <code><span title="str">str</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Choices are <code class="language-python highlight"><span class="s2">&quot;default&quot;</span></code>, <code class="language-python highlight"><span class="s2">&quot;strict&quot;</span></code>, and <code class="language-python highlight"><span class="s2">&quot;unrestricted&quot;</span></code>.</p>
+              </div>
+            </td>
+            <td>
+                  <code>&#39;default&#39;</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div><p>You can additionally check what the current setting is:</p>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.is_memory_usage_default" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.is_memory_usage_default</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_memory_usage_default</span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Returns whether memory usage preference for KV parallelism in <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> and
+<code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code> backends is the default setting.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.is_memory_usage_strict" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.is_memory_usage_strict</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_memory_usage_strict</span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Returns whether memory usage preference for KV parallelism in <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> and
+<code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code> backends is the <em>restricted</em> setting.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.is_memory_usage_unrestricted" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.is_memory_usage_unrestricted</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_memory_usage_unrestricted</span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Returns whether memory usage preference for KV parallelism in <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> and
+<code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code> backends is the <em>unrestricted</em> setting.</p>
+
+
+    </div>
+
+</div><h2 id="flex-attention-torchcompile">Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></h2>
+<p>We have been <em>unable to verify the correctness</em> of our Flex backend when compilation is enabled
+under all of our use cases. We believe the NATTEN implementation is correct, because:</p>
+<ol>
+<li>everything works as expected without <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code>,</li>
+<li>the issues are intermittent and different orderings of the tests sometimes pass,</li>
+<li>in some cases, forward pass is correct, but backward pass fails.</li>
+</ol>
+<p>We are working on raising this issue with PyTorch directly, but until then we strongly
+recommend exercising caution when using this feature.</p>
+<p>Until then, Flex + compilation is guarded with global context variables, which you can control
+using the following functions.</p>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.allow_flex_compile" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.allow_flex_compile</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">allow_flex_compile</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">backprop</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Sets guards for Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code>.</p>
+<p>Allows using our Flex FNA / Flex FMHA backends with <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code>, meaning you can
+pass <code class="language-python highlight"><span class="n">torch_compile</span><span class="o">=</span><span class="kc">True</span></code> to the <code class="language-python highlight"><span class="n">na</span><span class="p">{</span><span class="mi">1</span><span class="p">,</span><span class="mi">2</span><span class="p">,</span><span class="mi">3</span><span class="p">}</span><span class="n">d</span></code> or <code class="language-python highlight"><span class="n">attention</span></code> operation, along with
+<code class="language-python highlight"><span class="n">backend</span><span class="o">=</span><span class="s2">&quot;flex-fna&quot;</span></code>/<code class="language-python highlight"><span class="n">backend</span><span class="o">=</span><span class="s2">&quot;flex-fmha&quot;</span></code>, and NATTEN will compile the block-sparse mask, as
+well as the attention operation using <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code> for you.</p>
+
+
+<details class="warning" open>
+  <summary>Warning</summary>
+  <p>We have been <em>unable to verify the correctness</em> of this setting under all of our use
+cases. We are working on raising this issue with PyTorch directly, but until then we strongly
+recommend exercising caution when using this feature.</p>
+</details>
+
+<details class="danger" open>
+  <summary>Danger</summary>
+  <p>Allowing <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code> for backpropagation (detected by checking
+<code class="language-python highlight"><span class="n">tensor</span><span class="o">.</span><span class="n">requires_grad</span></code>) is guarded separately. We strongly recommend NOT using this setting, as
+it can impact your training results.</p>
+</details>
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>mode</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code class="language-python highlight"><span class="kc">True</span></code>, enable compilation for forward pass, otherwise disable.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>backprop</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code class="language-python highlight"><span class="kc">True</span></code>, assuming compilation for forward pass is allowed, enable compilation
+for backward pass, otherwise disable.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.allow_flex_compile_backprop" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.allow_flex_compile_backprop</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">allow_flex_compile_backprop</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Sets guards for Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code> for backpropagation only.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>mode</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If <code class="language-python highlight"><span class="kc">True</span></code>, enable compilation for backprop (assuming forward compilation is already
+enabled), otherwise disable.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.disable_flex_compile" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.disable_flex_compile</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">disable_flex_compile</span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Disallow Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code> entirely.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.disable_flex_compile_backprop" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.disable_flex_compile_backprop</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">disable_flex_compile_backprop</span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Disallow Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code> for backpropagation entirely.</p>
+
+
+    </div>
+
+</div><p>You can additionally check the current settings:</p>
+
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.is_flex_compile_allowed" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.is_flex_compile_allowed</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_flex_compile_allowed</span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Returns whether compilation is allowed in <code class="language-python highlight"><span class="s2">&quot;flex-fna&quot;</span></code> and <code class="language-python highlight"><span class="s2">&quot;flex-fmha&quot;</span></code> backends.</p>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.context.is_flex_compile_backprop_allowed" class="doc doc-heading">
+            <span class="doc doc-object-name doc-function-name">natten.context.is_flex_compile_backprop_allowed</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">is_flex_compile_backprop_allowed</span><span class="p">()</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents first">
+
+        <p>Returns whether compilation for backpropagation is allowed in <code class="language-python highlight"><span class="s2">&quot;flex-fna&quot;</span></code> and <code class="language-python highlight"><span class="s2">&quot;flex-fmha&quot;</span></code>
+backends.</p>
+
+
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025 Ali Hassani
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.instant", "navigation.tracking", "navigation.tabs", "toc.integrate"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(() => { lightbox.reload() });
+</script></body>
+</html>

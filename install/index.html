@@ -1,0 +1,986 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="NATTEN: Neighborhood Attention Extension.">
+      
+      
+        <meta name="author" content="Ali Hassani">
+      
+      
+        <link rel="canonical" href="https://natten.net/install/">
+      
+      
+        <link rel="prev" href="..">
+      
+      
+        <link rel="next" href="../operations/">
+      
+      
+      <link rel="icon" href="../assets/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.14">
+    
+    
+      
+        <title>Install - NATTEN</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.342714a4.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Varta:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Varta";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../assets/style.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+   <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"/><style>
+    html.glightbox-open { overflow: initial; height: 100%; }
+    .gslide-title { margin-top: 0px; user-select: text; }
+    .gslide-desc { color: #666; user-select: text; }
+    .gslide-image img { background: white; }
+    .gscrollbar-fixer { padding-right: 15px; }
+    .gdesc-inner { font-size: 0.75rem; }
+    body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color);}
+    body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color);}
+    body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color);}</style> <script src="../assets/javascripts/glightbox.min.js"></script></head>
+  
+  
+    
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#install-natten" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      <!--
+  Copyright (c) 2016-2025 Martin Donath <martin.donath@squidfunk.com>
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to
+  deal in the Software without restriction, including without limitation the
+  rights to use, copy, modify, merge, publish, distribute, sublicense, and/or
+  sell copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in
+  all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+  FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS
+  IN THE SOFTWARE.
+-->
+
+<!-- Determine classes -->
+
+
+
+<!-- Header -->
+<header class="md-header" data-md-component="header">
+  <nav
+    class="md-header__inner md-grid"
+    aria-label="Header"
+  >
+
+    <!-- Link to home -->
+    <a
+      href=".."
+      title="NATTEN"
+      class="md-header__button md-logo"
+      aria-label="NATTEN"
+      data-md-component="logo"
+    >
+      
+  <img src="../assets/natten_dark.png" alt="logo">
+
+    </a>
+
+    <!-- Button to open drawer -->
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+
+    <!-- Header title -->
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Install
+            
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Color palette toggle -->
+    
+      
+    
+
+    <!-- User preference: color palette -->
+    
+
+    <!-- Site language selector -->
+    
+
+    <!-- Button to open search modal -->
+    
+      
+
+      <!-- Check if search is actually enabled - see https://t.ly/DT_0V -->
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+
+        <!-- Search interface -->
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+
+    <!-- Repository information -->
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SHI-Labs/NATTEN" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NATTEN
+  </div>
+</a>
+      </div>
+    
+  </nav>
+
+  <!-- Navigation tabs (sticky) -->
+  
+</header>
+
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    <li class="md-tabs__item md-tabs__item--active">
+      <a href="./" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../operations/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Operations
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../modules/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Modules
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../backends/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Backends
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../context/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Global context
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../profiler/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Profiler
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="NATTEN" class="md-nav__button md-logo" aria-label="NATTEN" data-md-component="logo">
+      
+  <img src="../assets/natten_dark.png" alt="logo">
+
+    </a>
+    NATTEN
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SHI-Labs/NATTEN" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.7.2 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2024 Fonticons, Inc.--><path d="M439.55 236.05 244 40.45a28.87 28.87 0 0 0-40.81 0l-40.66 40.63 51.52 51.52c27.06-9.14 52.68 16.77 43.39 43.68l49.66 49.66c34.23-11.8 61.18 31 35.47 56.69-26.49 26.49-70.21-2.87-56-37.34L240.22 199v121.85c25.3 12.54 22.26 41.85 9.08 55a34.34 34.34 0 0 1-48.55 0c-17.57-17.6-11.07-46.91 11.25-56v-123c-20.8-8.51-24.6-30.74-18.64-45L142.57 101 8.45 235.14a28.86 28.86 0 0 0 0 40.81l195.61 195.6a28.86 28.86 0 0 0 40.8 0l194.69-194.69a28.86 28.86 0 0 0 0-40.81"/></svg>
+  </div>
+  <div class="md-source__repository">
+    NATTEN
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Home
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    Install
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#natten-libnatten-via-pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      NATTEN + libnatten via PyPI
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#natten-via-pypi" class="md-nav__link">
+    <span class="md-ellipsis">
+      NATTEN via PyPI
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#build-from-source" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build from source
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Build from source">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#build-with-msvc" class="md-nav__link">
+    <span class="md-ellipsis">
+      Build with MSVC
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#pytorch-issue-nvtoolsext-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      PyTorch issue: nvToolsExt not found
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#older-natten-builds" class="md-nav__link">
+    <span class="md-ellipsis">
+      Older NATTEN builds
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Older NATTEN builds">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#0175" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.17.5
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#0175_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      &lt; 0.17.5
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../operations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Operations
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../modules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Modules
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../backends/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Backends
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Global context
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../profiler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Profiler
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+<h1 id="install-natten">Install NATTEN</h1>
+<p>Starting version <code class="language-python highlight"><span class="mf">0.20.0</span></code>, NATTEN officially only supports PyTorch 2.7 and newer.
+However, you can build <a href="#build-from-source">build NATTEN from source</a> for earlier PyTorch
+versions at your own risk.
+For earlier NATTEN releases, please refer to <a href="#older-natten-builds">Older NATTEN builds</a>.</p>
+<p>If you're a Linux user, and you have NVIDIA GPUs, you should install NATTEN with our CUDA kernel
+library, <code class="language-python highlight"><span class="n">libnatten</span></code>. <code class="language-python highlight"><span class="n">libnatten</span></code> packs our FNA kernels built with
+<a href="https://github.com/NVIDIA/cutlass/">CUTLASS</a>, which are specifically designed for delivering all
+the functionality available in NATTEN, and the best possible performance.
+For more information refer to <a href="#natten-libnatten-via-pypi">NATTEN + <code class="language-python highlight"><span class="n">libnatten</span></code> via PyPI</a>.</p>
+<p>If you're a Windows user with NVIDIA GPUs, you can try to
+<a href="#build-with-msvc">build NATTEN from source with MSVC</a>. If you use WSL, you should be able to follow
+the same instructions as Linux users.</p>
+<p>All other users can only use our PyTorch implementations. Refer to
+<a href="#natten-via-pypi">NATTEN via PyPI</a> for more information.</p>
+<h2 id="natten-libnatten-via-pypi">NATTEN + <code class="language-python highlight"><span class="n">libnatten</span></code> via PyPI</h2>
+<details class="pip-install" open="open">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.7.0</span><span class="o">+</span><span class="n">cu128</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span><span class="o">+</span><span class="n">torch270cu128</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">net</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.7.0</span><span class="o">+</span><span class="n">cu126</span></code></summary>
+<p>NOTE: Blackwell FNA/FMHA kernels are not available in this build. Blackwell support was
+introduced in CUDA Toolkit 12.8.
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span><span class="o">+</span><span class="n">torch270cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">net</span>
+</span></code></pre></div></p>
+</details>
+<h2 id="natten-via-pypi">NATTEN via PyPI</h2>
+<p>If you can't install NATTEN with <code class="language-python highlight"><span class="n">libnatten</span></code>, you can still use our
+<a href="https://docs.pytorch.org/docs/stable/nn.attention.flex_attention.html#module-torch.nn.attention.flex_attention">Flex Attention</a>
+backend.
+However, note that you can only use this backend as long as Flex Attention is supported on your
+device.
+Also note that certain Flex Attention features are guarded for safety.
+For more information refer to <a href="../backends/">backends</a>.</p>
+<details class="pip-install" open="open">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">&gt;=</span><span class="mf">2.7.0</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span>
+</span></code></pre></div>
+</details>
+<h2 id="build-from-source">Build from source</h2>
+<p>First make sure that you have your preferred PyTorch build installed, since NATTEN's setup script
+depends requires PyTorch to run. Once set up, first clone and install NATTEN's dependencies:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/SHI-Labs/NATTEN
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="nb">cd</span><span class="w"> </span>NATTEN
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span><span class="c1"># (1)!</span>
+</span></code></pre></div>
+<ol>
+<li>Equivalent to <code class="language-bash highlight">pip<span class="w"> </span>install<span class="w"> </span>packaging<span class="w"> </span>torch</code>.</li>
+</ol>
+<p>If you only have a single GPU architecture in your system, you can let NATTEN automatically detect
+the architecture and simply use:</p>
+<div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>make
+</span></code></pre></div>
+<p>to start building.</p>
+<p>You can enable verbose mode to view compile flags:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">make</span> <span class="n">VERBOSE</span><span class="o">=</span><span class="mi">1</span>
+</span></code></pre></div>
+<p>If you want to specify your target GPU architecture(s) manually:
+<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.9&quot;</span> <span class="c1"># (1)!</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;9.0&quot;</span> <span class="c1"># (2)!</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;10.0&quot;</span> <span class="c1"># (3)!</span>
+</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a>
+</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.0;8.6;9.0;10.0&quot;</span> <span class="c1"># (4)!</span>
+</span></code></pre></div></p>
+<ol>
+<li>Build targeting SM89 (Ada Lovelace)</li>
+<li>Build targeting SM90 (Hopper)</li>
+<li>Build targeting SM100 (Blackwell)</li>
+<li>Multi-arch build targeting SM80, SM86, SM90 and SM100</li>
+</ol>
+<p>It will by default attempt to use 1/4th of the number of processor threads available in your system,
+but if you can, we recommend using up to 64 in order to maximize build parallelism.</p>
+<p>You can do so by passing in the following arguments:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">make</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">16</span> <span class="c1"># (1)!</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">make</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">64</span> <span class="c1"># (2)!</span>
+</span></code></pre></div>
+<ol>
+<li>Build with 16 parallel workers</li>
+<li>Build with 64 parallel workers</li>
+</ol>
+<p>It is recommended to run all unit tests when you build from source:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">make</span> <span class="n">test</span>
+</span></code></pre></div>
+<p>If you want to do an editable (development) install, use <code class="language-python highlight"><span class="n">make</span> <span class="n">dev</span></code> instead of <code class="language-python highlight"><span class="n">make</span></code>.</p>
+<h4 id="build-with-msvc">Build with MSVC</h4>
+<p><strong>NOTE: Windows builds are experimental and not regularly tested.</strong></p>
+<p>First clone NATTEN, and make sure to fetch all submodules. If you're cloning with Visual Studio,
+it might clone submodules by default. If you're using a command line tool like git bash (MinGW) or
+WSL, it should be the same as linux.</p>
+<p>To build with MSVC, please open the "Native Tools Command Prompt for Visual Studio".
+The exact name may depend on your version of Windows, Visual Studio, and cpu architecture (in our
+case it was "x64 Native Tools Command Prompt for VS".)</p>
+<p>Once in the command prompt, make sure your correct Python environment is in the system path. If
+you're using anaconda, you should be able to do <code class="language-python highlight"><span class="n">conda</span> <span class="n">activate</span> <span class="err">$</span><span class="n">YOUR_ENV_NAME</span></code>.</p>
+<p>Then simply confirm you have PyTorch installed, and use our Windows batch script to build:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">8</span> <span class="c1"># (1)!</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="mf">8.9</span> <span class="c1"># (2)!</span>
+</span></code></pre></div>
+<ol>
+<li>Build with 8 parallel workers</li>
+<li>Build targeting SM89 (Ada)</li>
+</ol>
+<p>Note that depending on how many workers you end up using, build time may vary, and the MSVC
+compiler tends to throw plenty of warnings at you, but as long as it does not fail and give you
+back the command prompt, just let it keep building.</p>
+<p>Once it's done building, it is highly recommended to run the unit tests to make sure everything
+went as expected:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>WindowsBuilder.bat test
+</span></code></pre></div></p>
+<h4 id="pytorch-issue-nvtoolsext-not-found">PyTorch issue: nvToolsExt not found</h4>
+<p>Windows users may come across this issue when building NATTEN from source with CUDA 12.0 and newer.
+The build process fails with an error indicating "nvtoolsext" cannot be found on your system.
+This is because nvtoolsext binaries are no longer part of the CUDA toolkit for Windows starting
+CUDA 12.0, but the PyTorch
+cmake still looks for it (as of torch==2.2.1).</p>
+<p>The only workaround is to modify the following files:
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Torch\TorchConfig.cmake
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\Caffe2Targets.cmake
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\public\cuda.cmake
+</span></code></pre></div></p>
+<p>find all mentions of nvtoolsext (or nvToolsExt), and comment them out, to get past it.</p>
+<p>More information on the issue: <a href="https://github.com/pytorch/pytorch/pull/116926">pytorch/pytorch#116926</a></p>
+<h2 id="older-natten-builds">Older NATTEN builds</h2>
+<p>We highly recommend using the latest NATTEN builds, but if you need to install older NATTEN
+versions, you can install them via PyPI. We only offer wheels for the <code class="language-python highlight"><span class="mf">0.17.5</span></code> release, and earlier
+releases will have to compile locally.
+You can use the <code class="language-python highlight"><span class="o">--</span><span class="n">verbose</span></code> option in <code class="language-python highlight"><span class="n">pip</span></code> to monitor the compilation.</p>
+<p>Additionally, use the following environment variables to control compilation settings, similar to
+<a href="#build-from-source">building from source</a>:</p>
+<ul>
+<li><code class="language-python highlight"><span class="n">NATTEN_N_WORKERS</span></code>: number of parallel workers to use in cmake<ul>
+<li>Example: <code class="language-python highlight"><span class="n">NATTEN_N_WORKERS</span><span class="o">=</span><span class="mi">8</span></code> to build with 8 parallel workers.</li>
+</ul>
+</li>
+<li><code class="language-python highlight"><span class="n">NATTEN_CUDA_ARCH</span></code>: target CUDA architectures.<ul>
+<li>Example: <code class="language-python highlight"><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.9;9.0&quot;</span></code> to build for SM89 (Ada) and SM90 (Hopper).</li>
+</ul>
+</li>
+</ul>
+<h4 id="0175"><code class="language-python highlight"><span class="mf">0.17.5</span></code></h4>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Wheels will be phased out and removed in the coming months. We strongly recommend upgrading to
+NATTEN <code class="language-python highlight"><span class="mf">0.20.0</span></code>.</p>
+</div>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cu126</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">net</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cu124</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">net</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cpu</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">net</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cu124</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">net</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cu121</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu121</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">net</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cpu</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">net</span>
+</span></code></pre></div>
+</details>
+<h4 id="0175_1">&lt; <code class="language-python highlight"><span class="mf">0.17.5</span></code></h4>
+<p>Refer to our release index on <a href="https://pypi.org/project/natten/#history">PyPI</a>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright © 2025 Ali Hassani
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "..", "features": ["content.code.copy", "content.code.annotate", "navigation.instant", "navigation.tracking", "navigation.tabs", "toc.integrate"], "search": "../assets/javascripts/workers/search.d50fe291.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.13a4f30d.min.js"></script>
+      
+    
+  <script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(() => { lightbox.reload() });
+</script></body>
+</html>
