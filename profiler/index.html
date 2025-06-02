@@ -635,6 +635,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#requirements" class="md-nav__link">
+    <span class="md-ellipsis">
+      Requirements
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#arguments" class="md-nav__link">
     <span class="md-ellipsis">
       Arguments
@@ -649,6 +658,15 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#figuring-out-tile-sizes-for-your-use-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      Figuring out tile sizes for your use case
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#examples" class="md-nav__link">
     <span class="md-ellipsis">
       Examples
@@ -659,9 +677,18 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#1-d-self-attention-vs-neighborhood-attention-and-blocked-attention-on-hopper" class="md-nav__link">
+  <a href="#1-hopper-fna-vs-self-attention-1-d-use-case" class="md-nav__link">
     <span class="md-ellipsis">
-      1-D self attention, vs neighborhood attention, and blocked attention, on Hopper
+      1. Hopper FNA vs self attention, 1-D use case
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-hopper-fna-vs-self-attention-on-hunyuan-video-use-case" class="md-nav__link">
+    <span class="md-ellipsis">
+      2. Hopper FNA vs self attention on Hunyuan video use case
     </span>
   </a>
   
@@ -715,6 +742,11 @@ available in PyTorch's SDPA (cuDNN Attention and Flash Attention v2), as well as
 <h2 id="getting-started">Getting Started</h2>
 <p>You can run the profiler script as follows:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>
+</span></code></pre></div>
+<h3 id="requirements">Requirements</h3>
+<p>We recommend installing <code class="language-python highlight"><span class="n">rich</span></code> for the best visual experience, but if you don't have we, profiler
+will fall back to printing an ASCII table.</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>rich
 </span></code></pre></div>
 <h3 id="arguments">Arguments</h3>
 <table>
@@ -955,61 +987,299 @@ If set to <code class="language-python highlight"><span class="mi">0</span></cod
 </tr>
 </tbody>
 </table>
+<h2 id="figuring-out-tile-sizes-for-your-use-case">Figuring out tile sizes for your use case</h2>
+<p>We offer many different <a href="../backends/">backends</a>, and each backend can offer various configurations,
+mainly tile sizes / shapes, for each unique use case.
+Factors that determine those include, but are not limited to:</p>
+<ol>
+<li>GPU architecture</li>
+<li>Element type (<code class="language-python highlight"><span class="n">float16</span></code>/<code class="language-python highlight"><span class="n">bfloat16</span></code> vs <code class="language-python highlight"><span class="n">float32</span></code>)</li>
+<li>Attention head dim</li>
+</ol>
+<p>Due to this, we highly recommend first trying to understand what options you have, by using the
+profiler's <em>dry run</em> mode:</p>
+<div class="language-shell highlight"><span class="filename">Dry run for bf16 3D problem, with head dim 128</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>--dry-run<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>--dtype<span class="w"> </span>bf16<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\ </span><span class="c1">#(1)!</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\ </span><span class="c1">#(2)!</span>
+</span></code></pre></div>
+<ol>
+<li>Sample feature map shape <code class="language-python highlight"><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span></code></li>
+<li>128 head dim</li>
+</ol>
+<p>Since a backend was not specified, profiler will first detect all compatible backends with the
+specified options for your default GPU, and print out compatible tile shapes for each available
+backend in a separate table.</p>
+<details class="example">
+<summary>Sample output from running on H100</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>Use case is compatible with backend hopper-fna.
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>                            Backend: hopper-fna
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>                        Forward pass configurations
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>┃ q_tile_shape ┃ kv_tile_shape ┃              kernel_schedule              ┃
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>│  (4, 4, 8)   │   (4, 4, 8)   │ KernelSchedule.WarpSpecializedCooperative │
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>│  (4, 4, 8)   │   (4, 4, 8)   │  KernelSchedule.WarpSpecializedPingpong   │
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>│  (2, 8, 8)   │   (2, 8, 8)   │ KernelSchedule.WarpSpecializedCooperative │
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>│  (2, 8, 8)   │   (2, 8, 8)   │  KernelSchedule.WarpSpecializedPingpong   │
+</span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>└──────────────┴───────────────┴───────────────────────────────────────────┘
+</span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>Use case is compatible with backend cutlass-fna.
+</span><span id="__span-3-13"><a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>      Backend: cutlass-fna
+</span><span id="__span-3-14"><a id="__codelineno-3-14" name="__codelineno-3-14" href="#__codelineno-3-14"></a>  Forward pass configurations
+</span><span id="__span-3-15"><a id="__codelineno-3-15" name="__codelineno-3-15" href="#__codelineno-3-15"></a>┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+</span><span id="__span-3-16"><a id="__codelineno-3-16" name="__codelineno-3-16" href="#__codelineno-3-16"></a>┃ q_tile_shape ┃ kv_tile_shape ┃
+</span><span id="__span-3-17"><a id="__codelineno-3-17" name="__codelineno-3-17" href="#__codelineno-3-17"></a>┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+</span><span id="__span-3-18"><a id="__codelineno-3-18" name="__codelineno-3-18" href="#__codelineno-3-18"></a>│  (8, 2, 2)   │  (32, 2, 2)   │
+</span><span id="__span-3-19"><a id="__codelineno-3-19" name="__codelineno-3-19" href="#__codelineno-3-19"></a>│  (8, 2, 2)   │  (16, 4, 2)   │
+</span><span id="__span-3-20"><a id="__codelineno-3-20" name="__codelineno-3-20" href="#__codelineno-3-20"></a>│  (8, 2, 2)   │  (16, 2, 4)   │
+</span><span id="__span-3-21"><a id="__codelineno-3-21" name="__codelineno-3-21" href="#__codelineno-3-21"></a>│  (8, 2, 2)   │   (8, 8, 2)   │
+</span><span id="__span-3-22"><a id="__codelineno-3-22" name="__codelineno-3-22" href="#__codelineno-3-22"></a>│  (8, 2, 2)   │   (8, 4, 4)   │
+</span><span id="__span-3-23"><a id="__codelineno-3-23" name="__codelineno-3-23" href="#__codelineno-3-23"></a>│  (8, 2, 2)   │   (8, 2, 8)   │
+</span><span id="__span-3-24"><a id="__codelineno-3-24" name="__codelineno-3-24" href="#__codelineno-3-24"></a>│  (4, 4, 2)   │  (16, 4, 2)   │
+</span><span id="__span-3-25"><a id="__codelineno-3-25" name="__codelineno-3-25" href="#__codelineno-3-25"></a>│  (4, 4, 2)   │   (8, 8, 2)   │
+</span><span id="__span-3-26"><a id="__codelineno-3-26" name="__codelineno-3-26" href="#__codelineno-3-26"></a>│  (4, 4, 2)   │   (8, 4, 4)   │
+</span><span id="__span-3-27"><a id="__codelineno-3-27" name="__codelineno-3-27" href="#__codelineno-3-27"></a>│  (4, 4, 2)   │  (4, 16, 2)   │
+</span><span id="__span-3-28"><a id="__codelineno-3-28" name="__codelineno-3-28" href="#__codelineno-3-28"></a>│     ...      │      ...      │
+</span><span id="__span-3-29"><a id="__codelineno-3-29" name="__codelineno-3-29" href="#__codelineno-3-29"></a>└──────────────┴───────────────┘
+</span><span id="__span-3-30"><a id="__codelineno-3-30" name="__codelineno-3-30" href="#__codelineno-3-30"></a>      Backend: cutlass-fna
+</span><span id="__span-3-31"><a id="__codelineno-3-31" name="__codelineno-3-31" href="#__codelineno-3-31"></a>  Backward pass configurations
+</span><span id="__span-3-32"><a id="__codelineno-3-32" name="__codelineno-3-32" href="#__codelineno-3-32"></a>┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+</span><span id="__span-3-33"><a id="__codelineno-3-33" name="__codelineno-3-33" href="#__codelineno-3-33"></a>┃ q_tile_shape ┃ kv_tile_shape ┃
+</span><span id="__span-3-34"><a id="__codelineno-3-34" name="__codelineno-3-34" href="#__codelineno-3-34"></a>┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+</span><span id="__span-3-35"><a id="__codelineno-3-35" name="__codelineno-3-35" href="#__codelineno-3-35"></a>│  (16, 2, 2)  │  (16, 2, 2)   │
+</span><span id="__span-3-36"><a id="__codelineno-3-36" name="__codelineno-3-36" href="#__codelineno-3-36"></a>│  (16, 2, 2)  │   (8, 4, 2)   │
+</span><span id="__span-3-37"><a id="__codelineno-3-37" name="__codelineno-3-37" href="#__codelineno-3-37"></a>│  (16, 2, 2)  │   (8, 2, 4)   │
+</span><span id="__span-3-38"><a id="__codelineno-3-38" name="__codelineno-3-38" href="#__codelineno-3-38"></a>│  (16, 2, 2)  │   (4, 8, 2)   │
+</span><span id="__span-3-39"><a id="__codelineno-3-39" name="__codelineno-3-39" href="#__codelineno-3-39"></a>│  (16, 2, 2)  │   (4, 4, 4)   │
+</span><span id="__span-3-40"><a id="__codelineno-3-40" name="__codelineno-3-40" href="#__codelineno-3-40"></a>│  (16, 2, 2)  │   (4, 2, 8)   │
+</span><span id="__span-3-41"><a id="__codelineno-3-41" name="__codelineno-3-41" href="#__codelineno-3-41"></a>│  (16, 2, 2)  │  (2, 16, 2)   │
+</span><span id="__span-3-42"><a id="__codelineno-3-42" name="__codelineno-3-42" href="#__codelineno-3-42"></a>│  (16, 2, 2)  │   (2, 8, 4)   │
+</span><span id="__span-3-43"><a id="__codelineno-3-43" name="__codelineno-3-43" href="#__codelineno-3-43"></a>│  (16, 2, 2)  │   (2, 4, 8)   │
+</span><span id="__span-3-44"><a id="__codelineno-3-44" name="__codelineno-3-44" href="#__codelineno-3-44"></a>│  (16, 2, 2)  │  (2, 2, 16)   │
+</span><span id="__span-3-45"><a id="__codelineno-3-45" name="__codelineno-3-45" href="#__codelineno-3-45"></a>│     ...      │      ...      │
+</span><span id="__span-3-46"><a id="__codelineno-3-46" name="__codelineno-3-46" href="#__codelineno-3-46"></a>└──────────────┴───────────────┘
+</span><span id="__span-3-47"><a id="__codelineno-3-47" name="__codelineno-3-47" href="#__codelineno-3-47"></a>Use case is compatible with backend flex-fna.
+</span><span id="__span-3-48"><a id="__codelineno-3-48" name="__codelineno-3-48" href="#__codelineno-3-48"></a>       Backend: flex-fna
+</span><span id="__span-3-49"><a id="__codelineno-3-49" name="__codelineno-3-49" href="#__codelineno-3-49"></a>  Forward pass configurations
+</span><span id="__span-3-50"><a id="__codelineno-3-50" name="__codelineno-3-50" href="#__codelineno-3-50"></a>┏━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━┓
+</span><span id="__span-3-51"><a id="__codelineno-3-51" name="__codelineno-3-51" href="#__codelineno-3-51"></a>┃ q_tile_shape ┃ kv_tile_shape ┃
+</span><span id="__span-3-52"><a id="__codelineno-3-52" name="__codelineno-3-52" href="#__codelineno-3-52"></a>┡━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━┩
+</span><span id="__span-3-53"><a id="__codelineno-3-53" name="__codelineno-3-53" href="#__codelineno-3-53"></a>│  (4, 4, 4)   │   (4, 4, 4)   │
+</span><span id="__span-3-54"><a id="__codelineno-3-54" name="__codelineno-3-54" href="#__codelineno-3-54"></a>│  (2, 4, 8)   │   (2, 4, 8)   │
+</span><span id="__span-3-55"><a id="__codelineno-3-55" name="__codelineno-3-55" href="#__codelineno-3-55"></a>│  (2, 4, 8)   │   (4, 4, 4)   │
+</span><span id="__span-3-56"><a id="__codelineno-3-56" name="__codelineno-3-56" href="#__codelineno-3-56"></a>└──────────────┴───────────────┘
+</span></code></pre></div>
+</details>
+<p>Note that some backends offer many combinations, and you may want to use <code class="language-bash highlight">--max-configs</code> to
+change the default limit from <code class="language-python highlight"><span class="mi">10</span></code>, or set it to <code class="language-python highlight"><span class="mi">0</span></code> to display everything.</p>
 <h2 id="examples">Examples</h2>
-<h4 id="1-d-self-attention-vs-neighborhood-attention-and-blocked-attention-on-hopper">1-D self attention, vs neighborhood attention, and blocked attention, on Hopper</h4>
-<p>Baseline (cuDNN):</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>--backend<span class="w"> </span>cudnn<span class="w"> </span><span class="se">\ </span><span class="c1"># (1)!</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (2)!</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">32768</span><span class="w"> </span><span class="c1"># (3)!</span>
+<h3 id="1-hopper-fna-vs-self-attention-1-d-use-case">1. Hopper FNA vs self attention, 1-D use case</h3>
+<p>In this example, we try to measure the runtime for self attention, two forms of neighborhood
+attention, and blocked attention (also implemented by NATTEN), on a 32K 1-D sequence.</p>
+<div class="language-shell highlight"><span class="filename">Baseline (cuDNN)</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>--backend<span class="w"> </span>cudnn<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">32768</span>
 </span></code></pre></div>
-<ol>
-<li>Selects cuDNN attention backend in PyTorch SDPA</li>
-<li>128 head dim</li>
-<li>32K sequence length</li>
-</ol>
-<p>Neighborhood attention (Hopper FNA):</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span>--backend<span class="w"> </span>hopper-fna<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (1)!</span>
-</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">32768</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (2)!</span>
-</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span>-w<span class="w"> </span><span class="m">2048</span><span class="w"> </span><span class="c1"># (3)!</span>
+<div class="result">
+<details class="example">
+<summary>Sample output from running on H100</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>                                                                  Profiler results                                                                  
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┓
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a>┃ Framework ┃ Kernel category ┃ Arch ┃                                       Operation                                       ┃ # calls ┃  Runtime  ┃
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a>│    N/A    │        -        │  -   │                                 Memcpy DtoD (Device -                                 │    4    │ 26.046us  │
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a>│    N/A    │        -        │  -   │                                    Memset (Device)                                    │    1    │  0.704us  │
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a>│   cuDNN   │        -        │  -   │ cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_… │    1    │ 799.966us │
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a>│           │                 │      │                                         Total                                         │         │ 826.716us │
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a>└───────────┴─────────────────┴──────┴───────────────────────────────────────────────────────────────────────────────────────┴─────────┴───────────┘
 </span></code></pre></div>
-<ol>
-<li>128 head dim</li>
-<li>32K sequence length</li>
-<li>2K sliding window size</li>
-</ol>
-<p>Strided neighborhood attention (Hopper FNA):</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--backend<span class="w"> </span>hopper-fna<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (1)!</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">32768</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (2)!</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span>-w<span class="w"> </span><span class="m">2048</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (3)!</span>
-</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">    </span>-s<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="c1"># (4)!</span>
+</details>
+</div>
+<p>Now let's try standard neighborhood attention, with a 2K window size, which gives us 93.75%
+sparsity.</p>
+<div class="language-shell highlight"><span class="filename">Neighborhood attention (Hopper FNA) w/ 2K sliding window</span><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span>--backend<span class="w"> </span>hopper-fna<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">32768</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span>-w<span class="w"> </span><span class="m">2048</span>
 </span></code></pre></div>
-<ol>
-<li>128 head dim</li>
-<li>32K sequence length</li>
-<li>2K sliding window size</li>
-<li><code class="language-python highlight"><span class="n">stride</span><span class="o">=</span><span class="mi">128</span></code>. With the default Q and KV tile sizes for Hopper FNA (both <code class="language-python highlight"><span class="mi">128</span></code>), this instance
-    will be fully block-sparse, and should be able to give at least as good speedup as blocked
-    attention.</li>
-</ol>
-<p>Blocked attention (Hopper FNA):</p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span>--backend<span class="w"> </span>hopper-fna<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (1)!</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">32768</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (2)!</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="w">    </span>-w<span class="w"> </span><span class="m">2048</span><span class="w"> </span><span class="se">\ </span><span class="c1"># (3)!</span>
-</span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">    </span>-s<span class="w"> </span><span class="m">2048</span><span class="w"> </span><span class="c1"># (4)!</span>
+<div class="result">
+<details class="example">
+<summary>Sample output from running on H100</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>                             Profiler results                             
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a>┃ Framework ┃ Kernel category ┃ Arch ┃  Operation   ┃ # calls ┃ Runtime  ┃
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a>│  CUTLASS  │       FNA       │ Sm90 │ FusedForward │    1    │ 95.392us │
+</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>│           │                 │      │    Total     │         │ 95.392us │
+</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a>└───────────┴─────────────────┴──────┴──────────────┴─────────┴──────────┘
 </span></code></pre></div>
-<ol>
-<li>128 head dim</li>
-<li>32K sequence length</li>
-<li>2K sliding window size</li>
-<li>2K stride; with 2K window size this is equivalent to blocked attention.</li>
-</ol>
+<p><em>FLOP-wise speedup (upper bound) with 93.75% sparsity: 16X</em></p>
+<p>Speedup: 799.966 us / 95.392 us = <strong>8.39X</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>1-D non-dilated neighborhood attention does not require token permute, hence the only
+runtime is the kernel runtime.</p>
+</div>
+</details>
+</div>
+<p>Let's try a <a href="https://arxiv.org/abs/2504.16922">strided</a> variant of neighborhood attention.
+We ran the NATTEN Simulator (coming soon), and found that <code class="language-python highlight"><span class="n">stride</span><span class="o">=</span><span class="mi">256</span></code> is the minimum stride that
+results in a fully block-sparse mask.</p>
+<div class="language-shell highlight"><span class="filename">Strided neighborhood attention (Hopper FNA) w/ 2K sliding window and stride 256</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span>--backend<span class="w"> </span>hopper-fna<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">32768</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">    </span>-w<span class="w"> </span><span class="m">2048</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-8-6"><a id="__codelineno-8-6" name="__codelineno-8-6" href="#__codelineno-8-6"></a><span class="w">    </span>-s<span class="w"> </span><span class="m">256</span>
+</span></code></pre></div>
+<div class="result">
+<details class="example">
+<summary>Sample output from running on H100</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>                             Profiler results                             
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>┃ Framework ┃ Kernel category ┃ Arch ┃  Operation   ┃ # calls ┃ Runtime  ┃
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>│  CUTLASS  │       FNA       │ Sm90 │ FusedForward │    1    │ 63.423us │
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>│           │                 │      │    Total     │         │ 63.423us │
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>└───────────┴─────────────────┴──────┴──────────────┴─────────┴──────────┘
+</span></code></pre></div>
+<p><em>FLOP-wise speedup (upper bound) with 93.75% sparsity: 16X</em></p>
+<p>Speedup: 799.966 us / 63.423 us = <strong>12.61X</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>1-D non-dilated neighborhood attention does not require token permute, hence the only
+runtime is the kernel runtime.</p>
+</div>
+</details>
+</div>
+<p>Finally, we know that when <code class="language-python highlight"><span class="n">stride</span> <span class="o">==</span> <span class="n">kernel_size</span></code>, neighborhood attention numerically matches
+blocked attention. In this use case, blocked attention is also fully block-sparse, and given that it
+is using the same window size as the neighborhood attention case, we should expect identical
+performance (excluding runtime variance).</p>
+<div class="language-shell highlight"><span class="filename">Blocked attention (Hopper FNA) w/ 2K block size</span><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span>--backend<span class="w"> </span>hopper-fna<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">32768</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">    </span>-w<span class="w"> </span><span class="m">2048</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">    </span>-s<span class="w"> </span><span class="m">2048</span>
+</span></code></pre></div>
+<div class="result">
+<details class="example">
+<summary>Sample output from running on H100</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>                             Profiler results                             
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+</span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a>┃ Framework ┃ Kernel category ┃ Arch ┃  Operation   ┃ # calls ┃ Runtime  ┃
+</span><span id="__span-11-4"><a id="__codelineno-11-4" name="__codelineno-11-4" href="#__codelineno-11-4"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+</span><span id="__span-11-5"><a id="__codelineno-11-5" name="__codelineno-11-5" href="#__codelineno-11-5"></a>│  CUTLASS  │       FNA       │ Sm90 │ FusedForward │    1    │ 59.648us │
+</span><span id="__span-11-6"><a id="__codelineno-11-6" name="__codelineno-11-6" href="#__codelineno-11-6"></a>│           │                 │      │    Total     │         │ 59.648us │
+</span><span id="__span-11-7"><a id="__codelineno-11-7" name="__codelineno-11-7" href="#__codelineno-11-7"></a>└───────────┴─────────────────┴──────┴──────────────┴─────────┴──────────┘
+</span></code></pre></div>
+<p><em>FLOP-wise speedup (upper bound) with 93.75% sparsity: 16X</em></p>
+<p>Speedup: 799.966 us / 59.648 us = <strong>13.41X</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>1-D non-dilated neighborhood attention does not require token permute, hence the only
+runtime is the kernel runtime.</p>
+</div>
+</details>
+</div>
+<h3 id="2-hopper-fna-vs-self-attention-on-hunyuan-video-use-case">2. Hopper FNA vs self attention on Hunyuan video use case</h3>
+<p>In this example, similar to the above, we try to measure performance on the Hopper architecture,
+but instead have a 3-D use case instead of 1-D. The problem size is from Hunyuan Video, with 24
+attention heads, and a <code class="language-python highlight"><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">80</span><span class="p">)</span></code> token layout (feature map) shape.</p>
+<div class="language-shell highlight"><span class="filename">Baseline (cuDNN)</span><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span>--backend<span class="w"> </span>cudnn<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">    </span>-n<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="m">80</span>
+</span></code></pre></div>
+<div class="result">
+<details class="example">
+<summary>Sample output from running on H100</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>                                                                      Profiler results                                                                      
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┓
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a>┃ Framework ┃ Kernel category ┃ Arch ┃                                           Operation                                           ┃ # calls ┃  Runtime  ┃
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a>│    N/A    │        -        │  -   │                                     Memcpy DtoD (Device -                                     │    4    │  1.857ms  │
+</span><span id="__span-13-6"><a id="__codelineno-13-6" name="__codelineno-13-6" href="#__codelineno-13-6"></a>│    N/A    │        -        │  -   │                                        Memset (Device)                                        │    1    │  0.800us  │
+</span><span id="__span-13-7"><a id="__codelineno-13-7" name="__codelineno-13-7" href="#__codelineno-13-7"></a>│   cuDNN   │        -        │  -   │ cudnn_generated_fort_native_sdpa_sm90_flash_fprop_wgmma_f16_knob_7_64x128x128_4x1x1_kernel0_0 │    1    │ 282.317ms │
+</span><span id="__span-13-8"><a id="__codelineno-13-8" name="__codelineno-13-8" href="#__codelineno-13-8"></a>│           │                 │      │                                             Total                                             │         │ 284.175ms │
+</span><span id="__span-13-9"><a id="__codelineno-13-9" name="__codelineno-13-9" href="#__codelineno-13-9"></a>└───────────┴─────────────────┴──────┴───────────────────────────────────────────────────────────────────────────────────────────────┴─────────┴───────────┘
+</span></code></pre></div>
+</details>
+</div>
+<p>Now let's try standard neighborhood attention, with a window size of <code class="language-python highlight"><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">24</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span></code>, which is
+approximately 90% sparsity (the same configuration as in the
+<a href="https://arxiv.org/abs/2504.16922">GNA paper</a>).
+We explicitly set the query and KV tile shapes to <code class="language-python highlight"><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></code>, which is a combination that requires
+not additional input padding, and given the window size can become fully block-sparse when using
+stride (next up). Q and KV tile shapes <code class="language-python highlight"><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></code> is a combination supported by our Hopper FNA
+kernel.</p>
+<div class="language-shell highlight"><span class="filename">Neighborhood attention (Hopper FNA)</span><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-2"><a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="w">    </span>--backend<span class="w"> </span>hopper-fna<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-3"><a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="w">    </span>--q-tile<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-4"><a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a><span class="w">    </span>--kv-tile<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-5"><a id="__codelineno-14-5" name="__codelineno-14-5" href="#__codelineno-14-5"></a><span class="w">    </span>-n<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-6"><a id="__codelineno-14-6" name="__codelineno-14-6" href="#__codelineno-14-6"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-7"><a id="__codelineno-14-7" name="__codelineno-14-7" href="#__codelineno-14-7"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-14-8"><a id="__codelineno-14-8" name="__codelineno-14-8" href="#__codelineno-14-8"></a><span class="w">    </span>-w<span class="w"> </span><span class="m">18</span><span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">24</span>
+</span></code></pre></div>
+<div class="result">
+<details class="example">
+<summary>Sample output from running on H100</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>                                Profiler results                                
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>┃ Framework ┃ Kernel category ┃ Arch ┃     Operation      ┃ # calls ┃ Runtime  ┃
+</span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+</span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5" href="#__codelineno-15-5"></a>│  CUTLASS  │       FNA       │ Sm90 │    FusedForward    │    1    │ 79.196ms │
+</span><span id="__span-15-6"><a id="__codelineno-15-6" name="__codelineno-15-6" href="#__codelineno-15-6"></a>│    N/A    │    at.native    │  -   │ elementwise_kernel │    4    │ 5.482ms  │
+</span><span id="__span-15-7"><a id="__codelineno-15-7" name="__codelineno-15-7" href="#__codelineno-15-7"></a>│           │                 │      │       Total        │         │ 84.678ms │
+</span><span id="__span-15-8"><a id="__codelineno-15-8" name="__codelineno-15-8" href="#__codelineno-15-8"></a>└───────────┴─────────────────┴──────┴────────────────────┴─────────┴──────────┘
+</span></code></pre></div>
+<p><em>FLOP-wise speedup (upper bound) with ~91% sparsity: 11.1X</em></p>
+<p>Speedup w/o token permute time: 282.317 ms / 79.196 ms = <strong>3.56X</strong></p>
+<p>Speedup w/ token permute time: 282.317 ms / 84.678 ms = <strong>3.33X</strong></p>
+</details>
+</div>
+<p>Finally let's try strided neighborhood attention, with stride <code class="language-python highlight"><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">)</span></code> (the same configuration
+as in the <a href="https://arxiv.org/abs/2504.16922">GNA paper</a>).
+Given the use case, and Q and KV tile shapes, this stride results in a fully block-sparse mask.</p>
+<div class="language-shell highlight"><span class="filename">Neighborhood attention (Hopper FNA) w/ 2K sliding window</span><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span>--backend<span class="w"> </span>hopper-fna<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">    </span>--q-tile<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="w">    </span>--kv-tile<span class="w"> </span><span class="m">2</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="w">    </span>-n<span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">30</span><span class="w"> </span><span class="m">48</span><span class="w"> </span><span class="m">80</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">    </span>-w<span class="w"> </span><span class="m">18</span><span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\</span>
+</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">    </span>-s<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">8</span>
+</span></code></pre></div>
+<div class="result">
+<details class="example">
+<summary>Sample output from running on H100</summary>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a>                                Profiler results                                
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a>┃ Framework ┃ Kernel category ┃ Arch ┃     Operation      ┃ # calls ┃ Runtime  ┃
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
+</span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a>│  CUTLASS  │       FNA       │ Sm90 │    FusedForward    │    1    │ 23.685ms │
+</span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a>│    N/A    │    at.native    │  -   │ elementwise_kernel │    4    │ 5.851ms  │
+</span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a>│           │                 │      │       Total        │         │ 29.537ms │
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a>└───────────┴─────────────────┴──────┴────────────────────┴─────────┴──────────┘
+</span></code></pre></div>
+<p><em>FLOP-wise speedup (upper bound) with ~91% sparsity: 11.1X</em></p>
+<p>Speedup w/o token permute time: 282.317 ms / 23.685 ms = <strong>11.9X</strong></p>
+<p>Speedup w/ token permute time: 282.317 ms / 29.537 ms = <strong>9.56X</strong></p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The baseline is cuDNN Attention, which in this particlar case is slightly slower than
+CUTLASS FMHA, which is why the speedup without token permute exceeds the 11.1X FLOP-wise
+limit. Additionally, runtime variance and other factors may affect observable speedups.</p>
+</div>
+</details>
+</div>
 <h2 id="limitations">Limitations</h2>
 <p>We will be expanding the current profiling toolkit to support third-party backends (i.e. Flash
 Attention 3), add arguments for backward pass tiling configuration, automatic comparison to
