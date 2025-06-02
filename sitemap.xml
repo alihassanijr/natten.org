@@ -1,35 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://natten.net/</loc>
+         <loc>https://natten.org/</loc>
          <lastmod>2025-06-02</lastmod>
     </url>
     <url>
-         <loc>https://natten.net/backends/</loc>
+         <loc>https://natten.org/backends/</loc>
          <lastmod>2025-06-02</lastmod>
     </url>
     <url>
-         <loc>https://natten.net/context/</loc>
+         <loc>https://natten.org/context/</loc>
          <lastmod>2025-06-02</lastmod>
     </url>
     <url>
-         <loc>https://natten.net/install/</loc>
+         <loc>https://natten.org/install/</loc>
          <lastmod>2025-06-02</lastmod>
     </url>
     <url>
-         <loc>https://natten.net/modules/</loc>
+         <loc>https://natten.org/modules/</loc>
          <lastmod>2025-06-02</lastmod>
     </url>
     <url>
-         <loc>https://natten.net/operations/</loc>
+         <loc>https://natten.org/operations/</loc>
          <lastmod>2025-06-02</lastmod>
     </url>
     <url>
-         <loc>https://natten.net/profiler/</loc>
+         <loc>https://natten.org/profiler/</loc>
          <lastmod>2025-06-02</lastmod>
     </url>
     <url>
-         <loc>https://natten.net/simulator/</loc>
+         <loc>https://natten.org/simulator/</loc>
          <lastmod>2025-06-02</lastmod>
     </url>
 </urlset>

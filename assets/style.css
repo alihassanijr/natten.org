@@ -15,9 +15,21 @@
   background-color: var(--md-accent-fg-color);
 }
 
+@media screen and (max-width: 76.2344em) {
+  .md-nav--primary .md-nav__title[for="__drawer"] {
+    background-color: var(--md-accent-fg-color);
+  }
+}
+
 .md-tabs {
   background-color: rgba(10, 49, 97, 0.8);
   font-weight: bold;
+}
+
+@media screen and (max-width: 59.9844em) {
+  .md-nav__source {
+    background-color: rgba(10, 49, 97, 0.8);
+  }
 }
 
 
