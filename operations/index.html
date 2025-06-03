@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#neighborhood-attention" class="md-skip">
+        <a href="#operations" class="md-skip">
           Skip to content
         </a>
       
@@ -496,6 +496,8 @@
       <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
+        
+      
       
         <label class="md-nav__link md-nav__link--active" for="__toc">
           
@@ -528,6 +530,8 @@
   
   
   
+    
+  
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
@@ -545,7 +549,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#natten.functional.na1d" class="md-nav__link">
+  <a href="#natten.na1d" class="md-nav__link">
     <span class="md-ellipsis">
       <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;na1d
     </span>
@@ -554,7 +558,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#natten.functional.na2d" class="md-nav__link">
+  <a href="#natten.na2d" class="md-nav__link">
     <span class="md-ellipsis">
       <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;na2d
     </span>
@@ -563,7 +567,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#natten.functional.na3d" class="md-nav__link">
+  <a href="#natten.na3d" class="md-nav__link">
     <span class="md-ellipsis">
       <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;na3d
     </span>
@@ -581,7 +585,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#natten.attention.attention" class="md-nav__link">
+  <a href="#natten.attention" class="md-nav__link">
     <span class="md-ellipsis">
       <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;attention
     </span>
@@ -590,7 +594,7 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#natten.attention.merge_attentions" class="md-nav__link">
+  <a href="#natten.merge_attentions" class="md-nav__link">
     <span class="md-ellipsis">
       <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;merge_attentions
     </span>
@@ -712,6 +716,15 @@
   
   
 
+<h1 id="operations">Operations</h1>
+<p>In this page we list our PyTorch Autograd-compatible operations.
+Most of these operations come with performance knobs, which we call "configurations", and some of
+these configurations are specific to certain <a href="../backends/">backends</a>.</p>
+<p>Leaving those knobs to the default gets you most of the way, but to squeeze out the maximum
+performance achievable, we highly recommend looking at <a href="../backends/">backends</a>, or just using our
+<a href="../profiler/">profiler toolkit</a> and its
+<a href="../profiler/#figuring-out-tile-sizes-for-your-use-case">dry run feature</a> to navigate through
+available backends and their valid options for your specific use case and device architecture.</p>
 <h2 id="neighborhood-attention">Neighborhood Attention</h2>
 
 
@@ -743,8 +756,8 @@
 <div class="doc doc-object doc-function">
 
 
-<h2 id="natten.functional.na1d" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">natten.functional.na1d</span>
+<h2 id="natten.na1d" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.na1d</span>
 
 
 </h2>
@@ -999,11 +1012,11 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             </td>
             <td>
               <div class="doc-md-description">
-                <p>arguments to <a class="autorefs autorefs-internal" title="natten.attention.attention" href="#natten.attention.attention">cross attention</a>, if used.
+                <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
 Some backends directly fuse the cross-attention into the same neighborhood attention
 kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others perform a separate cross-attention using
 NATTEN's FMHA backends, and merge the results. You can customize arguments to
-<a class="autorefs autorefs-internal" title="natten.attention.attention" href="#natten.attention.attention">the latter</a> by passing a dict here.</p>
+<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a dict here.</p>
               </div>
             </td>
           </tr>
@@ -1095,7 +1108,8 @@ of dimensions / rank of the layout of tokens. This is only respected by the
             <td>
               <div class="doc-md-description">
                 <p>Whether to use PyTorch eager for computing the <code class="language-python highlight"><span class="n">dO</span> <span class="o">*</span> <span class="n">O</span></code>
-product required by the backward pass, over the CUTLASS kernel.</p>
+product required by the backward pass, over the CUTLASS kernel. This only applies to
+the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.</p>
               </div>
             </td>
           </tr>
@@ -1173,8 +1187,8 @@ do not recommend it, and it is guarded by context flags. Read more in
 <div class="doc doc-object doc-function">
 
 
-<h2 id="natten.functional.na2d" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">natten.functional.na2d</span>
+<h2 id="natten.na2d" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.na2d</span>
 
 
 </h2>
@@ -1439,11 +1453,11 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             </td>
             <td>
               <div class="doc-md-description">
-                <p>arguments to <a class="autorefs autorefs-internal" title="natten.attention.attention" href="#natten.attention.attention">cross attention</a>, if used.
+                <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
 Some backends directly fuse the cross-attention into the same neighborhood attention
 kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others perform a separate cross-attention using
 NATTEN's FMHA backends, and merge the results. You can customize arguments to
-<a class="autorefs autorefs-internal" title="natten.attention.attention" href="#natten.attention.attention">the latter</a> by passing a dict here.</p>
+<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a dict here.</p>
               </div>
             </td>
           </tr>
@@ -1536,7 +1550,8 @@ of dimensions / rank of the layout of tokens. This is only respected by the
             <td>
               <div class="doc-md-description">
                 <p>Whether to use PyTorch eager for computing the <code class="language-python highlight"><span class="n">dO</span> <span class="o">*</span> <span class="n">O</span></code>
-product required by the backward pass, over the CUTLASS kernel.</p>
+product required by the backward pass, over the CUTLASS kernel. This only applies to
+the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.</p>
               </div>
             </td>
           </tr>
@@ -1614,8 +1629,8 @@ do not recommend it, and it is guarded by context flags. Read more in
 <div class="doc doc-object doc-function">
 
 
-<h2 id="natten.functional.na3d" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">natten.functional.na3d</span>
+<h2 id="natten.na3d" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.na3d</span>
 
 
 </h2>
@@ -1880,11 +1895,11 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             </td>
             <td>
               <div class="doc-md-description">
-                <p>arguments to <a class="autorefs autorefs-internal" title="natten.attention.attention" href="#natten.attention.attention">cross attention</a>, if used.
+                <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
 Some backends directly fuse the cross-attention into the same neighborhood attention
 kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others perform a separate cross-attention using
 NATTEN's FMHA backends, and merge the results. You can customize arguments to
-<a class="autorefs autorefs-internal" title="natten.attention.attention" href="#natten.attention.attention">the latter</a> by passing a dict here.</p>
+<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a dict here.</p>
               </div>
             </td>
           </tr>
@@ -1977,7 +1992,8 @@ the number of dimensions / rank of the layout of tokens. This is only respected 
             <td>
               <div class="doc-md-description">
                 <p>Whether to use PyTorch eager for computing the <code class="language-python highlight"><span class="n">dO</span> <span class="o">*</span> <span class="n">O</span></code>
-product required by the backward pass, over the CUTLASS kernel.</p>
+product required by the backward pass, over the CUTLASS kernel. This only applies to
+the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.</p>
               </div>
             </td>
           </tr>
@@ -2089,8 +2105,8 @@ do not recommend it, and it is guarded by context flags. Read more in
 <div class="doc doc-object doc-function">
 
 
-<h2 id="natten.attention.attention" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">natten.attention.attention</span>
+<h2 id="natten.attention" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.attention</span>
 
 
 </h2>
@@ -2303,7 +2319,8 @@ backward pass kernel. This is only respected by the <code class="language-python
             <td>
               <div class="doc-md-description">
                 <p>Whether to use PyTorch eager for computing the <code class="language-python highlight"><span class="n">dO</span> <span class="o">*</span> <span class="n">O</span></code>
-product required by the backward pass, over the CUTLASS kernel.</p>
+product required by the backward pass, over the CUTLASS kernel. This only applies to
+the <code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code> backend.</p>
               </div>
             </td>
           </tr>
@@ -2355,7 +2372,7 @@ do not recommend it, and it is guarded by context flags. Read more in
             <td>
               <div class="doc-md-description">
                 <p>Whether or not to return the <code class="language-python highlight"><span class="n">logsumexp</span></code> tensor. <code class="language-python highlight"><span class="n">logsumexp</span></code> can be used
-in the backward pass, and for <a class="autorefs autorefs-internal" title="natten.attention.merge_attentions" href="#natten.attention.merge_attentions">attention merging</a>.</p>
+in the backward pass, and for <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">attention merging</a>.</p>
               </div>
             </td>
           </tr>
@@ -2403,8 +2420,8 @@ in the backward pass, and for <a class="autorefs autorefs-internal" title="natte
 <div class="doc doc-object doc-function">
 
 
-<h2 id="natten.attention.merge_attentions" class="doc doc-heading">
-            <span class="doc doc-object-name doc-function-name">natten.attention.merge_attentions</span>
+<h2 id="natten.merge_attentions" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.merge_attentions</span>
 
 
 </h2>
