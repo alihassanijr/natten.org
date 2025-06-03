@@ -12,11 +12,11 @@
         <meta name="author" content="Ali Hassani">
       
       
-        <link rel="canonical" href="https://natten.org/index.html">
+        <link rel="canonical" href="https://natten.org/">
       
       
       
-        <link rel="next" href="install.html">
+        <link rel="next" href="install/">
       
       
       <link rel="icon" href="assets/favicon.ico">
@@ -38,8 +38,6 @@
 
     
     
-      
-        <script src="https://unpkg.com/iframe-worker/shim"></script>
       
     
     
@@ -136,7 +134,7 @@
 
     <!-- Link to home -->
     <a
-      href="index.html"
+      href="."
       title="NATTEN"
       class="md-header__button md-logo"
       aria-label="NATTEN"
@@ -259,7 +257,7 @@
   
   
     <li class="md-tabs__item md-tabs__item--active">
-      <a href="index.html" class="md-tabs__link">
+      <a href="." class="md-tabs__link">
         
   
   
@@ -278,7 +276,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="install.html" class="md-tabs__link">
+      <a href="install/" class="md-tabs__link">
         
   
   
@@ -297,7 +295,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="operations.html" class="md-tabs__link">
+      <a href="operations/" class="md-tabs__link">
         
   
   
@@ -316,7 +314,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="modules.html" class="md-tabs__link">
+      <a href="modules/" class="md-tabs__link">
         
   
   
@@ -335,7 +333,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="backends.html" class="md-tabs__link">
+      <a href="backends/" class="md-tabs__link">
         
   
   
@@ -354,7 +352,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="context.html" class="md-tabs__link">
+      <a href="context/" class="md-tabs__link">
         
   
   
@@ -373,7 +371,7 @@
   
   
     <li class="md-tabs__item">
-      <a href="profiler.html" class="md-tabs__link">
+      <a href="profiler/" class="md-tabs__link">
         
   
   
@@ -419,7 +417,7 @@
 
 <nav class="md-nav md-nav--primary md-nav--lifted md-nav--integrated" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="index.html" title="NATTEN" class="md-nav__button md-logo" aria-label="NATTEN" data-md-component="logo">
+    <a href="." title="NATTEN" class="md-nav__button md-logo" aria-label="NATTEN" data-md-component="logo">
       
   <img src="assets/natten_dark.png" alt="logo">
 
@@ -468,7 +466,7 @@
           <span class="md-nav__icon md-icon"></span>
         </label>
       
-      <a href="index.html" class="md-nav__link md-nav__link--active">
+      <a href="." class="md-nav__link md-nav__link--active">
         
   
   
@@ -601,7 +599,7 @@
   
   
     <li class="md-nav__item">
-      <a href="install.html" class="md-nav__link">
+      <a href="install/" class="md-nav__link">
         
   
   
@@ -623,7 +621,7 @@
   
   
     <li class="md-nav__item">
-      <a href="operations.html" class="md-nav__link">
+      <a href="operations/" class="md-nav__link">
         
   
   
@@ -645,7 +643,7 @@
   
   
     <li class="md-nav__item">
-      <a href="modules.html" class="md-nav__link">
+      <a href="modules/" class="md-nav__link">
         
   
   
@@ -667,7 +665,7 @@
   
   
     <li class="md-nav__item">
-      <a href="backends.html" class="md-nav__link">
+      <a href="backends/" class="md-nav__link">
         
   
   
@@ -689,7 +687,7 @@
   
   
     <li class="md-nav__item">
-      <a href="context.html" class="md-nav__link">
+      <a href="context/" class="md-nav__link">
         
   
   
@@ -711,7 +709,7 @@
   
   
     <li class="md-nav__item">
-      <a href="profiler.html" class="md-nav__link">
+      <a href="profiler/" class="md-nav__link">
         
   
   
@@ -803,14 +801,14 @@ attention span in any dimension/axis of your input can be controlled with its re
 
 <h2 id="getting-started">Getting started</h2>
 <p>NATTEN supports PyTorch version 2.7 and later, and Python 3.9 - 3.12 (everything PyTorch supports).</p>
-<p>Please refer to <a href="install.html">install instructions</a> for more details.</p>
+<p>Please refer to <a href="install/">install instructions</a> for more details.</p>
 <h3 id="release-v0200"><img alt="🔥" class="twemoji" src="https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f525.svg" title=":fire:" /> Release v0.20.0</h3>
 <p>NATTEN has undergone a massive change list the last release (v0.17.5), so we strongly recommend
 reading our new updated documentation in this webpage before upgrading.</p>
-<p>The new release adds our <a href="backends.html#hopper-fna-fmha">Hopper FNA</a> and
-<a href="backends.html#blackwell-fna-fmha">Blackwell FNA</a> kernels, bringing you massive speedups on modern
+<p>The new release adds our <a href="backends/#hopper-fna-fmha">Hopper FNA</a> and
+<a href="backends/#blackwell-fna-fmha">Blackwell FNA</a> kernels, bringing you massive speedups on modern
 data center class NVIDIA GPUs such as the H100 and B200.
-It also speeds up inference in our existing <a href="backends.html#cutlass-fna-fmha">Ampere FNA</a> kernels up
+It also speeds up inference in our existing <a href="backends/#cutlass-fna-fmha">Ampere FNA</a> kernels up
 to 1.47X in fully block-sparse cases, provides much cleaner error reporting, ships with our
 profiling toolkit, and so much more!</p>
 <h2 id="license">License</h2>
