@@ -33,6 +33,10 @@
   }
 }
 
+.md-header__button.md-logo {
+  padding-top: 0.21rem;
+}
+
 @media screen and (max-width: 76.1875em) {
   .md-header__button.md-logo {
     display: block;
@@ -41,6 +45,10 @@
 
 label[for="__drawer"].md-header__button.md-icon {
   order: -1;
+}
+
+[dir="ltr"] .md-header__title {
+  margin-left: .2rem;
 }
 
 .image-box {
