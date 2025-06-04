@@ -795,32 +795,65 @@ For more information refer to
 </span></code></pre></div>
 </details>
 <h2 id="build-from-source">Build from source</h2>
-<p>First make sure that you have your preferred PyTorch build installed, since NATTEN's setup script
-depends requires PyTorch to run. Once set up, first clone and install NATTEN's dependencies:</p>
+<p>First make sure that you have your preferred PyTorch build installed, since NATTEN's setup
+script depends requires PyTorch to even run. Once set up, just clone, and run <code class="language-python highlight"><span class="n">make</span></code>:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>git<span class="w"> </span>clone<span class="w"> </span>--recursive<span class="w"> </span>https://github.com/SHI-Labs/NATTEN
 </span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nb">cd</span><span class="w"> </span>NATTEN
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt<span class="w"> </span><span class="c1"># (1)!</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>make
 </span></code></pre></div>
+<details class="question">
+<summary>Dependencies &amp; Requirements</summary>
+<p>Obviously, Python and <a href="https://pytorch.org/">PyTorch</a>.</p>
+<p class="annotate">Builds with <code class="language-python highlight"><span class="n">libnatten</span></code> require <code class="language-python highlight"><span class="n">cmake</span></code> (1), CUDA runtime (2), and CUDA Toolkit (3).</p>
 <ol>
-<li>Equivalent to <code class="language-bash highlight">pip<span class="w"> </span>install<span class="w"> </span>packaging<span class="w"> </span>torch</code>.</li>
+<li>
+<p>Ideally install system-wide, but you can also install via PyPI:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>pip<span class="w"> </span>install<span class="w"> </span><span class="nv">cmake</span><span class="o">==</span><span class="m">3</span>.20.3
+</span></code></pre></div>
+</li>
+<li>
+<p>Usually ships with the CUDA driver. As long as you can run SMI successfully, you should be
+    good:</p>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>nvidia-smi
+</span></code></pre></div>
+</li>
+<li>
+<p>Mainly for the CUDA compiler. Confirm you have it by running:</p>
+<p><div class="language-shell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>which<span class="w"> </span>nvcc
+</span></code></pre></div>
+<div class="result" markdown></p>
+<div class="language-text highlight"><pre><span></span><code>/usr/bin/nvcc
+</code></pre></div>
+</div>
+<p>to make sure it exists, and then confirming the CUDA toolkit version reported is 12.0 or
+higher:</p>
+<p><div class="language-text highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>nvcc --version
+</span></code></pre></div>
+<div class="result" markdown></p>
+<div class="language-text highlight"><pre><span></span><code>nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2023 NVIDIA Corporation
+Built on Tue_Aug_15_22:02:13_PDT_2023
+Cuda compilation tools, release 12.2, V12.2.140
+Build cuda_12.2.r12.2/compiler.33191640_0
+</code></pre></div>
+</div>
+</li>
 </ol>
+<p><code class="language-python highlight"><span class="n">libnatten</span></code> depends heavily on <a href="https://github.com/NVIDIA/cutlass/">CUTLASS</a>, which is a header
+only open source library that gets fetched as a submodule, so you don't need to install anything
+for that.</p>
+</details>
 <p>If you only have a single GPU architecture in your system, you can let NATTEN automatically detect
-the architecture and simply use:</p>
-<div class="language-bash highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>make
-</span></code></pre></div>
-<p>to start building.</p>
-<p>You can enable verbose mode to view more details, and compilation progress:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">make</span> <span class="n">VERBOSE</span><span class="o">=</span><span class="mi">1</span>
-</span></code></pre></div>
+the architecture.</p>
 <p>If you want to specify your target GPU architecture(s) manually:
-<div class="language-python highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.9&quot;</span> <span class="c1"># (1)!</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;9.0&quot;</span> <span class="c1"># (2)!</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;10.0&quot;</span> <span class="c1"># (3)!</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a>
-</span><span id="__span-7-7"><a id="__codelineno-7-7" name="__codelineno-7-7" href="#__codelineno-7-7"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.0;8.6;9.0;10.0&quot;</span> <span class="c1"># (4)!</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.9&quot;</span> <span class="c1"># (1)!</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;9.0&quot;</span> <span class="c1"># (2)!</span>
+</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;10.0&quot;</span> <span class="c1"># (3)!</span>
+</span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">make</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.0;8.6;9.0;10.0&quot;</span> <span class="c1"># (4)!</span>
 </span></code></pre></div></p>
 <ol>
 <li>Build targeting SM89 (Ada Lovelace)</li>
@@ -836,16 +869,19 @@ generate around 60 build targets. If your use case demands it, you can use your 
 <a href="https://github.com/SHI-Labs/NATTEN/tree/main/scripts">our repository</a>) and increase the number of
 targets.</p>
 <p>You can customize the number of workers as follows:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">make</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">16</span> <span class="c1"># (1)!</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="n">make</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">64</span> <span class="c1"># (2)!</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">make</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">16</span> <span class="c1"># (1)!</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">make</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">64</span> <span class="c1"># (2)!</span>
 </span></code></pre></div>
 <ol>
 <li>Build with 16 parallel workers</li>
 <li>Build with 64 parallel workers</li>
 </ol>
+<p>You can enable verbose mode to view more details, and compilation progress:</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">make</span> <span class="n">VERBOSE</span><span class="o">=</span><span class="mi">1</span>
+</span></code></pre></div>
 <p>It is recommended to run all unit tests when you build from source. It may take up to 30 minutes:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">make</span> <span class="n">test</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">make</span> <span class="n">test</span>
 </span></code></pre></div>
 <p>If you want to do an editable (development) install, use <code class="language-python highlight"><span class="n">make</span> <span class="n">dev</span></code> instead of <code class="language-python highlight"><span class="n">make</span></code>.</p>
 <details class="question">
@@ -861,11 +897,11 @@ case it was "x64 Native Tools Command Prompt for VS".)</p>
 <p>Once in the command prompt, make sure your correct Python environment is in the system path. If
 you're using anaconda, you should be able to do <code class="language-python highlight"><span class="n">conda</span> <span class="n">activate</span> <span class="err">$</span><span class="n">YOUR_ENV_NAME</span></code>.</p>
 <p>Then simply confirm you have PyTorch installed, and use our Windows batch script to build:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span>
-</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">8</span> <span class="c1"># (1)!</span>
-</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a>
-</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="mf">8.9</span> <span class="c1"># (2)!</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span> <span class="n">WORKERS</span><span class="o">=</span><span class="mi">8</span> <span class="c1"># (1)!</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a>
+</span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="n">WindowsBuilder</span><span class="o">.</span><span class="n">bat</span> <span class="n">install</span> <span class="n">CUDA_ARCH</span><span class="o">=</span><span class="mf">8.9</span> <span class="c1"># (2)!</span>
 </span></code></pre></div>
 <ol>
 <li>Build with 8 parallel workers</li>
@@ -876,7 +912,7 @@ compiler tends to throw plenty of warnings at you, but as long as it does not fa
 back the command prompt, just let it keep building.</p>
 <p>Once it's done building, it is highly recommended to run the unit tests to make sure everything
 went as expected:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>WindowsBuilder.bat test
+<div class="language-text highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a>WindowsBuilder.bat test
 </span></code></pre></div></p>
 <details class="warning">
 <summary>PyTorch issue: nvToolsExt not found</summary>
@@ -886,9 +922,9 @@ your system.  This is because nvtoolsext binaries are no longer part of the CUDA
 for Windows starting CUDA 12.0, but the PyTorch cmake still looks for it
 (as of torch==2.2.1).</p>
 <p>The only workaround is to modify the following files:
-<div class="language-text highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Torch\TorchConfig.cmake
-</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\Caffe2Targets.cmake
-</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\public\cuda.cmake
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Torch\TorchConfig.cmake
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\Caffe2Targets.cmake
+</span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a>$PATH_TO_YOUR_PYTHON_ENV\Lib\site-packages\torch\share\cmake\Caffe2\public\cuda.cmake
 </span></code></pre></div></p>
 <p>find all mentions of nvtoolsext (or nvToolsExt), and comment them out, to get past it.</p>
 <p>More information on the issue:
@@ -920,32 +956,32 @@ NATTEN <code class="language-python highlight"><span class="mf">0.20.0</span></c
 </div>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cu126</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cu124</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cpu</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cu124</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cu121</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu121</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu121</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cpu</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <h4 id="0175_1">&lt; <code class="language-python highlight"><span class="mf">0.17.5</span></code></h4>

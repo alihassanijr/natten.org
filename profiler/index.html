@@ -636,15 +636,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#requirements" class="md-nav__link">
-    <span class="md-ellipsis">
-      Requirements
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#arguments" class="md-nav__link">
     <span class="md-ellipsis">
       Arguments
@@ -753,11 +744,13 @@ available in PyTorch's SDPA (cuDNN Attention and Flash Attention v2), as well as
 <p>You can run the profiler script as follows:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>
 </span></code></pre></div>
-<h3 id="requirements">Requirements</h3>
-<p>We recommend installing <code class="language-python highlight"><span class="n">rich</span></code> for the best visual experience, but if you don't have we, profiler
-will fall back to printing an ASCII table.</p>
+<p class="annotate">We recommend installing <code class="language-python highlight"><span class="n">rich</span></code>(1) for the best visual experience, but it is not a requirement.</p>
+<ol>
+<li>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>pip<span class="w"> </span>install<span class="w"> </span>rich
 </span></code></pre></div>
+</li>
+</ol>
 <h3 id="arguments">Arguments</h3>
 <table>
 <thead>
