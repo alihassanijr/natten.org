@@ -76,18 +76,34 @@ label[for="__drawer"].md-header__button.md-icon {
           mask-image: var(--md-admonition-icon--pip-install);
 }
 
+/* ampere example admonition */
+.md-typeset .admonition.ampere-example,
+.md-typeset details.ampere-example {
+  border-color: rgba(118, 185, 0, 0.8);
+}
+.md-typeset .ampere-example > .admonition-title,
+.md-typeset .ampere-example > summary {
+  background-color: rgba(118, 185, 0, 0.2);
+}
+.md-typeset .ampere-example > .admonition-title::before,
+.md-typeset .ampere-example > summary::before {
+  background-color: rgba(118, 185, 0.8);
+  -webkit-mask-image: var(--md-admonition-icon--run-result);
+          mask-image: var(--md-admonition-icon--run-result);
+}
+
 /* hopper example admonition */
 .md-typeset .admonition.hopper-example,
 .md-typeset details.hopper-example {
-  border-color: rgba(118, 185, 0, 0.8);
+  border-color: rgba(118, 185, 0, 0.9);
 }
 .md-typeset .hopper-example > .admonition-title,
 .md-typeset .hopper-example > summary {
-  background-color: rgba(118, 185, 0, 0.2);
+  background-color: rgba(118, 185, 0, 0.3);
 }
 .md-typeset .hopper-example > .admonition-title::before,
 .md-typeset .hopper-example > summary::before {
-  background-color: rgba(118, 185, 0.8);
+  background-color: rgba(118, 185, 0.9);
   -webkit-mask-image: var(--md-admonition-icon--run-result);
           mask-image: var(--md-admonition-icon--run-result);
 }
@@ -99,7 +115,7 @@ label[for="__drawer"].md-header__button.md-icon {
 }
 .md-typeset .blackwell-example > .admonition-title,
 .md-typeset .blackwell-example > summary {
-  background-color: rgba(118, 185, 0, 0.5);
+  background-color: rgba(118, 185, 0, 0.6);
 }
 .md-typeset .blackwell-example > .admonition-title::before,
 .md-typeset .blackwell-example > summary::before {

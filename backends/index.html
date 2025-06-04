@@ -47,8 +47,8 @@
         
         
         
-        <link rel="stylesheet" href="../assets/external/fonts.googleapis.com/css.b402d06e.css">
-        <style>:root{--md-text-font:"Varta";--md-code-font:"Roboto Mono"}</style>
+        <link rel="stylesheet" href="../assets/external/fonts.googleapis.com/css.88b6d3f4.css">
+        <style>:root{--md-text-font:"Varta";--md-code-font:"Victor Mono"}</style>
       
     
     
@@ -894,9 +894,9 @@ To read more about this, we refer you to our
 proposed solutions such as Token Permutation, which we use to build our
 <a href="#hopper-fna-fmha">Hopper</a> and <a href="#blackwell-fna-fmha">Blackwell</a> kernels.</p>
 <h3 id="finding-configurations">Finding configurations</h3>
-<p>You can use <a href="../profiler/#figuring-out-tile-sizes-for-your-use-case">profiler dry runs</a> to find
-configurations for any of our backends, and also find backends compatible with your device and use
-case. You can also use the following functions in your code.</p>
+<p>You can use <a href="../profiler/#dry-run">profiler dry runs</a> to find configurations for any of our
+backends, and also find backends compatible with your device and use case. You can also use the
+following functions in your code.</p>
 <details class="tip">
 <summary>Finding configurations for CUTLASS FMHA/FNA</summary>
 
@@ -1274,9 +1274,9 @@ performance to Flash Attention 3.</p>
 <p>This backend does not fuse multi-dimensional tiling into the kernel, and instead uses
 <a href="https://arxiv.org/abs/2504.16922">Token Permutation</a>.</p>
 <h3 id="finding-configurations_1">Finding configurations</h3>
-<p>You can use <a href="../profiler/#figuring-out-tile-sizes-for-your-use-case">profiler dry runs</a> to find
-configurations for any of our backends, and also find backends compatible with your device and use
-case. You can also use the following functions in your code.</p>
+<p>You can use <a href="../profiler/#dry-run">profiler dry runs</a> to find configurations for any of our
+backends, and also find backends compatible with your device and use case. You can also use the
+following functions in your code.</p>
 <details class="tip">
 <summary>Finding configurations for Hopper FMHA/FNA</summary>
 
@@ -1502,9 +1502,9 @@ cuDNN's Blackwell Attention.</p>
 <p>This backend does not fuse multi-dimensional tiling into the kernel, and instead uses
 <a href="https://arxiv.org/abs/2504.16922">Token Permutation</a>.</p>
 <h3 id="finding-configurations_2">Finding configurations</h3>
-<p>You can use <a href="../profiler/#figuring-out-tile-sizes-for-your-use-case">profiler dry runs</a> to find
-configurations for any of our backends, and also find backends compatible with your device and use
-case. You can also use the following functions in your code.</p>
+<p>You can use <a href="../profiler/#dry-run">profiler dry runs</a> to find configurations for any of our
+backends, and also find backends compatible with your device and use case. You can also use the
+following functions in your code.</p>
 <details class="tip">
 <summary>Finding configurations for Blackwell FMHA/FNA</summary>
 
@@ -1728,9 +1728,9 @@ the Hopper and Blackwell backends.</p>
 legacy Flex mask will be used.
 If tile shapes are specified, it will use token permutation.</p>
 <h3 id="finding-configurations_3">Finding configurations</h3>
-<p>You can use <a href="../profiler/#figuring-out-tile-sizes-for-your-use-case">profiler dry runs</a> to find
-configurations for any of our backends, and also find backends compatible with your device and use
-case. You can also use the following functions in your code.</p>
+<p>You can use <a href="../profiler/#dry-run">profiler dry runs</a> to find configurations for any of our
+backends, and also find backends compatible with your device and use case. You can also use the
+following functions in your code.</p>
 <details class="tip">
 <summary>Finding configurations for Flex FMHA/FNA</summary>
 

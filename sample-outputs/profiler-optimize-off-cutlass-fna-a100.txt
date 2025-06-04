@@ -1,0 +1,10 @@
+                                            Profiler results
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Framework ┃       Kernel category        ┃ Arch ┃           Operation           ┃ # calls ┃  Runtime  ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩
+│  CUTLASS  │             FNA              │ Sm80 │         FusedForward          │    1    │ 558.103ms │
+│  CUTLASS  │             FNA              │ Sm80 │         FusedBackward         │    1    │  1.444s   │
+│    N/A    │          at.native           │  -   │ vectorized_elementwise_kernel │    5    │  2.403ms  │
+│    N/A    │ natten.cuda.reduction.kernel │  -   │         ComputeDelta          │    1    │  1.465ms  │
+│           │                              │      │             Total             │         │  2.006s   │
+└───────────┴──────────────────────────────┴──────┴───────────────────────────────┴─────────┴───────────┘

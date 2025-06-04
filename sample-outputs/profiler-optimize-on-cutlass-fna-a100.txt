@@ -1,0 +1,21 @@
+           Best configuration            
+┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┓
+┃       Parameter        ┃    Value     ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━┩
+│        backend         │ cutlass-fna  │
+│      fmha_backend      │ cutlass-fmha │
+│      q_tile_shape      │  (2, 4, 8)   │
+│     kv_tile_shape      │  (2, 8, 8)   │
+│ backward_q_tile_shape  │  (2, 8, 4)   │
+│ backward_kv_tile_shape │  (2, 8, 4)   │
+└────────────────────────┴──────────────┘
+
+                                           Profiler results
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
+┃ Framework ┃       Kernel category        ┃ Arch ┃           Operation           ┃ # calls ┃ Runtime ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩
+│  CUTLASS  │             FNA              │ Sm80 │         FusedBackward         │    1    │ 1.183s  │
+│    N/A    │          at.native           │  -   │ vectorized_elementwise_kernel │    3    │ 2.237ms │
+│    N/A    │ natten.cuda.reduction.kernel │  -   │         ComputeDelta          │    1    │ 1.463ms │
+│           │                              │      │             Total             │         │ 1.187s  │
+└───────────┴──────────────────────────────┴──────┴───────────────────────────────┴─────────┴─────────┘
