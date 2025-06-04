@@ -33,6 +33,15 @@
   }
 }
 
+@media screen and (max-width: 76.1875em) {
+  .md-header__button.md-logo {
+    display: block;
+  }
+}
+
+label[for="__drawer"].md-header__button.md-icon {
+  order: -1;
+}
 
 .image-box {
 }
