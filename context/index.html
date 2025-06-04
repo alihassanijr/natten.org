@@ -47,8 +47,8 @@
         
         
         
-        <link rel="stylesheet" href="../assets/external/fonts.googleapis.com/css.88b6d3f4.css">
-        <style>:root{--md-text-font:"Varta";--md-code-font:"Victor Mono"}</style>
+        <link rel="stylesheet" href="../assets/external/fonts.googleapis.com/css.f511f042.css">
+        <style>:root{--md-text-font:"Varta";--md-code-font:"Cascadia Mono"}</style>
       
     
     
@@ -824,11 +824,11 @@
 <h1 id="global-context">Global context</h1>
 <p>Certain features in NATTEN are guarded by a global context. Those features are:</p>
 <ul>
-<li><em>KV parallelism in FNA backward</em>: necessary for speeding up training, but can introduce
+<li><strong>KV parallelism in FNA backward</strong>: necessary for speeding up training, but can introduce
     non-deterministic behavior, and increased memory footprint. This is standard in almost all
     fused attention implementations. <a href="#kv-parallelism-in-fna-fmha">Read more</a>.</li>
-<li><em>Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></em>: Heavily experimental, and may lead to incorrect behavior, but
-    users can choose to allow it at their own risk. <a href="#flex-attention-torchcompile">Read more</a>.</li>
+<li><strong>Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></strong>: Heavily experimental, and may lead to incorrect behavior,
+    but users can choose to allow it at their own risk. <a href="#flex-attention-torchcompile">Read more</a>.</li>
 </ul>
 <h2 id="kv-parallelism-in-fna-fmha">KV parallelism in FNA / FMHA</h2>
 <p>FNA (as well as most FMHA) backward pass implementations need to parallelize across the KV sequence,

@@ -45,8 +45,8 @@
         
         
         
-        <link rel="stylesheet" href="../assets/external/fonts.googleapis.com/css.88b6d3f4.css">
-        <style>:root{--md-text-font:"Varta";--md-code-font:"Victor Mono"}</style>
+        <link rel="stylesheet" href="../assets/external/fonts.googleapis.com/css.f511f042.css">
+        <style>:root{--md-text-font:"Varta";--md-code-font:"Cascadia Mono"}</style>
       
     
     
@@ -662,13 +662,13 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#examples" class="md-nav__link">
+  <a href="#hopper-and-blackwell-examples" class="md-nav__link">
     <span class="md-ellipsis">
-      Examples
+      Hopper and Blackwell Examples
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Examples">
+    <nav class="md-nav" aria-label="Hopper and Blackwell Examples">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -783,8 +783,8 @@ configurations are available on your GPU and for your specific use case.</p>
 highlighting <a href="#dry-run">dry run mode</a>, which lists out all available backends and their
 configurations, and <a href="#optimize">optimize mode</a>, which picks a backend and configuration for you by
 running reasonable choices and finding the fastest one.</p>
-<p>There's also some <a href="#examples">examples</a> highlighting the performance of our new Hopper FNA and
-Blackwell FNA kernels.</p>
+<p>There's also some <a href="#hopper-and-blackwell-examples">examples</a> highlighting the performance of our
+new Hopper FNA and Blackwell FNA kernels.</p>
 <h2 id="arguments">Arguments</h2>
 <table>
 <thead>
@@ -1289,33 +1289,34 @@ configurations just for this use case.</p>
 <div class="result">
 <details class="ampere-example">
 <summary>Sample output from running on A100</summary>
-<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>           Best configuration            
+<div class="language-text highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>           Best configuration
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>┏━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━┓
 </span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a>┃       Parameter        ┃    Value     ┃
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>┡━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━┩
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a>│        backend         │ cutlass-fna  │
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>│      fmha_backend      │ cutlass-fmha │
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>│      q_tile_shape      │  (2, 4, 8)   │
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a>│      q_tile_shape      │  (2, 8, 4)   │
 </span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>│     kv_tile_shape      │  (2, 8, 8)   │
-</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>│ backward_q_tile_shape  │  (2, 8, 4)   │
-</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>│ backward_kv_tile_shape │  (2, 8, 4)   │
+</span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a>│ backward_q_tile_shape  │  (2, 8, 8)   │
+</span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a>│ backward_kv_tile_shape │  (2, 8, 8)   │
 </span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a>└────────────────────────┴──────────────┘
 </span><span id="__span-9-12"><a id="__codelineno-9-12" name="__codelineno-9-12" href="#__codelineno-9-12"></a>
-</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>                                           Profiler results
-</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━┓
-</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>┃ Framework ┃       Kernel category        ┃ Arch ┃           Operation           ┃ # calls ┃ Runtime ┃
-</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━┩
-</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>│  CUTLASS  │             FNA              │ Sm80 │         FusedBackward         │    1    │ 1.183s  │
-</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>│    N/A    │          at.native           │  -   │ vectorized_elementwise_kernel │    3    │ 2.237ms │
-</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>│    N/A    │ natten.cuda.reduction.kernel │  -   │         ComputeDelta          │    1    │ 1.463ms │
-</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>│           │                              │      │             Total             │         │ 1.187s  │
-</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>└───────────┴──────────────────────────────┴──────┴───────────────────────────────┴─────────┴─────────┘
+</span><span id="__span-9-13"><a id="__codelineno-9-13" name="__codelineno-9-13" href="#__codelineno-9-13"></a>                                            Profiler results
+</span><span id="__span-9-14"><a id="__codelineno-9-14" name="__codelineno-9-14" href="#__codelineno-9-14"></a>┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┓
+</span><span id="__span-9-15"><a id="__codelineno-9-15" name="__codelineno-9-15" href="#__codelineno-9-15"></a>┃ Framework ┃       Kernel category        ┃ Arch ┃           Operation           ┃ # calls ┃  Runtime  ┃
+</span><span id="__span-9-16"><a id="__codelineno-9-16" name="__codelineno-9-16" href="#__codelineno-9-16"></a>┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩
+</span><span id="__span-9-17"><a id="__codelineno-9-17" name="__codelineno-9-17" href="#__codelineno-9-17"></a>│  CUTLASS  │             FNA              │ Sm80 │         FusedForward          │    1    │ 221.562ms │
+</span><span id="__span-9-18"><a id="__codelineno-9-18" name="__codelineno-9-18" href="#__codelineno-9-18"></a>│  CUTLASS  │             FNA              │ Sm80 │         FusedBackward         │    1    │  1.157s   │
+</span><span id="__span-9-19"><a id="__codelineno-9-19" name="__codelineno-9-19" href="#__codelineno-9-19"></a>│    N/A    │          at.native           │  -   │ vectorized_elementwise_kernel │    2    │ 744.192us │
+</span><span id="__span-9-20"><a id="__codelineno-9-20" name="__codelineno-9-20" href="#__codelineno-9-20"></a>│    N/A    │ natten.cuda.reduction.kernel │  -   │         ComputeDelta          │    1    │  1.463ms  │
+</span><span id="__span-9-21"><a id="__codelineno-9-21" name="__codelineno-9-21" href="#__codelineno-9-21"></a>│           │                              │      │             Total             │         │  1.381s   │
+</span><span id="__span-9-22"><a id="__codelineno-9-22" name="__codelineno-9-22" href="#__codelineno-9-22"></a>└───────────┴──────────────────────────────┴──────┴───────────────────────────────┴─────────┴───────────┘
 </span></code></pre></div>
 </details>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>Running this took over an hour, minutes, since there are so many unique configurations for
+<p>Running this took over an hour, since there are so many unique configurations for
 backward pass, and that, well, it's a pretty big use case.
 But remember, this only needs to be done once.</p>
 <p>Alternatively, you can always try to set batch and heads to 1 (when there's at least a few
@@ -1324,13 +1325,14 @@ case. It can get you most of the way, especially on newer architectures that hav
 scheduling.</p>
 </div>
 <p>In this case, the default case's runtime was approximately 2 seconds, while the optimized case was
-at ~1.19 seconds. That's <strong>1.69X speedup</strong>!</p>
+at approximately 1.4 seconds, which is <strong>1.45X speedup</strong>.
+If we look at just forward pass, it's ~ 558 ms vs ~ 222 ms, which is <strong>2.5X speedup</strong>!</p>
 <p>However, we plan to eventually integrate our new
 <strong><a href="https://arxiv.org/abs/2504.16922">NATTEN Simulator</a></strong> with this feature, so that we can optimize
 faster by ruling out obviously terrible configurations, and only search a fraction of the total per
 use case. In addition, the Simulator can also make other recommendations, like what <code class="language-python highlight"><span class="n">stride</span></code> and
 <code class="language-python highlight"><span class="n">dilation</span></code> values give you the best speedups!</p>
-<h2 id="examples">Examples</h2>
+<h2 id="hopper-and-blackwell-examples">Hopper and Blackwell Examples</h2>
 <h3 id="1-d-use-case">1-D use case</h3>
 <p>In this example, we try to measure the runtime for self attention, two forms of neighborhood
 attention, and blocked attention (also implemented by NATTEN), on a 32K 1-D sequence.</p>
