@@ -1015,6 +1015,23 @@ backends.</p>
 </tr>
 <tr>
 <td colspan="1" rowspan="1">
+<p><code class="language-bash highlight">--try-fuse-add-kv</code></p>
+</td>
+<td colspan="1" rowspan="1">
+<p>Try to fuse additional KV (cross attention) into the FNA kernel,
+if any (<code class="language-bash highlight">--add-kv<span class="w"> </span>&gt;<span class="w"> </span><span class="m">0</span></code>).
+This is currently only supported by <code class="language-python highlight"><span class="n">blackwell</span><span class="o">-</span><span class="n">fna</span></code>, and has no
+effect on other backends.</p>
+<details class="warning" open="open">
+<summary>Experimental feature</summary>
+<p>This feature may be removed in the future, as it rarely
+provides any benefit to separate attention branches and
+<a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="../operations/#natten.merge_attentions">attention merging</a>.</p>
+</details>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">
 <p><code class="language-bash highlight">--warmup-steps</code></p>
 </td>
 <td colspan="1" rowspan="1">

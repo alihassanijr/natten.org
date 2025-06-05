@@ -797,7 +797,8 @@ best settings.</p>
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">run_persistent_kernel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">kernel_schedule</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">torch_compile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">try_fuse_additional_kv</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1027,10 +1028,11 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             <td>
               <div class="doc-md-description">
                 <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
-Some backends directly fuse the cross-attention into the same neighborhood attention
-kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others perform a separate cross-attention using
-NATTEN's FMHA backends, and merge the results. You can customize arguments to
-<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a dict here.</p>
+Some backends can directly fuse the cross-attention into the same neighborhood
+attention kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others have to perform a separate
+cross-attention using NATTEN's FMHA backends, and <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a> the
+results. You can customize arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a
+dictionary here.</p>
               </div>
             </td>
           </tr>
@@ -1167,6 +1169,24 @@ do not recommend it, and it is guarded by context flags. Read more in
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code>try_fuse_additional_kv</code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Some backends may support fusing cross-attention (additional
+KV) into the FNA kernel, instead of having to do a separate
+<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> and then <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a>. This can only
+be supported in backends using Token Permutation for now, which means when there is
+dilation, there could be additional memory operations and memory usage if this fusion
+occurs. For now, only the <code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code> backend supports this.
+We recommend using the <a href="../profiler/">profiler</a> to see if this option is suitable for
+your use case before trying it.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -1228,7 +1248,8 @@ do not recommend it, and it is guarded by context flags. Read more in
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">run_persistent_kernel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">kernel_schedule</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">torch_compile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">try_fuse_additional_kv</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1468,10 +1489,11 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             <td>
               <div class="doc-md-description">
                 <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
-Some backends directly fuse the cross-attention into the same neighborhood attention
-kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others perform a separate cross-attention using
-NATTEN's FMHA backends, and merge the results. You can customize arguments to
-<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a dict here.</p>
+Some backends can directly fuse the cross-attention into the same neighborhood
+attention kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others have to perform a separate
+cross-attention using NATTEN's FMHA backends, and <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a> the
+results. You can customize arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a
+dictionary here.</p>
               </div>
             </td>
           </tr>
@@ -1609,6 +1631,24 @@ do not recommend it, and it is guarded by context flags. Read more in
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code>try_fuse_additional_kv</code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Some backends may support fusing cross-attention (additional
+KV) into the FNA kernel, instead of having to do a separate
+<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> and then <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a>. This can only
+be supported in backends using Token Permutation for now, which means when there is
+dilation, there could be additional memory operations and memory usage if this fusion
+occurs. For now, only the <code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code> backend supports this.
+We recommend using the <a href="../profiler/">profiler</a> to see if this option is suitable for
+your use case before trying it.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -1670,7 +1710,8 @@ do not recommend it, and it is guarded by context flags. Read more in
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">run_persistent_kernel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">kernel_schedule</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">torch_compile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">try_fuse_additional_kv</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -1910,10 +1951,11 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             <td>
               <div class="doc-md-description">
                 <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
-Some backends directly fuse the cross-attention into the same neighborhood attention
-kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others perform a separate cross-attention using
-NATTEN's FMHA backends, and merge the results. You can customize arguments to
-<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a dict here.</p>
+Some backends can directly fuse the cross-attention into the same neighborhood
+attention kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others have to perform a separate
+cross-attention using NATTEN's FMHA backends, and <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a> the
+results. You can customize arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a
+dictionary here.</p>
               </div>
             </td>
           </tr>
@@ -2048,6 +2090,24 @@ cooperative), or <code class="language-python highlight"><span class="s2">&quot;
 compile the attention kernel. Due to this being an experimental feature in PyTorch, we
 do not recommend it, and it is guarded by context flags. Read more in
 <a href="../context/#flex-attention-torchcompile">Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></a>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>try_fuse_additional_kv</code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Some backends may support fusing cross-attention (additional
+KV) into the FNA kernel, instead of having to do a separate
+<a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> and then <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a>. This can only
+be supported in backends using Token Permutation for now, which means when there is
+dilation, there could be additional memory operations and memory usage if this fusion
+occurs. For now, only the <code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code> backend supports this.
+We recommend using the <a href="../profiler/">profiler</a> to see if this option is suitable for
+your use case before trying it.</p>
               </div>
             </td>
           </tr>
