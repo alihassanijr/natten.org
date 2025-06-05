@@ -885,8 +885,8 @@ attention (FNA).</p>
 multiple architectures: SM50 (Maxwell), SM70 (Volta), SM75 (Turing), and SM80 (Ampere).
 Ampere RTX (SM86), and later architectures such as Ada (SM89), Hopper (SM90), and Blackwell (SM100)
 can also use these kernels, but the latter two have much more performant dedicated kernels.
-Generally speaking, you can use these kernels on any NVIDIA GPU with compute capability &gt;= 5.0, and
-you can use it both for training and inference.</p>
+More generally, you can use these kernels on any NVIDIA GPU with compute capability &gt;= 5.0, and
+both for training and inference.</p>
 <p>This backend fuses multi-dimensional tiling directly into the kernel, but at the same time may
 suffer from additional overhead of software predication.
 To read more about this, we refer you to our
@@ -1718,7 +1718,7 @@ and KV tile <em>shapes</em>.</p>
 <p class="admonition-title">Info</p>
 <p>This feature requires PyTorch &gt;= 2.7.</p>
 </div>
-<p>This backend is PyTorch-native, and supports a wide variety of devices (CPU, ROCm, and CUDA).
+<p>This backend is PyTorch-native, and supports some non-NVIDIA devices as well (CPU and ROCm).
 It is based on 
 <a href="https://docs.pytorch.org/docs/stable/nn.attention.flex_attention.html#module-torch.nn.attention.flex_attention">Flex Attention</a>.</p>
 <p>Since this backend is implemented in PyTorch, fusion of multi-dimensional tiling is not possible.

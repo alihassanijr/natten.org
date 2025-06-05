@@ -730,15 +730,15 @@
 
 <h1 id="operations">Operations</h1>
 <p>In this page we list our PyTorch Autograd-compatible operations.
-Most of these operations come with performance knobs, which we call "configurations", and some of
-these configurations are specific to certain <a href="../backends/">backends</a>.</p>
-<p>Leaving those knobs to the default gets you most of the way, but to squeeze out the maximum
-performance achievable, we highly recommend looking at <a href="../backends/">backends</a>, or just using our
-<a href="../profiler/">profiler toolkit</a> and its
+These operations come with performance knobs (configurations), some of which are specific to
+certain <a href="../backends/">backends</a>.</p>
+<p>Changing those knobs is completely optional, and NATTEN will continue to be functionally correct in
+all cases. However, to squeeze out the maximum performance achievable, we highly recommend looking
+at <a href="../backends/">backends</a>, or just using our <a href="../profiler/">profiler toolkit</a> and its
 <a href="../profiler/#dry-run">dry run feature</a> to navigate through
-available backends and their valid options for your specific use case and device architecture.
-You can also use the profiler's <a href="../profiler/#optimize">optimize</a> feature to automatically find the
-best settings.</p>
+available backends and their valid configurations for your specific use case and GPU architecture.
+You can also use the profiler's <a href="../profiler/#optimize">optimize</a> feature to search and find the
+best configuration.</p>
 <h2 id="neighborhood-attention">Neighborhood Attention</h2>
 
 
@@ -786,7 +786,7 @@ best settings.</p>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">scale</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">additional_keys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">additional_values</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">additional_kv_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">attention_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">backend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">q_tile_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">kv_tile_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -1021,22 +1021,6 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code>additional_kv_kwargs</code></td>
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
-Some backends can directly fuse the cross-attention into the same neighborhood
-attention kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others have to perform a separate
-cross-attention using NATTEN's FMHA backends, and <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a> the
-results. You can customize arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a
-dictionary here.</p>
-              </div>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
             <td><code>backend</code></td>
             <td>
                   <code><span title="str">str</span></code>
@@ -1057,7 +1041,8 @@ Refer to <a href="../backends/">backends</a> for more information.</p>
             <td>
               <div class="doc-md-description">
                 <p>1-D Tile shape for the query token layout in the forward pass
-kernel. You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
+kernel. You can use <a href="../profiler/">profiler</a> to find valid choices for your use case,
+and search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1070,7 +1055,7 @@ kernel. You can use <a href="../profiler/">profiler</a> to find valid choices fo
               <div class="doc-md-description">
                 <p>1-D Tile shape for the key-value token layout in the forward
 pass kernel. You can use <a href="../profiler/">profiler</a> to find valid choices for your use
-case.</p>
+case, and search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1083,7 +1068,8 @@ case.</p>
               <div class="doc-md-description">
                 <p>1-D Tile shape for the query token layout in the
 backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
-You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
+You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
+search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1096,7 +1082,8 @@ You can use <a href="../profiler/">profiler</a> to find valid choices for your u
               <div class="doc-md-description">
                 <p>1-D Tile shape for the key/value token layout in the
 backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
-You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
+You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
+search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1170,6 +1157,39 @@ do not recommend it, and it is guarded by context flags. Read more in
             </td>
           </tr>
           <tr class="doc-section-item">
+            <td><code>attention_kwargs</code></td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>arguments to the <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> operator, if used to
+implement neighborhood cross-attention, or self attention as a fast path for
+neighborhood attention.</p>
+<p>If <code class="language-python highlight"><span class="n">additional_</span><span class="p">{</span><span class="n">keys</span><span class="p">,</span><span class="n">values</span><span class="p">}</span></code> are specified, NATTEN usually performs a separate
+cross-attention using our <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> operator, and
+<a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merges</a> the results.</p>
+<p>If for a given use case, the neighborhood attention problem is equivalent to self
+attention (not causal, <code class="language-python highlight"><span class="n">kernel_size</span> <span class="o">==</span> <span class="n">seqlen</span></code>), NATTEN will also attempt to directly
+use <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a>.</p>
+<p>You can override arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> by passing a
+dictionary here.</p>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">out</span> <span class="o">=</span> <span class="n">na1d</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="n">kernel_size</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">attention_kwargs</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="s2">&quot;backend&quot;</span><span class="p">:</span> <span class="s2">&quot;blackwell-fmha&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="s2">&quot;run_persistent_kernel&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="p">}</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
             <td><code>try_fuse_additional_kv</code></td>
             <td>
                   <code><span title="bool">bool</span></code>
@@ -1237,7 +1257,7 @@ your use case before trying it.</p>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">scale</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">additional_keys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">additional_values</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">additional_kv_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">attention_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">backend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">q_tile_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">kv_tile_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -1482,22 +1502,6 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code>additional_kv_kwargs</code></td>
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
-Some backends can directly fuse the cross-attention into the same neighborhood
-attention kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others have to perform a separate
-cross-attention using NATTEN's FMHA backends, and <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a> the
-results. You can customize arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a
-dictionary here.</p>
-              </div>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
             <td><code>backend</code></td>
             <td>
                   <code><span title="str">str</span></code>
@@ -1519,7 +1523,7 @@ Refer to <a href="../backends/">backends</a> for more information.</p>
               <div class="doc-md-description">
                 <p>2-D Tile shape for the query token layout in the forward
 pass kernel. You can use <a href="../profiler/">profiler</a> to find valid choices for your use
-case.</p>
+case, and search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1532,7 +1536,7 @@ case.</p>
               <div class="doc-md-description">
                 <p>2-D Tile shape for the key-value token layout in the
 forward pass kernel. You can use <a href="../profiler/">profiler</a> to find valid choices for your
-use case.</p>
+use case, and search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1545,7 +1549,8 @@ use case.</p>
               <div class="doc-md-description">
                 <p>2-D Tile shape for the query token layout in the
 backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
-You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
+You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
+search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1558,7 +1563,8 @@ You can use <a href="../profiler/">profiler</a> to find valid choices for your u
               <div class="doc-md-description">
                 <p>2-D Tile shape for the key/value token layout in
 the backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
-You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
+You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
+search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1632,6 +1638,39 @@ do not recommend it, and it is guarded by context flags. Read more in
             </td>
           </tr>
           <tr class="doc-section-item">
+            <td><code>attention_kwargs</code></td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>arguments to the <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> operator, if used to
+implement neighborhood cross-attention, or self attention as a fast path for
+neighborhood attention.</p>
+<p>If <code class="language-python highlight"><span class="n">additional_</span><span class="p">{</span><span class="n">keys</span><span class="p">,</span><span class="n">values</span><span class="p">}</span></code> are specified, NATTEN usually performs a separate
+cross-attention using our <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> operator, and
+<a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merges</a> the results.</p>
+<p>If for a given use case, the neighborhood attention problem is equivalent to self
+attention (not causal along any dims, <code class="language-python highlight"><span class="n">kernel_size</span> <span class="o">==</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span></code>), NATTEN will also
+attempt to directly use <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a>.</p>
+<p>You can override arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> by passing a
+dictionary here.</p>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">out</span> <span class="o">=</span> <span class="n">na2d</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="n">kernel_size</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">attention_kwargs</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="s2">&quot;backend&quot;</span><span class="p">:</span> <span class="s2">&quot;blackwell-fmha&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="s2">&quot;run_persistent_kernel&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="p">}</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
             <td><code>try_fuse_additional_kv</code></td>
             <td>
                   <code><span title="bool">bool</span></code>
@@ -1699,7 +1738,7 @@ your use case before trying it.</p>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">scale</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">additional_keys</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">additional_values</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
-</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">additional_kv_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">attention_kwargs</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">backend</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">q_tile_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a>    <span class="n">kv_tile_shape</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
@@ -1944,22 +1983,6 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
       </thead>
       <tbody>
           <tr class="doc-section-item">
-            <td><code>additional_kv_kwargs</code></td>
-            <td>
-                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>]</code>
-            </td>
-            <td>
-              <div class="doc-md-description">
-                <p>arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">cross attention</a>, if used.
-Some backends can directly fuse the cross-attention into the same neighborhood
-attention kernel (<code class="language-python highlight"><span class="s2">&quot;blackwell-fna&quot;</span></code>), while others have to perform a separate
-cross-attention using NATTEN's FMHA backends, and <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merge</a> the
-results. You can customize arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">the latter</a> by passing a
-dictionary here.</p>
-              </div>
-            </td>
-          </tr>
-          <tr class="doc-section-item">
             <td><code>backend</code></td>
             <td>
                   <code><span title="str">str</span></code>
@@ -1981,7 +2004,7 @@ Refer to <a href="../backends/">backends</a> for more information.</p>
               <div class="doc-md-description">
                 <p>3-D Tile shape for the query token layout in the
 forward pass kernel. You can use <a href="../profiler/">profiler</a> to find valid choices for your
-use case.</p>
+use case, and search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -1994,7 +2017,7 @@ use case.</p>
               <div class="doc-md-description">
                 <p>3-D Tile shape for the key-value token layout in the
 forward pass kernel. You can use <a href="../profiler/">profiler</a> to find valid choices for your
-use case.</p>
+use case, and search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -2007,7 +2030,8 @@ use case.</p>
               <div class="doc-md-description">
                 <p>3-D Tile shape for the query token layout in
 the backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
-You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
+You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
+search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -2020,7 +2044,8 @@ You can use <a href="../profiler/">profiler</a> to find valid choices for your u
               <div class="doc-md-description">
                 <p>3-D Tile shape for the key/value token
 layout in the backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code>
-backend. You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
+backend. You can use <a href="../profiler/">profiler</a> to find valid choices for your use case,
+and search for the best combination.</p>
               </div>
             </td>
           </tr>
@@ -2090,6 +2115,39 @@ cooperative), or <code class="language-python highlight"><span class="s2">&quot;
 compile the attention kernel. Due to this being an experimental feature in PyTorch, we
 do not recommend it, and it is guarded by context flags. Read more in
 <a href="../context/#flex-attention-torchcompile">Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></a>.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td><code>attention_kwargs</code></td>
+            <td>
+                  <code><span title="typing.Optional">Optional</span>[<span title="typing.Dict">Dict</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>arguments to the <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> operator, if used to
+implement neighborhood cross-attention, or self attention as a fast path for
+neighborhood attention.</p>
+<p>If <code class="language-python highlight"><span class="n">additional_</span><span class="p">{</span><span class="n">keys</span><span class="p">,</span><span class="n">values</span><span class="p">}</span></code> are specified, NATTEN usually performs a separate
+cross-attention using our <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> operator, and
+<a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">merges</a> the results.</p>
+<p>If for a given use case, the neighborhood attention problem is equivalent to self
+attention (not causal along any dims, <code class="language-python highlight"><span class="n">kernel_size</span> <span class="o">==</span> <span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">)</span></code>), NATTEN will also
+attempt to directly use <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a>.</p>
+<p>You can override arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="#natten.attention">attention</a> by passing a
+dictionary here.</p>
+<div class="admonition example">
+<p class="admonition-title">Example</p>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">out</span> <span class="o">=</span> <span class="n">na3d</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">kernel_size</span><span class="o">=</span><span class="n">kernel_size</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="o">...</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">attention_kwargs</span><span class="o">=</span><span class="p">{</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>        <span class="s2">&quot;backend&quot;</span><span class="p">:</span> <span class="s2">&quot;blackwell-fmha&quot;</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>        <span class="s2">&quot;run_persistent_kernel&quot;</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>    <span class="p">}</span>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="p">)</span>
+</span></code></pre></div>
+</div>
               </div>
             </td>
           </tr>
@@ -2206,11 +2264,12 @@ your use case before trying it.</p>
     <div class="doc doc-contents ">
 
         <p>Runs standard dot product attention.</p>
-<p>This is intended for implementing unfused neighborhood cross attention, in which we allow every
+<p>This operation is used to implement neighborhood cross attention, in which we allow every
 token to interact with some additional context (<code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code>
-tensors in the neighborhood attention interface).
+tensors in <a class="autorefs autorefs-internal" title="            natten.na1d" href="#natten.na1d">na1d</a>, <a class="autorefs autorefs-internal" title="            natten.na2d" href="#natten.na2d">na2d</a>, and <a class="autorefs autorefs-internal" title="            natten.na3d" href="#natten.na3d">na3d</a>).
 This operator is also used as a fast path for cases where neighborhood attention is equivalent
-to self attention.</p>
+to self attention (not causal along any dims, and <code class="language-python highlight"><span class="n">kernel_size</span></code> is equal to the number of input
+tokens).</p>
 <p>This operation does not call into PyTorch's SDPA, and only runs one of the NATTEN backends
 (<code class="language-python highlight"><span class="n">cutlass</span><span class="o">-</span><span class="n">fmha</span></code>, <code class="language-python highlight"><span class="n">hopper</span><span class="o">-</span><span class="n">fmha</span></code>, <code class="language-python highlight"><span class="n">blackwell</span><span class="o">-</span><span class="n">fmha</span></code>, <code class="language-python highlight"><span class="n">flex</span><span class="o">-</span><span class="n">fmha</span></code>). Reasons for that include being
 able to control performance-related arguments, return logsumexp, and more.
