@@ -2,7 +2,7 @@
 ┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━┓
 ┃ Framework ┃ Kernel category ┃ Arch ┃     Operation      ┃ # calls ┃ Runtime  ┃
 ┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━┩
-│  CUTLASS  │       FNA       │ Sm90 │    FusedForward    │    1    │ 79.196ms │
-│    N/A    │    at.native    │  -   │ elementwise_kernel │    4    │ 5.482ms  │
-│           │                 │      │       Total        │         │ 84.678ms │
+│  CUTLASS  │    attention    │ Sm90 │     FnaForward     │    1    │ 79.043ms │
+│  PyTorch  │   elementwise   │  -   │ elementwise_kernel │    4    │ 5.374ms  │
+│           │                 │      │       Total        │         │ 84.417ms │
 └───────────┴─────────────────┴──────┴────────────────────┴─────────┴──────────┘

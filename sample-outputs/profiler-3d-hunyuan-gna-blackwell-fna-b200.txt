@@ -2,9 +2,8 @@
 ┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┓
 ┃ Framework ┃ Kernel category ┃ Arch  ┃           Operation           ┃ # calls ┃  Runtime  ┃
 ┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩
-│  CUTLASS  │       FNA       │ Sm100 │         FusedForward          │    1    │ 13.588ms  │
-│    N/A    │    at.native    │   -   │ vectorized_elementwise_kernel │    1    │ 215.711us │
-│    N/A    │        -        │   -   │     Memcpy DtoD (Device -     │    1    │ 226.559us │
-│    N/A    │    at.native    │   -   │      elementwise_kernel       │    4    │  5.525ms  │
-│           │                 │       │             Total             │         │ 19.555ms  │
+│  CUTLASS  │    attention    │ Sm100 │          FnaForward           │    1    │ 13.010ms  │
+│  PyTorch  │   elementwise   │   -   │ vectorized_elementwise_kernel │    1    │ 206.623us │
+│  PyTorch  │   elementwise   │   -   │      elementwise_kernel       │    4    │  5.321ms  │
+│           │                 │       │             Total             │         │ 18.538ms  │
 └───────────┴─────────────────┴───────┴───────────────────────────────┴─────────┴───────────┘

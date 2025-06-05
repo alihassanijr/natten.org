@@ -10,13 +10,13 @@
 │ backward_kv_tile_shape │  (2, 8, 8)   │
 └────────────────────────┴──────────────┘
 
-                                            Profiler results
-┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┓
-┃ Framework ┃       Kernel category        ┃ Arch ┃           Operation           ┃ # calls ┃  Runtime  ┃
-┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩
-│  CUTLASS  │             FNA              │ Sm80 │         FusedForward          │    1    │ 221.562ms │
-│  CUTLASS  │             FNA              │ Sm80 │         FusedBackward         │    1    │  1.157s   │
-│    N/A    │          at.native           │  -   │ vectorized_elementwise_kernel │    2    │ 744.192us │
-│    N/A    │ natten.cuda.reduction.kernel │  -   │         ComputeDelta          │    1    │  1.463ms  │
-│           │                              │      │             Total             │         │  1.381s   │
-└───────────┴──────────────────────────────┴──────┴───────────────────────────────┴─────────┴───────────┘
+                                      Profiler results
+┏━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━┳━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━┳━━━━━━━━━━━┓
+┃ Framework ┃ Kernel category ┃ Arch ┃           Operation           ┃ # calls ┃  Runtime  ┃
+┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩
+│  CUTLASS  │    attention    │ Sm80 │          FnaForward           │    1    │ 221.512ms │
+│  CUTLASS  │    reduction    │  -   │           Reduction           │    1    │  1.464ms  │
+│  CUTLASS  │    attention    │ Sm80 │          FnaBackward          │    1    │  1.158s   │
+│  PyTorch  │   elementwise   │  -   │ vectorized_elementwise_kernel │    2    │ 737.376us │
+│           │                 │      │             Total             │         │  1.382s   │
+└───────────┴─────────────────┴──────┴───────────────────────────────┴─────────┴───────────┘
