@@ -15,8 +15,8 @@
 ┃ Framework ┃ Kernel category ┃ Arch ┃           Operation           ┃ # calls ┃  Runtime  ┃
 ┡━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━╇━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━╇━━━━━━━━━━━┩
 │  CUTLASS  │    attention    │ Sm80 │          FnaForward           │    1    │ 221.512ms │
-│  CUTLASS  │    reduction    │  -   │           Reduction           │    1    │  1.464ms  │
 │  CUTLASS  │    attention    │ Sm80 │          FnaBackward          │    1    │  1.158s   │
+│  CUTLASS  │    reduction    │  -   │           Reduction           │    1    │  1.464ms  │
 │  PyTorch  │   elementwise   │  -   │ vectorized_elementwise_kernel │    2    │ 737.376us │
 │           │                 │      │             Total             │         │  1.382s   │
 └───────────┴─────────────────┴──────┴───────────────────────────────┴─────────┴───────────┘

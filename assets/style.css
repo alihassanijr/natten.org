@@ -60,6 +60,12 @@ label[for="__drawer"].md-header__button.md-icon {
   }
 }
 
+.code-caption {
+  text-align: left !important;
+  font-style: normal !important;
+  font-weight: bold;
+}
+
 /* pip install admonition */
 .md-typeset .admonition.pip-install,
 .md-typeset details.pip-install {
