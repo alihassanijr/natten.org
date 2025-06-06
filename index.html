@@ -760,7 +760,8 @@ inference kernels for the
 convolution.
 This means for any self attention problem, you will be able to specify a <code class="language-python highlight"><span class="n">kernel_size</span></code>, <code class="language-python highlight"><span class="n">stride</span></code>,
 and <code class="language-python highlight"><span class="n">dilation</span></code>. Because it's attention, you can also toggle causal masking.</p>
-<p>NATTEN is dedicated to <strong>multi-dimensional</strong> layouts of tokens (i.e. <a class="autorefs autorefs-internal" title="            natten.na2d" href="operations/#natten.na2d">2-D</a> and
+<p>NATTEN is dedicated to <strong>multi-dimensional</strong> layouts of tokens (i.e.
+<a class="autorefs autorefs-internal" title="            natten.na2d" href="operations/#natten.na2d">2-D</a> and
 <a class="autorefs autorefs-internal" title="            natten.na3d" href="operations/#natten.na3d">3-D</a> feature maps).
 Users have the freedom to explore the massive parameter space that NATTEN offers, in which the
 attention span in any dimension/axis of your input can be controlled with its respective
@@ -822,11 +823,12 @@ Please refer to <a href="install/">install instructions</a> for details on how t
 <p>NATTEN has undergone major changes since the last release (<code class="language-python highlight"><span class="mf">0.17.5</span></code>), so we strongly recommend
 reading our new updated documentation in this webpage before upgrading.</p>
 <p>The new release adds our <a href="backends/#hopper-fna-fmha">Hopper FNA</a> and
-<a href="backends/#blackwell-fna-fmha">Blackwell FNA</a> kernels, bringing you 
-<a href="profiler/#hopper-and-blackwell-examples">massive speedups</a> on modern data center class NVIDIA
-GPUs such as the H100 and B200.
-It also speeds up inference in our existing <a href="backends/#cutlass-fna-fmha">Ampere FNA</a> kernels up
-to 1.47X in fully block-sparse cases, provides much cleaner error reporting, ships with our
+<a href="backends/#blackwell-fna-fmha">Blackwell FNA</a> kernels, bringing you
+<a href="profiler/#hopper-and-blackwell-examples">massive speedups</a> on
+modern data center class NVIDIA GPUs such as the H100 and B200.
+It also speeds up inference in our existing
+<a href="backends/#cutlass-fna-fmha">Ampere FNA</a> kernels up to 1.47X in fully
+block-sparse cases, provides much cleaner error reporting, ships with our
 <a href="profiler/">profiling toolkit</a>, and so much more!</p>
 <h2 id="license">License</h2>
 <p>NATTEN is released under the <a href="https://github.com/SHI-Labs/NATTEN/tree/main/LICENSE">MIT License</a>.</p>
