@@ -975,11 +975,10 @@ which is equivalent to blocked attention (a.k.a.
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Key tokens from additional context (i.e. text embeddings in a diffusion
-model, etc.) This allows performing neighborhood cross-attention, where query tokens
-attend to their neighborhood, as well as some fixed additional set of tokens.
-NOTE: <code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
-<code class="language-python highlight"><span class="kc">None</span></code>s.</p>
+                <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D key tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to key tokens from some
+additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
+tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
               </div>
             </td>
             <td>
@@ -995,11 +994,15 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Value tokens from additional context (i.e. text embeddings in a
-diffusion model, etc.) This allows performing neighborhood cross-attention, where query
-tokens attend to their neighborhood, as well as some fixed additional set of tokens.
-NOTE: <code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
-<code class="language-python highlight"><span class="kc">None</span></code>s.</p>
+                <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D value tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to value tokens from some
+additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
+tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
+<code class="language-python highlight"><span class="kc">None</span></code>s, and must match in shape.</p>
+</div>
               </div>
             </td>
             <td>
@@ -1226,7 +1229,8 @@ your use case before trying it.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>1-D neighborhood attention output tensor.</p>
+                <p>4-D output tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>).</p>
               </div>
             </td>
           </tr>
@@ -1456,11 +1460,10 @@ token layout shape (<code class="language-python highlight"><span class="p">(</s
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Key tokens from additional context (i.e. text embeddings in a diffusion
-model, etc.) This allows performing neighborhood cross-attention, where query tokens
-attend to their neighborhood, as well as some fixed additional set of tokens.
-NOTE: <code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
-<code class="language-python highlight"><span class="kc">None</span></code>s.</p>
+                <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D key tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to key tokens from some
+additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
+tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
               </div>
             </td>
             <td>
@@ -1476,11 +1479,15 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Value tokens from additional context (i.e. text embeddings in a
-diffusion model, etc.) This allows performing neighborhood cross-attention, where query
-tokens attend to their neighborhood, as well as some fixed additional set of tokens.
-NOTE: <code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
-<code class="language-python highlight"><span class="kc">None</span></code>s.</p>
+                <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D value tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to value tokens from some
+additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
+tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
+<code class="language-python highlight"><span class="kc">None</span></code>s, and must match in shape.</p>
+</div>
               </div>
             </td>
             <td>
@@ -1707,7 +1714,8 @@ your use case before trying it.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>2-D neighborhood attention output tensor.</p>
+                <p>5-D output tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>).</p>
               </div>
             </td>
           </tr>
@@ -1937,11 +1945,10 @@ token layout shape (<code class="language-python highlight"><span class="p">(</s
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Key tokens from additional context (i.e. text embeddings in a diffusion
-model, etc.) This allows performing neighborhood cross-attention, where query tokens
-attend to their neighborhood, as well as some fixed additional set of tokens.
-NOTE: <code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
-<code class="language-python highlight"><span class="kc">None</span></code>s.</p>
+                <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D key tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to key tokens from some
+additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
+tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
               </div>
             </td>
             <td>
@@ -1957,11 +1964,15 @@ NOTE: <code class="language-python highlight"><span class="n">additional_keys</s
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Value tokens from additional context (i.e. text embeddings in a
-diffusion model, etc.) This allows performing neighborhood cross-attention, where query
-tokens attend to their neighborhood, as well as some fixed additional set of tokens.
-NOTE: <code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
-<code class="language-python highlight"><span class="kc">None</span></code>s.</p>
+                <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D value tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to value tokens from some
+additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
+tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="language-python highlight"><span class="n">additional_keys</span></code> and <code class="language-python highlight"><span class="n">additional_values</span></code> must both either be <code class="language-python highlight"><span class="n">Tensor</span></code>s, or both
+<code class="language-python highlight"><span class="kc">None</span></code>s, and must match in shape.</p>
+</div>
               </div>
             </td>
             <td>
@@ -2188,7 +2199,8 @@ your use case before trying it.</p>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>3-D neighborhood attention output tensor.</p>
+                <p>6-D output tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>).</p>
               </div>
             </td>
           </tr>
@@ -2314,7 +2326,7 @@ For more information refer to <a href="../backends/">backends</a>.</p>
             <td>
               <div class="doc-md-description">
                 <p>4-D key tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
               </div>
             </td>
             <td>
@@ -2331,7 +2343,7 @@ For more information refer to <a href="../backends/">backends</a>.</p>
             <td>
               <div class="doc-md-description">
                 <p>4-D value tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
               </div>
             </td>
             <td>
@@ -2528,7 +2540,8 @@ in the backward pass, and for <a class="autorefs autorefs-internal" title="     
             </td>
             <td>
               <div class="doc-md-description">
-                <p>attention output tensor.</p>
+                <p>4-D output tensor, with the heads last layout
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>).</p>
               </div>
             </td>
           </tr>
@@ -2538,7 +2551,8 @@ in the backward pass, and for <a class="autorefs autorefs-internal" title="     
             </td>
             <td>
               <div class="doc-md-description">
-                <p>only when <code class="language-python highlight"><span class="n">return_lse</span><span class="o">=</span><span class="kc">True</span></code>.</p>
+                <p>only returned when <code class="language-python highlight"><span class="n">return_lse</span><span class="o">=</span><span class="kc">True</span></code>. 3-D logsumexp tensor, with the
+heads last layout (<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">]</span></code>).</p>
               </div>
             </td>
           </tr>
