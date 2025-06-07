@@ -1255,15 +1255,15 @@ backends.</p>
 
 </div><h2 id="flex-attention-torchcompile">Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></h2>
 <p>We have been <em>unable to verify the correctness</em> of our Flex backend when compilation is enabled
-under all of our use cases. We believe the NATTEN implementation is correct, because:</p>
+under all of our use cases. We believe this may be a PyTorch bug, because:</p>
 <ol>
 <li>everything works as expected without <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code>,</li>
-<li>the issues are intermittent and different orderings of the tests sometimes pass,</li>
-<li>in some cases, forward pass is correct, but backward pass fails.</li>
+<li>some cases are intermittent and changing the order of the tests fixes it,</li>
+<li>in some cases, forward pass is correct, but backward pass fails, regardless of order.</li>
 </ol>
-<p>We are working on raising this issue with PyTorch directly, but until then we strongly
+<p>We are working on raising this issue with PyTorch directly, but until it is resolved, we strongly
 recommend exercising caution when using this feature.</p>
-<p>Until then, Flex + compilation is guarded with global context variables, which you can control
+<p>Due to this, Flex + compilation is guarded with global context variables, which you can control
 using the following functions.</p>
 
 
