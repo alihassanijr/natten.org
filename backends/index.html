@@ -1265,6 +1265,12 @@ and KV tile <em>shapes</em> in the <em>backward pass</em>.</p>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Inference (forward pass)</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Training (backward pass)</li>
 </ul>
+<figure>
+<p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Hopper FNA performance sample" src="../assets/hopper-fna-perf.png" width="80%" /></a></p>
+<figcaption>
+<p>Performance levels of Hopper FNA as of version <code class="language-python highlight"><span class="mf">0.20.0</span></code>.</p>
+</figcaption>
+</figure>
 <p>Based on CUTLASS's
 <a href="https://github.com/NVIDIA/cutlass/tree/main/examples/88_hopper_fmha">Hopper FMHA kernel</a>
 (3.X API), this backend offers non-persistent,
@@ -1491,8 +1497,9 @@ type.</p>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Blackwell FNA performance sample" src="../assets/blackwell-fna-perf.png" width="80%" /></a></p>
 <figcaption>
-<p>Performance levels of Blackwell FNA as reported in
-<a href="https://arxiv.org/abs/2504.16922">Generalized Neighborhood Attention (2025)</a>.</p>
+<p>Performance levels of Blackwell FNA as of version <code class="language-python highlight"><span class="mf">0.20.0</span></code> (also
+reported in
+<a href="https://arxiv.org/abs/2504.16922">Generalized Neighborhood Attention (2025)</a>).</p>
 </figcaption>
 </figure>
 <p>Based on CUTLASS's
