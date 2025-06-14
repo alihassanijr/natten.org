@@ -934,12 +934,12 @@ following functions in your code.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_fmha</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_fmha</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns CUTLASS FMHA configurations compatible with input tensor, if any.</p>
+        <p>Returns CUTLASS FMHA configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a device with compute capability &gt;= 5.0, and if so,
 returns <em>forward pass</em> configurations compatible with the specific compute capability, tensor
 dtype and head dim.</p>
@@ -959,15 +959,46 @@ dtype and head dim.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, it doesn't make a difference which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
@@ -1014,12 +1045,12 @@ sizes.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_bwd_configs_for_cutlass_fmha</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_bwd_configs_for_cutlass_fmha</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns CUTLASS FMHA backward pass configurations compatible with input tensor, if any.</p>
+        <p>Returns CUTLASS FMHA backward pass configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a device with compute capability &gt;= 5.0, and if so,
 returns <em>backward pass</em> configurations compatible with the specific compute capability, tensor
 dtype and head dim.</p>
@@ -1039,15 +1070,46 @@ dtype and head dim.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, it doesn't make a difference which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
@@ -1094,12 +1156,12 @@ sizes in the <em>backward pass</em>.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_fna</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_fna</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns CUTLASS FNA configurations compatible with input tensor, if any.</p>
+        <p>Returns CUTLASS FNA configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a device with compute capability &gt;= 5.0, and if so,
 returns <em>forward pass</em> configurations compatible with the specific compute capability, tensor
 dtype and head dim, and according to the rank of the token layout (1D/2D/3D).</p>
@@ -1120,17 +1182,46 @@ and <a class="autorefs autorefs-internal" title="            natten.na3d" href="
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, and NA operations require matching token layouts, Q, K,
-and V are guaranteed to have the same shape, therefore it doesn't make a difference
-which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
@@ -1177,12 +1268,12 @@ and KV tile <em>shapes</em>.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_bwd_configs_for_cutlass_fna</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_bwd_configs_for_cutlass_fna</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns CUTLASS FNA backward pass configurations compatible with input tensor, if any.</p>
+        <p>Returns CUTLASS FNA backward pass configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a device with compute capability &gt;= 5.0, and if so,
 returns <em>backward pass</em> configurations compatible with the specific compute capability, tensor
 dtype and head dim.</p>
@@ -1203,17 +1294,46 @@ dtype and head dim.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, and NA operations require matching token layouts, Q, K,
-and V are guaranteed to have the same shape, therefore it doesn't make a difference
-which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
@@ -1320,12 +1440,12 @@ following functions in your code.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_hopper_fmha</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_hopper_fmha</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns Hopper FMHA configurations compatible with input tensor, if any.</p>
+        <p>Returns Hopper FMHA configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a Hopper datacenter GPU (SM90; compute capability
 9.0), and if so, returns <em>forward pass</em> configurations compatible with the tensor dtype and
 head dim.</p>
@@ -1348,15 +1468,46 @@ head dim.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, it doesn't make a difference which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
@@ -1403,12 +1554,12 @@ corresponding to query and KV tile sizes, and a kernel schedule enum type.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_hopper_fna</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_hopper_fna</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns Hopper FNA configurations compatible with input tensor, if any.</p>
+        <p>Returns Hopper FNA configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a Hopper datacenter GPU (SM90; compute capability
 9.0), and if so, returns <em>forward pass</em> configurations compatible with the tensor dtype and
 head dim.</p>
@@ -1431,17 +1582,46 @@ head dim.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, and NA operations require matching token layouts, Q, K,
-and V are guaranteed to have the same shape, therefore it doesn't make a difference
-which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
@@ -1549,12 +1729,12 @@ following functions in your code.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_blackwell_fmha</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_blackwell_fmha</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns Blackwell FMHA configurations compatible with input tensor, if any.</p>
+        <p>Returns Blackwell FMHA configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a Blackwell datacenter GPU (SM100; compute capability
 10.0), and if so, returns <em>forward pass</em> configurations compatible with the tensor dtype and
 head dim.</p>
@@ -1574,15 +1754,46 @@ head dim.</p>
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, it doesn't make a difference which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
@@ -1629,12 +1840,12 @@ sizes.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_blackwell_fna</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_cutlass_blackwell_fna</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns Blackwell FNA configurations compatible with input tensor, if any.</p>
+        <p>Returns Blackwell FNA configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a Blackwell datacenter GPU (SM100; compute capability
 10.0), and if so, returns <em>forward pass</em> configurations compatible with the tensor dtype and
 head dim, and according to the rank of the token layout (1D/2D/3D).</p>
@@ -1655,17 +1866,46 @@ and <a class="autorefs autorefs-internal" title="            natten.na3d" href="
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, and NA operations require matching token layouts, Q, K,
-and V are guaranteed to have the same shape, therefore it doesn't make a difference
-which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
@@ -1775,12 +2015,14 @@ following functions in your code.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_flex_fmha</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_flex_fmha</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">torch_compile</span><span class="o">=</span><span class="kc">False</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns Flex FMHA configurations compatible with input tensor, if any.</p>
+        <p>Returns Flex FMHA configurations compatible with input tensors, if any.</p>
 <p>Each configuration for this operation is a tuple of two integers: <code class="language-python highlight"><span class="p">(</span><span class="n">q_tile_size</span><span class="p">,</span><span class="n">kv_tile_size</span><span class="p">)</span></code>. These are arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="../operations/#natten.attention">natten.attention</a>.
 Not specifying these arguments while backend is Flex will default to <code class="language-python highlight"><span class="n">q_tile_size</span> <span class="o">=</span> <span class="mi">64</span></code> and
 <code class="language-python highlight"><span class="n">kv_tile_size</span> <span class="o">=</span> <span class="mi">64</span></code>.</p>
@@ -1799,19 +2041,66 @@ Not specifying these arguments while backend is Flex will default to <code class
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, it doesn't make a difference which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
                 <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>torch_compile</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether or not you intend to use compiled block mask and flex attention kernel.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
             </td>
           </tr>
       </tbody>
@@ -1854,12 +2143,14 @@ sizes.</p>
 
 
 </h4>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_flex_fna</span><span class="p">(</span><span class="n">input_tensor</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_configs_for_flex_fna</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">torch_compile</span><span class="o">=</span><span class="kc">False</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
-        <p>Returns Flex FNA configurations compatible with input tensor, if any.</p>
+        <p>Returns Flex FNA configurations compatible with input tensors, if any.</p>
 <p>Each configuration for this operation is a tuple of two integer tuples: <code class="language-python highlight"><span class="p">(</span><span class="n">q_tile_shape</span><span class="p">,</span><span class="n">kv_tile_shape</span><span class="p">)</span></code>. These are arguments to <a class="autorefs autorefs-internal" title="            natten.na1d" href="../operations/#natten.na1d">natten.na1d</a>, <a class="autorefs autorefs-internal" title="            natten.na2d" href="../operations/#natten.na2d">natten.na2d</a>,
 and <a class="autorefs autorefs-internal" title="            natten.na3d" href="../operations/#natten.na3d">natten.na3d</a>.
 Not specifying these arguments while backend is Flex will default to single-dimensional tiling,
@@ -1880,21 +2171,66 @@ automatically use our Token Permutation approach, which saves you the most compu
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>input_tensor</code>
+                <code>query</code>
             </td>
             <td>
                   <code><span title="torch.Tensor">Tensor</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Input torch tensor. Either Q, K, or V. Since NATTEN does not support GQA/MQA,
-or V with a different head dim, and NA operations require matching token layouts, Q, K,
-and V are guaranteed to have the same shape, therefore it doesn't make a difference
-which one is passed in.</p>
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
               </div>
             </td>
             <td>
                 <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>torch_compile</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether or not you intend to use compiled block mask and flex attention kernel.</p>
+              </div>
+            </td>
+            <td>
+                  <code>False</code>
             </td>
           </tr>
       </tbody>

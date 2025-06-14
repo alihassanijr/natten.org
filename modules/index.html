@@ -723,7 +723,7 @@
 
 
         <p>1-D Neighborhood Attention torch module.</p>
-<p>Includes QKV and output linear projections.</p>
+<p>Performs QKV and output linear projections in addition to the <a class="autorefs autorefs-internal" title="            natten.na1d" href="../operations/#natten.na1d">na1d</a> operation.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -739,17 +739,17 @@
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>dim</code>
+                <code>embed_dim</code>
             </td>
             <td>
                   <code><span title="int">int</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Number of input latent dimensions (channels).</p>
+                <p>Embedding dimension size (a.k.a. number of channels, latent size).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This is not <code class="language-python highlight"><span class="n">head_dim</span></code>, but rather <code class="language-python highlight"><span class="n">head_dim</span> <span class="o">*</span> <span class="n">num_heads</span></code>.</p>
+<p>This is not <code class="language-python highlight"><span class="n">head_dim</span></code>. It's <code class="language-python highlight"><span class="n">head_dim</span> <span class="o">*</span> <span class="n">num_heads</span></code>.</p>
 </div>
               </div>
             </td>
@@ -907,6 +907,42 @@ which is equivalent to blocked attention (a.k.a.
     </table>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="language-python3 highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborhoodAttention1D</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">num_heads</span> <span class="o">=</span> <span class="mi">4</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">head_dim</span> <span class="o">=</span> <span class="mi">128</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">embed_dim</span> <span class="o">=</span> <span class="n">num_heads</span> <span class="o">*</span> <span class="n">head_dim</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">model</span> <span class="o">=</span> <span class="n">NeighborhoodAttention1D</span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">embed_dim</span><span class="o">=</span><span class="n">embed_dim</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">num_heads</span><span class="o">=</span><span class="n">num_heads</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">kernel_size</span><span class="o">=</span><span class="mi">2048</span><span class="p">,</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">stride</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">dilation</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">is_causal</span><span class="o">=</span><span class="kc">True</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">batch</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">seqlen</span> <span class="o">=</span> <span class="mi">4096</span> <span class="c1"># (1)!</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span> <span class="c1"># (2)!</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">y</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="c1"># (3)!</span>
+</span></code></pre></div>
+<ol>
+<li>
+<p>Tokens are arranged in a sequential layout of size 4096, to which we apply a
+    kernel size of 2048, stride 2, dilation 4, and apply causal masking.</p>
+</li>
+<li>
+<p><code class="language-python highlight"><span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">512</span><span class="p">]</span></code></p>
+</li>
+<li><code class="language-python highlight"><span class="n">y</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">4096</span><span class="p">,</span> <span class="mi">512</span><span class="p">]</span></code></li>
+</ol>
+</details>
+
 
 
 
@@ -948,7 +984,7 @@ which is equivalent to blocked attention (a.k.a.
 
 
         <p>2-D Neighborhood Attention torch module.</p>
-<p>Includes QKV and output linear projections.</p>
+<p>Performs QKV and output linear projections in addition to the <a class="autorefs autorefs-internal" title="            natten.na2d" href="../operations/#natten.na2d">na2d</a> operation.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -964,17 +1000,17 @@ which is equivalent to blocked attention (a.k.a.
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>dim</code>
+                <code>embed_dim</code>
             </td>
             <td>
                   <code><span title="int">int</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Number of input latent dimensions (channels).</p>
+                <p>Embedding dimension size (a.k.a. number of channels, latent size).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This is not <code class="language-python highlight"><span class="n">head_dim</span></code>, but rather <code class="language-python highlight"><span class="n">head_dim</span> <span class="o">*</span> <span class="n">num_heads</span></code>.</p>
+<p>This is not <code class="language-python highlight"><span class="n">head_dim</span></code>. It's <code class="language-python highlight"><span class="n">head_dim</span> <span class="o">*</span> <span class="n">num_heads</span></code>.</p>
 </div>
               </div>
             </td>
@@ -1139,6 +1175,44 @@ token layout shape (<code class="language-python highlight"><span class="p">(</s
     </table>
 
 
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="language-python3 highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborhoodAttention2D</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">num_heads</span> <span class="o">=</span> <span class="mi">4</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">head_dim</span> <span class="o">=</span> <span class="mi">128</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">embed_dim</span> <span class="o">=</span> <span class="n">num_heads</span> <span class="o">*</span> <span class="n">head_dim</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">model</span> <span class="o">=</span> <span class="n">NeighborhoodAttention2D</span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">embed_dim</span><span class="o">=</span><span class="n">embed_dim</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">num_heads</span><span class="o">=</span><span class="n">num_heads</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">),</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">stride</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">dilation</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">is_causal</span><span class="o">=</span><span class="kc">False</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">batch</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">token_layout_shape</span> <span class="o">=</span> <span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">)</span> <span class="c1"># (1)!</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="o">*</span><span class="n">token_layout_shape</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span> <span class="c1"># (2)!</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">y</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="c1"># (3)!</span>
+</span></code></pre></div>
+<ol>
+<li>
+<p>Tokens are arranged in a 16 x 32 layout, to which we apply a
+    kernel size of 8 x 16,
+    stride 1 x 2,
+    and dilation 2 x 1.</p>
+</li>
+<li>
+<p><code class="language-python highlight"><span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">512</span><span class="p">]</span></code></p>
+</li>
+<li><code class="language-python highlight"><span class="n">y</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">32</span><span class="p">,</span> <span class="mi">512</span><span class="p">]</span></code></li>
+</ol>
+</details>
+
 
 
 
@@ -1180,7 +1254,7 @@ token layout shape (<code class="language-python highlight"><span class="p">(</s
 
 
         <p>3-D Neighborhood Attention torch module.</p>
-<p>Includes QKV and output linear projections.</p>
+<p>Performs QKV and output linear projections in addition to the <a class="autorefs autorefs-internal" title="            natten.na3d" href="../operations/#natten.na3d">na3d</a> operation.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1196,17 +1270,17 @@ token layout shape (<code class="language-python highlight"><span class="p">(</s
       <tbody>
           <tr class="doc-section-item">
             <td>
-                <code>dim</code>
+                <code>embed_dim</code>
             </td>
             <td>
                   <code><span title="int">int</span></code>
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Number of input latent dimensions (channels).</p>
+                <p>Embedding dimension size (a.k.a. number of channels, latent size).</p>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This is not <code class="language-python highlight"><span class="n">head_dim</span></code>, but rather <code class="language-python highlight"><span class="n">head_dim</span> <span class="o">*</span> <span class="n">num_heads</span></code>.</p>
+<p>This is not <code class="language-python highlight"><span class="n">head_dim</span></code>. It's <code class="language-python highlight"><span class="n">head_dim</span> <span class="o">*</span> <span class="n">num_heads</span></code>.</p>
 </div>
               </div>
             </td>
@@ -1370,6 +1444,44 @@ token layout shape (<code class="language-python highlight"><span class="p">(</s
       </tbody>
     </table>
 
+
+<details class="example" open>
+  <summary>Example</summary>
+  <div class="language-python3 highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="kn">from</span><span class="w"> </span><span class="nn">natten</span><span class="w"> </span><span class="kn">import</span> <span class="n">NeighborhoodAttention3D</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="n">num_heads</span> <span class="o">=</span> <span class="mi">4</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="n">head_dim</span> <span class="o">=</span> <span class="mi">128</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="n">embed_dim</span> <span class="o">=</span> <span class="n">num_heads</span> <span class="o">*</span> <span class="n">head_dim</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a>
+</span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8" href="#__codelineno-0-8"></a><span class="n">model</span> <span class="o">=</span> <span class="n">NeighborhoodAttention3D</span><span class="p">(</span>
+</span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9" href="#__codelineno-0-9"></a>    <span class="n">embed_dim</span><span class="o">=</span><span class="n">embed_dim</span><span class="p">,</span>
+</span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10" href="#__codelineno-0-10"></a>    <span class="n">num_heads</span><span class="o">=</span><span class="n">num_heads</span><span class="p">,</span>
+</span><span id="__span-0-11"><a id="__codelineno-0-11" name="__codelineno-0-11" href="#__codelineno-0-11"></a>    <span class="n">kernel_size</span><span class="o">=</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">12</span><span class="p">),</span>
+</span><span id="__span-0-12"><a id="__codelineno-0-12" name="__codelineno-0-12" href="#__codelineno-0-12"></a>    <span class="n">stride</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span>
+</span><span id="__span-0-13"><a id="__codelineno-0-13" name="__codelineno-0-13" href="#__codelineno-0-13"></a>    <span class="n">dilation</span><span class="o">=</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>
+</span><span id="__span-0-14"><a id="__codelineno-0-14" name="__codelineno-0-14" href="#__codelineno-0-14"></a>    <span class="n">is_causal</span><span class="o">=</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="kc">False</span><span class="p">,</span> <span class="kc">False</span><span class="p">)</span>
+</span><span id="__span-0-15"><a id="__codelineno-0-15" name="__codelineno-0-15" href="#__codelineno-0-15"></a><span class="p">)</span>
+</span><span id="__span-0-16"><a id="__codelineno-0-16" name="__codelineno-0-16" href="#__codelineno-0-16"></a>
+</span><span id="__span-0-17"><a id="__codelineno-0-17" name="__codelineno-0-17" href="#__codelineno-0-17"></a><span class="n">batch</span> <span class="o">=</span> <span class="mi">1</span>
+</span><span id="__span-0-18"><a id="__codelineno-0-18" name="__codelineno-0-18" href="#__codelineno-0-18"></a><span class="n">token_layout_shape</span> <span class="o">=</span> <span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">)</span> <span class="c1"># (1)!</span>
+</span><span id="__span-0-19"><a id="__codelineno-0-19" name="__codelineno-0-19" href="#__codelineno-0-19"></a>
+</span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a><span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">batch</span><span class="p">,</span> <span class="o">*</span><span class="n">token_layout_shape</span><span class="p">,</span> <span class="n">embed_dim</span><span class="p">)</span> <span class="c1"># (2)!</span>
+</span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a><span class="n">y</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="c1"># (3)!</span>
+</span></code></pre></div>
+<ol>
+<li>
+<p>Tokens are arranged in a 12 x 16 x 20 layout, to which we apply a
+    kernel size of 4 x 8 x 12,
+    stride 1 x 1 x 4,
+    dilation 1 x 2 x 1, and apply causal masking to the left-most dimension (12).</p>
+</li>
+<li>
+<p><code class="language-python highlight"><span class="n">x</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">512</span><span class="p">]</span></code></p>
+</li>
+<li><code class="language-python highlight"><span class="n">y</span><span class="o">.</span><span class="n">shape</span> <span class="o">==</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">512</span><span class="p">]</span></code></li>
+</ol>
+</details>
 
 
 

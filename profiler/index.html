@@ -853,7 +853,17 @@ time). Default: <code class="language-python highlight"><span class="mi">1</span
 <p><code class="language-python highlight"><span class="o">-</span><span class="n">d</span></code>, <code class="language-python highlight"><span class="o">--</span><span class="n">dim</span></code></p>
 </td>
 <td colspan="1" rowspan="1">
-<p>QKV head dim. Default: <code class="language-python highlight"><span class="mi">64</span></code>.</p>
+<p>QK (and optionally V) head dim. Default: <code class="language-python highlight"><span class="mi">64</span></code>.</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">
+<p><code class="language-bash highlight">--dim-value</code>
+</p>
+</td>
+<td colspan="1" rowspan="1">
+<p>Head dim for the V tensor, if different from Q and K.
+Defaults to the value of <code class="language-python highlight"><span class="o">-</span><span class="n">d</span></code>/<code class="language-python highlight"><span class="o">--</span><span class="n">dim</span></code>.</p>
 </td>
 </tr>
 <tr>
