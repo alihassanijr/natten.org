@@ -588,6 +588,15 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#0211" class="md-nav__link">
+    <span class="md-ellipsis">
+      0.21.1
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#0200" class="md-nav__link">
     <span class="md-ellipsis">
       0.20.0
@@ -756,6 +765,8 @@
   
 
 <h1 id="install-natten">Install NATTEN</h1>
+<p><strong>Newest release: <code class="language-python highlight"><span class="mf">0.21.0</span></code></strong> | 
+<strong><a href="https://github.com/SHI-Labs/NATTEN/blob/main/CHANGELOG.md">Changelog</a>.</strong></p>
 <p>Starting version <code class="language-python highlight"><span class="mf">0.20.0</span></code>, NATTEN only supports PyTorch 2.7 and newer.
 However, you can still attempt to install NATTEN with PyTorch &gt;= 2.5 at your own risk.
 For earlier NATTEN releases, please refer to <a href="#older-natten-builds">Older NATTEN builds</a>.</p>
@@ -779,12 +790,12 @@ Refer to <a href="#natten-via-pypi">NATTEN via PyPI</a> for more information.</p
 To install NATTEN using wheels, please first check your PyTorch version, and select it below.</p>
 <details class="pip-install" open="open">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.7.0</span><span class="o">+</span><span class="n">cu128</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span><span class="o">+</span><span class="n">torch270cu128</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span><span class="o">+</span><span class="n">torch270cu128</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.7.0</span><span class="o">+</span><span class="n">cu126</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span><span class="o">+</span><span class="n">torch270cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span><span class="o">+</span><span class="n">torch270cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -824,7 +835,7 @@ For more information refer to
 <a href="../context/#flex-attention-torchcompile">Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></a>.</p>
 <details class="pip-install" open="open">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">&gt;=</span><span class="mf">2.7.0</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span>
 </span></code></pre></div>
 </details>
 <h2 id="build-natten-libnatten">Build NATTEN + <code class="language-python highlight"><span class="n">libnatten</span></code></h2>
@@ -875,7 +886,7 @@ for that.</p>
 <p>To build NATTEN with <code class="language-python highlight"><span class="n">libnatten</span></code>, you can still use PyPI, or <a href="#build-from-source">build from source</a>.</p>
 <details class="pip-install" open="open">
 <summary>Build NATTEN with <code class="language-python highlight"><span class="n">libnatten</span></code> on CUDA-supported devices</summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span>
 </span></code></pre></div>
 </details>
 <p>By default, NATTEN will detect your GPU architecture and build <code class="language-python highlight"><span class="n">libnatten</span></code> specifically for that
@@ -887,13 +898,13 @@ If the setup does not detect a CUDA device, it will <strong>skip building <code 
 the CUDA driver present (still requires the compiler in CUDA Toolkit), set the <code class="language-python highlight"><span class="n">NATTEN_CUDA_ARCH</span></code>
 environment variable to a semicolon-separated list of the compute capabilities corresponding to
 your desired architectures.</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.9&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span> <span class="c1"># (1)!</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.9&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span> <span class="c1"># (1)!</span>
 </span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;9.0&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span> <span class="c1"># (2)!</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;9.0&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span> <span class="c1"># (2)!</span>
 </span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a>
-</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;10.0&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span> <span class="c1"># (3)!</span>
+</span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;10.0&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span> <span class="c1"># (3)!</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a>
-</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.0;8.6;9.0;10.0&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span> <span class="c1"># (4)!</span>
+</span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">NATTEN_CUDA_ARCH</span><span class="o">=</span><span class="s2">&quot;8.0;8.6;9.0;10.0&quot;</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span> <span class="c1"># (4)!</span>
 </span></code></pre></div>
 <ol>
 <li>Build targeting SM89 (Ada Lovelace)</li>
@@ -906,9 +917,9 @@ system. If possible, we recommend using more to maximize build parallelism, and 
 Using more than 64 workers (if available) should generally not make a difference, since we usually
 generate around 60 build targets.</p>
 <p>You can customize the number of workers by setting the <code class="language-python highlight"><span class="n">NATTEN_N_WORKERS</span></code> environment variable:</p>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">NATTEN_N_WORKERS</span><span class="o">=</span><span class="mi">16</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span> <span class="c1"># (1)!</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">NATTEN_N_WORKERS</span><span class="o">=</span><span class="mi">16</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span> <span class="c1"># (1)!</span>
 </span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a>
-</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">NATTEN_N_WORKERS</span><span class="o">=</span><span class="mi">64</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span> <span class="c1"># (2)!</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="n">NATTEN_N_WORKERS</span><span class="o">=</span><span class="mi">64</span> <span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.21.0</span> <span class="c1"># (2)!</span>
 </span></code></pre></div>
 <ol>
 <li>Build with 16 parallel workers</li>
@@ -1020,19 +1031,19 @@ run the following:</p>
 <h2 id="older-natten-builds">Older NATTEN builds</h2>
 <p>We highly recommend using the latest NATTEN builds, but if you need to install older NATTEN
 versions, you can install them via <a href="https://pypi.org/project/natten/">PyPI</a>.
-We only offer wheels for the <code class="language-python highlight"><span class="mf">0.20.0</span></code> and <code class="language-python highlight"><span class="mf">0.17.5</span></code> releases. Earlier releases will have to be
+We only offer wheels for &gt;=<code class="language-python highlight"><span class="mf">0.20.0</span></code> and <code class="language-python highlight"><span class="mf">0.17.5</span></code> releases. Earlier releases will have to be
 <a href="#natten-via-pypi">compiled locally</a>.</p>
-<h4 id="0200"><code class="language-python highlight"><span class="mf">0.20.0</span></code></h4>
-<p>Released on 2025-06-07.
-<a href="https://github.com/SHI-Labs/NATTEN/blob/main/CHANGELOG.md#0200---2025-06-07">Changelog</a>.</p>
+<h4 id="0211"><code class="language-python highlight"><span class="mf">0.21.1</span></code></h4>
+<p>Released on 2025-06-14.
+<a href="https://github.com/SHI-Labs/NATTEN/blob/main/CHANGELOG.md#0201---2025-06-14">Changelog</a>.</p>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.7.0</span><span class="o">+</span><span class="n">cu128</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span><span class="o">+</span><span class="n">torch270cu128</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span><span class="o">+</span><span class="n">torch270cu128</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.7.0</span><span class="o">+</span><span class="n">cu126</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span><span class="o">+</span><span class="n">torch270cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span><span class="o">+</span><span class="n">torch270cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
@@ -1042,7 +1053,31 @@ introduced in CUDA Toolkit 12.8.</p>
 </details>
 <details class="pip-install">
 <summary>Compile locally (custom torch build)</summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.1</span>
+</span></code></pre></div>
+<p>Refer to <a href="#natten-via-pypi">NATTEN via PyPI</a> for more details.</p>
+</details>
+<h4 id="0200"><code class="language-python highlight"><span class="mf">0.20.0</span></code></h4>
+<p>Released on 2025-06-07.
+<a href="https://github.com/SHI-Labs/NATTEN/blob/main/CHANGELOG.md#0200---2025-06-07">Changelog</a>.</p>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.7.0</span><span class="o">+</span><span class="n">cu128</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span><span class="o">+</span><span class="n">torch270cu128</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.7.0</span><span class="o">+</span><span class="n">cu126</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span><span class="o">+</span><span class="n">torch270cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Blackwell FNA/FMHA kernels are not available in this build. Blackwell support was
+introduced in CUDA Toolkit 12.8.</p>
+</div>
+</details>
+<details class="pip-install">
+<summary>Compile locally (custom torch build)</summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.20.0</span>
 </span></code></pre></div>
 <p>Refer to <a href="#natten-via-pypi">NATTEN via PyPI</a> for more details.</p>
 </details>
@@ -1052,41 +1087,41 @@ introduced in CUDA Toolkit 12.8.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>Wheels will be phased out and removed in the coming months. We strongly recommend upgrading to
-NATTEN <code class="language-python highlight"><span class="mf">0.20.1</span></code>.</p>
+NATTEN <code class="language-python highlight"><span class="mf">0.21.0</span></code>.</p>
 </div>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cu126</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu126</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cu124</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
 <summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.6.0</span><span class="o">+</span><span class="n">cpu</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
-</span></code></pre></div>
-</details>
-<details class="pip-install">
-<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cu124</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
-</span></code></pre></div>
-</details>
-<details class="pip-install">
-<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cu121</span></code></summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu121</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
-</span></code></pre></div>
-</details>
-<details class="pip-install">
-<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cpu</span></code></summary>
 <div class="language-python highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
 </span></code></pre></div>
 </details>
 <details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cu124</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu124</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cu121</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cu121</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
+<summary><code class="language-python highlight"><span class="n">torch</span><span class="o">==</span><span class="mf">2.5.0</span><span class="o">+</span><span class="n">cpu</span></code></summary>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span><span class="o">+</span><span class="n">torch260cpu</span> <span class="o">-</span><span class="n">f</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">whl</span><span class="o">.</span><span class="n">natten</span><span class="o">.</span><span class="n">org</span>
+</span></code></pre></div>
+</details>
+<details class="pip-install">
 <summary>Compile locally (custom torch build)</summary>
-<div class="language-python highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span>
+<div class="language-python highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n">pip</span> <span class="n">install</span> <span class="n">natten</span><span class="o">==</span><span class="mf">0.17.5</span>
 </span></code></pre></div>
 <p>Refer to <a href="#natten-via-pypi">NATTEN via PyPI</a> for more details.</p>
 </details>

@@ -679,9 +679,27 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#natten.get_bwd_configs_for_cutlass_hopper_fmha" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_bwd_configs_for_cutlass_hopper_fmha
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#natten.get_configs_for_cutlass_hopper_fna" class="md-nav__link">
     <span class="md-ellipsis">
       <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_configs_for_cutlass_hopper_fna
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.get_bwd_configs_for_cutlass_hopper_fna" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_bwd_configs_for_cutlass_hopper_fna
     </span>
   </a>
   
@@ -727,9 +745,27 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#natten.get_bwd_configs_for_cutlass_blackwell_fmha" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_bwd_configs_for_cutlass_blackwell_fmha
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#natten.get_configs_for_cutlass_blackwell_fna" class="md-nav__link">
     <span class="md-ellipsis">
       <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_configs_for_cutlass_blackwell_fna
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#natten.get_bwd_configs_for_cutlass_blackwell_fna" class="md-nav__link">
+    <span class="md-ellipsis">
+      <code class="doc-symbol doc-symbol-toc doc-symbol-function"></code>&nbsp;get_bwd_configs_for_cutlass_blackwell_fna
     </span>
   </a>
   
@@ -886,7 +922,7 @@ multiple architectures: SM50 (Maxwell), SM70 (Volta), SM75 (Turing), and SM80 (A
 You can use these kernels on any NVIDIA GPU with compute capability &gt;= 5.0, and
 both for training and inference.</p>
 <p>Some newer architectures such as Hopper (SM90), and Blackwell (SM100) have much more performant
-dedicated kernels, but they are limited to inference for now.</p>
+dedicated kernels.</p>
 <p>This implementation fuses multi-dimensional tiling directly into the kernel, but at the same time
 may suffer from additional overhead of software predication.
 To read more about this, we refer you to our
@@ -1383,20 +1419,22 @@ and KV tile <em>shapes</em> in the <em>backward pass</em>.</p>
 <p><strong>Supported modes</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Inference (forward pass)</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Training (backward pass)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Training (backward pass)</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Hopper FNA performance sample" src="../assets/hopper-fna-perf.png" width="80%" /></a></p>
 <figcaption>
-<p>Performance levels of Hopper FNA as of version <code class="language-python highlight"><span class="mf">0.20.0</span></code>.</p>
+<p>Performance levels of Hopper FNA (forward pass) as of version <code class="language-python highlight"><span class="mf">0.20.0</span></code>.</p>
 </figcaption>
 </figure>
 <p>Based on CUTLASS's
 <a href="https://github.com/NVIDIA/cutlass/tree/main/examples/88_hopper_fmha">Hopper FMHA kernel</a>
 (3.X API), this backend offers non-persistent,
 warp-specialized cooperative, and warp-specialized ping-ponging kernels, similar to
-<a href="https://arxiv.org/abs/2407.08608">Flash Attention 3</a>. This kernel exhibits similar forward-pass
-performance to Flash Attention 3.</p>
+<a href="https://arxiv.org/abs/2407.08608">Flash Attention 3</a>. This kernel exhibits similar forward pass
+(inference) performance to Flash Attention 3.
+Backward pass is more limited compared to Flash Attention 3 and cuDNN's Hopper FMHA for now, but we
+plan to improve the performance to those levels in future releases.</p>
 <p>This backend does not fuse multi-dimensional tiling into the kernel, and instead uses
 <a href="https://arxiv.org/abs/2504.16922">Token Permutation</a>.</p>
 <h3 id="finding-configurations_1">Finding configurations</h3>
@@ -1446,9 +1484,8 @@ following functions in your code.</p>
     <div class="doc doc-contents ">
 
         <p>Returns Hopper FMHA configurations compatible with input tensors, if any.</p>
-<p>Checks first if a CUDA tensor, and on a Hopper datacenter GPU (SM90; compute capability
-9.0), and if so, returns <em>forward pass</em> configurations compatible with the tensor dtype and
-head dim.</p>
+<p>Checks first if a CUDA tensor, and on a Hopper GPU (SM90; compute capability 9.0), and if so,
+returns <em>forward pass</em> configurations compatible with the tensor dtype and head dim.</p>
 <p>Each configuration for this operation is a tuple of one integer tuple, and another integer:
 <code class="language-python highlight"><span class="p">((</span><span class="n">q_tile_size</span><span class="p">,</span> <span class="n">kv_tile_size</span><span class="p">),</span> <span class="n">kernel_schedule</span><span class="p">)</span></code>. These are arguments to
 <a class="autorefs autorefs-internal" title="            natten.attention" href="../operations/#natten.attention">natten.attention</a>.
@@ -1549,6 +1586,121 @@ corresponding to query and KV tile sizes, and a kernel schedule enum type.</p>
 <div class="doc doc-object doc-function">
 
 
+<h4 id="natten.get_bwd_configs_for_cutlass_hopper_fmha" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.get_bwd_configs_for_cutlass_hopper_fmha</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_bwd_configs_for_cutlass_hopper_fmha</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Returns Hopper FMHA backward pass configurations compatible with input tensors, if any.</p>
+<p>Checks first if a CUDA tensor, and on a Hopper GPU (SM90; compute capability 9.0), and if so,
+returns <em>backward pass</em> configurations compatible with the tensor dtype and head dim.</p>
+<p>Each configuration for this operation is an integer tuple:
+<code class="language-python highlight"><span class="p">((</span><span class="n">backward_q_tile_size</span><span class="p">,</span> <span class="n">backward_kv_tile_size</span><span class="p">),</span> <span class="n">kernel_schedule</span><span class="p">)</span></code>. These are arguments to
+<a class="autorefs autorefs-internal" title="            natten.attention" href="../operations/#natten.attention">natten.attention</a>.</p>
+<p>Note that unlike forward pass, kernel schedule is not part of the configuration. All backward
+pass kernels are persistent warp-specialized.
+See CUTLASS's <a href="https://github.com/NVIDIA/cutlass/tree/main/examples/88_hopper_fmha">example 88</a>
+for more.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>query</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="typing.List">List</span>[<span title="Tuple">Tuple</span>[<span title="int">int</span>, <span title="int">int</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of integer tuples corresponding to query and KV tile sizes.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h4 id="natten.get_configs_for_cutlass_hopper_fna" class="doc doc-heading">
 <code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.get_configs_for_cutlass_hopper_fna</span>
 
@@ -1560,13 +1712,12 @@ corresponding to query and KV tile sizes, and a kernel schedule enum type.</p>
     <div class="doc doc-contents ">
 
         <p>Returns Hopper FNA configurations compatible with input tensors, if any.</p>
-<p>Checks first if a CUDA tensor, and on a Hopper datacenter GPU (SM90; compute capability
-9.0), and if so, returns <em>forward pass</em> configurations compatible with the tensor dtype and
-head dim.</p>
+<p>Checks first if a CUDA tensor, and on a Hopper GPU (SM90; compute capability 9.0), and if so,
+returns <em>forward pass</em> configurations compatible with the tensor dtype and head dim.</p>
 <p>Each configuration for this operation is a tuple of one tuple, and another integer:
 <code class="language-python highlight"><span class="p">((</span><span class="n">q_tile_shape</span><span class="p">,</span> <span class="n">kv_tile_shape</span><span class="p">),</span> <span class="n">kernel_schedule</span><span class="p">)</span></code>. These are arguments to
-<a class="autorefs autorefs-internal" title="            natten.attention" href="../operations/#natten.attention">natten.attention</a>.
-<code class="language-python highlight"><span class="n">kernel_schedule</span></code> is specific to Hopper FNA/FMHA only.</p>
+<a class="autorefs autorefs-internal" title="            natten.na1d" href="../operations/#natten.na1d">natten.na1d</a>, <a class="autorefs autorefs-internal" title="            natten.na2d" href="../operations/#natten.na2d">natten.na2d</a>, and <a class="autorefs autorefs-internal" title="            natten.na3d" href="../operations/#natten.na3d">natten.na3d</a>.</p>
+<p><code class="language-python highlight"><span class="n">kernel_schedule</span></code> is specific to Hopper FNA/FMHA only.</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1661,6 +1812,131 @@ type.</p>
 
 </div>
 
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.get_bwd_configs_for_cutlass_hopper_fna" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.get_bwd_configs_for_cutlass_hopper_fna</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_bwd_configs_for_cutlass_hopper_fna</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Returns Hopper FNA backward pass configurations compatible with input tensors, if any.</p>
+<p>Checks first if a CUDA tensor, and on a Hopper GPU (SM90; compute capability 9.0), and if so,
+returns <em>backward pass</em> configurations compatible with the tensor dtype and head dim.</p>
+<p>Each configuration for this operation is a tuple of two tuples:
+<code class="language-python highlight"><span class="p">(</span><span class="n">q_tile_shape</span><span class="p">,</span> <span class="n">kv_tile_shape</span><span class="p">)</span></code>. These are arguments to <a class="autorefs autorefs-internal" title="            natten.na1d" href="../operations/#natten.na1d">natten.na1d</a>,
+<a class="autorefs autorefs-internal" title="            natten.na2d" href="../operations/#natten.na2d">natten.na2d</a>, and <a class="autorefs autorefs-internal" title="            natten.na3d" href="../operations/#natten.na3d">natten.na3d</a>.</p>
+<p>Note that unlike forward pass, kernel schedule is not part of the configuration. All backward
+pass kernels are persistent warp-specialized.
+See CUTLASS's <a href="https://github.com/NVIDIA/cutlass/tree/main/examples/88_hopper_fmha">example 88</a>
+for more.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>query</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="typing.List">List</span>[<span title="Tuple">Tuple</span>[<span title="tuple">tuple</span>, <span title="tuple">tuple</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of tuples of two shape tuples, corresponding to query and</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="typing.List">List</span>[<span title="natten.types.CutlassHopperFnaBackwardConfigType">CutlassHopperFnaBackwardConfigType</span>]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>KV tile <em>shapes</em>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
 
 
   </div>
@@ -1672,20 +1948,20 @@ type.</p>
 <p><strong>Supported modes</strong></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Inference (forward pass)</li>
-<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled/><span class="task-list-indicator"></span></label> Training (backward pass)</li>
+<li class="task-list-item"><label class="task-list-control"><input type="checkbox" disabled checked/><span class="task-list-indicator"></span></label> Training (backward pass)</li>
 </ul>
 <figure>
 <p><a class="glightbox" data-type="image" data-width="auto" data-height="auto" data-desc-position="bottom"><img alt="Blackwell FNA performance sample" src="../assets/blackwell-fna-perf.png" width="80%" /></a></p>
 <figcaption>
-<p>Performance levels of Blackwell FNA as of version <code class="language-python highlight"><span class="mf">0.20.0</span></code> (also
+<p>Performance levels of Blackwell FNA (forward pass) as of version <code class="language-python highlight"><span class="mf">0.20.0</span></code> (also
 reported in
 <a href="https://arxiv.org/abs/2504.16922">Generalized Neighborhood Attention (2025)</a>).</p>
 </figcaption>
 </figure>
 <p>Based on CUTLASS's
 <a href="https://github.com/NVIDIA/cutlass/tree/main/examples/77_blackwell_fmha">Blackwell FMHA kernel</a>
-(3.X API), this backend offers incredible forward-pass performance, which is comparable with
-cuDNN's Blackwell Attention.</p>
+(3.X API), this backend offers incredible forward pass and backward pass performance, which is
+comparable with cuDNN's Blackwell FMHA.</p>
 <p>This backend does not fuse multi-dimensional tiling into the kernel, and instead uses
 <a href="https://arxiv.org/abs/2504.16922">Token Permutation</a>.</p>
 <h3 id="finding-configurations_2">Finding configurations</h3>
@@ -1835,6 +2111,119 @@ sizes.</p>
 <div class="doc doc-object doc-function">
 
 
+<h4 id="natten.get_bwd_configs_for_cutlass_blackwell_fmha" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.get_bwd_configs_for_cutlass_blackwell_fmha</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_bwd_configs_for_cutlass_blackwell_fmha</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Returns Blackwell FMHA backward pass configurations compatible with input tensors, if any.</p>
+<p>Checks first if a CUDA tensor, and on a Blackwell datacenter GPU (SM100; compute capability
+10.0), and if so, returns <em>backward pass</em> configurations compatible with the tensor dtype and
+head dim.</p>
+<p>Each configuration for this operation is a tuple of two integers: <code class="language-python highlight"><span class="p">(</span><span class="n">q_tile_size</span><span class="p">,</span><span class="n">kv_tile_size</span><span class="p">)</span></code>. These are arguments to <a class="autorefs autorefs-internal" title="            natten.attention" href="../operations/#natten.attention">natten.attention</a>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>query</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="typing.List">List</span>[<span title="Tuple">Tuple</span>[<span title="int">int</span>, <span title="int">int</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of tuples of two integers corresponding to query and KV tile
+sizes.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
 <h4 id="natten.get_configs_for_cutlass_blackwell_fna" class="doc doc-heading">
 <code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.get_configs_for_cutlass_blackwell_fna</span>
 
@@ -1848,6 +2237,120 @@ sizes.</p>
         <p>Returns Blackwell FNA configurations compatible with input tensors, if any.</p>
 <p>Checks first if a CUDA tensor, and on a Blackwell datacenter GPU (SM100; compute capability
 10.0), and if so, returns <em>forward pass</em> configurations compatible with the tensor dtype and
+head dim, and according to the rank of the token layout (1D/2D/3D).</p>
+<p>Each configuration for this operation is a tuple of two integer tuples: <code class="language-python highlight"><span class="p">(</span><span class="n">q_tile_shape</span><span class="p">,</span><span class="n">kv_tile_shape</span><span class="p">)</span></code>. These are arguments to <a class="autorefs autorefs-internal" title="            natten.na1d" href="../operations/#natten.na1d">natten.na1d</a>, <a class="autorefs autorefs-internal" title="            natten.na2d" href="../operations/#natten.na2d">natten.na2d</a>,
+and <a class="autorefs autorefs-internal" title="            natten.na3d" href="../operations/#natten.na3d">natten.na3d</a>.</p>
+
+
+<p><span class="doc-section-title">Parameters:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Type</th>
+          <th>Description</th>
+          <th>Default</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                <code>query</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Query tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>key</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Key tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>value</code>
+            </td>
+            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Value tensor matching the shape, dtype, and device of your use case.</p>
+              </div>
+            </td>
+            <td>
+                <em>required</em>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    <p><span class="doc-section-title">Returns:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><span title="typing.List">List</span>[<span title="Tuple">Tuple</span>[<span title="tuple">tuple</span>, <span title="tuple">tuple</span>]]</code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>List of tuples of two integer tuples corresponding to query
+and KV tile <em>shapes</em>.</p>
+              </div>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+    </div>
+
+</div>
+
+<div class="doc doc-object doc-function">
+
+
+<h4 id="natten.get_bwd_configs_for_cutlass_blackwell_fna" class="doc doc-heading">
+<code class="doc-symbol doc-symbol-heading doc-symbol-function"></code>            <span class="doc doc-object-name doc-function-name">natten.get_bwd_configs_for_cutlass_blackwell_fna</span>
+
+
+</h4>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">get_bwd_configs_for_cutlass_blackwell_fna</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="p">)</span>
+</span></code></pre></div>
+
+    <div class="doc doc-contents ">
+
+        <p>Returns Blackwell FNA backward pass configurations compatible with input tensors, if any.</p>
+<p>Checks first if a CUDA tensor, and on a Blackwell datacenter GPU (SM100; compute capability
+10.0), and if so, returns <em>backward pass</em> configurations compatible with the tensor dtype and
 head dim, and according to the rank of the token layout (1D/2D/3D).</p>
 <p>Each configuration for this operation is a tuple of two integer tuples: <code class="language-python highlight"><span class="p">(</span><span class="n">q_tile_shape</span><span class="p">,</span><span class="n">kv_tile_shape</span><span class="p">)</span></code>. These are arguments to <a class="autorefs autorefs-internal" title="            natten.na1d" href="../operations/#natten.na1d">natten.na1d</a>, <a class="autorefs autorefs-internal" title="            natten.na2d" href="../operations/#natten.na2d">natten.na2d</a>,
 and <a class="autorefs autorefs-internal" title="            natten.na3d" href="../operations/#natten.na3d">natten.na3d</a>.</p>

@@ -502,9 +502,9 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#release-0201" class="md-nav__link">
+  <a href="#release-0210" class="md-nav__link">
     <span class="md-ellipsis">
-      Release 0.20.1
+      Release 0.21.0
     </span>
   </a>
   
@@ -753,9 +753,10 @@ a sliding window self-attention mechanism, and its extensions
 <a href="https://arxiv.org/abs/2504.16922">strided NA</a>).
 Specifically, we provide Fused Multi-Headed Attention (FMHA) and
 <a href="https://arxiv.org/abs/2403.04690">Fused Neighborhood Attention (FNA)</a>
-training and inference kernels, for all NVIDIA architectures since Maxwell (SM50), as well fast 
-inference kernels for the
-<a href="https://arxiv.org/abs/2504.16922">Hopper (SM90) and Blackwell (SM100)</a> architectures.</p>
+training and inference kernels, for all NVIDIA architectures since Maxwell (SM50).
+We also ship
+<a href="https://arxiv.org/abs/2504.16922">Hopper (SM90) and Blackwell (SM100)</a> native kernels, offering
+speedups proportional to reduction in FLOPs over cuDNN and Flash Attention 3.</p>
 <p>Neighborhood Attention introduces locality and sparsity into self attention in a manner similar to
 convolution.
 This means for any self attention problem, you will be able to specify a <code class="language-python highlight"><span class="n">kernel_size</span></code>, <code class="language-python highlight"><span class="n">stride</span></code>,
@@ -819,7 +820,7 @@ attention span in any dimension/axis of your input can be controlled with its re
 <h2 id="getting-started">Getting started</h2>
 <p>NATTEN supports PyTorch &gt;= 2.7, and Python &gt;= 3.9 (everything PyTorch supports).
 Please refer to <a href="install/">install instructions</a> for details on how to install NATTEN.</p>
-<h3 id="release-0201"><img alt="🔥" class="twemoji" src="assets/external/cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f525.svg" title=":fire:"> Release <code class="language-python highlight"><span class="mf">0.20.1</span></code></h3>
+<h3 id="release-0210"><img alt="🔥" class="twemoji" src="assets/external/cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/1f525.svg" title=":fire:"> Release <code class="language-python highlight"><span class="mf">0.21.0</span></code></h3>
 <p>NATTEN has undergone major changes since the last release (<code class="language-python highlight"><span class="mf">0.17.5</span></code>), so we strongly recommend
 reading our new updated documentation in this webpage before upgrading.</p>
 <p>Our latest release ships our <a href="backends/#hopper-fna-fmha">Hopper FNA</a> and

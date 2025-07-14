@@ -606,13 +606,13 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#kv-parallelism-in-fna-fmha" class="md-nav__link">
+  <a href="#kv-parallelism-in-cutlass-fna-fmha" class="md-nav__link">
     <span class="md-ellipsis">
-      KV parallelism in FNA / FMHA
+      KV parallelism in CUTLASS FNA / FMHA
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="KV parallelism in FNA / FMHA">
+    <nav class="md-nav" aria-label="KV parallelism in CUTLASS FNA / FMHA">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -824,15 +824,23 @@
 <h1 id="global-context">Global context</h1>
 <p>Certain features in NATTEN are guarded by a global context. Those features are:</p>
 <ul>
-<li><strong>KV parallelism in FNA backward</strong>: necessary for speeding up training, but can introduce
-    non-deterministic behavior, and increased memory footprint. This is standard in almost all
-    fused attention implementations. <a href="#kv-parallelism-in-fna-fmha">Read more</a>.</li>
+<li><strong>KV parallelism in CUTLASS FNA/FMHA backward</strong>: necessary for speeding up training, but can
+    introduce non-deterministic behavior, and increased memory footprint. This is standard in
+    almost all fused attention implementations. <a href="#kv-parallelism-in-fna-fmha">Read more</a>.</li>
 <li><strong>Flex Attention + <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code></strong>: Heavily experimental, and may lead to incorrect behavior,
     but users can choose to allow it at their own risk. <a href="#flex-attention-torchcompile">Read more</a>.</li>
 </ul>
-<h2 id="kv-parallelism-in-fna-fmha">KV parallelism in FNA / FMHA</h2>
-<p>FNA (as well as most FMHA) backward pass implementations need to parallelize across the KV sequence,
-but this results in a race condition on the query gradient tiles. 
+<h2 id="kv-parallelism-in-cutlass-fna-fmha">KV parallelism in CUTLASS FNA / FMHA</h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>These controls only affect the <a href="../backends/#cutlass-fna-fmha">CUTLASS FNA / FMHA</a> backend.
+If you're using our <a href="../backends/#hopper-fna-fmha">Hopper</a> or
+<a href="../backends/#blackwell-fna-fmha">Blackwell FNA / FMHA</a>, or <a href="../backends/#flex-fna-fmha">Flex</a>,
+they will use KV parallelism automatically. If PyTorch's deterministic mode is enabled, those
+backends won't be selected, and if forced, NATTEN will raise an error.</p>
+</div>
+<p>CUTLASS FNA/FMHA (as well as most FMHA kernels) backward pass implementations need to parallelize
+across the KV sequence, but this results in a race condition on the query gradient tiles. 
 This is avoided with a mutex lock, which results in non-deterministic order of write, and therefore
 makes the computation non-deterministic.
 In addition, some additional scratch space may be required, which is a function of the parallelism
