@@ -1069,7 +1069,7 @@ case, and search for the best combination.</p>
             <td>
               <div class="doc-md-description">
                 <p>1-D Tile shape for the query token layout in the
-backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
+backward pass kernel. This is ignored by <code class="language-python highlight"><span class="s2">&quot;flex-fna&quot;</span></code>.
 You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
 search for the best combination.</p>
               </div>
@@ -1083,7 +1083,7 @@ search for the best combination.</p>
             <td>
               <div class="doc-md-description">
                 <p>1-D Tile shape for the key/value token layout in the
-backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
+backward pass kernel. This is ignored by <code class="language-python highlight"><span class="s2">&quot;flex-fna&quot;</span></code>.
 You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
 search for the best combination.</p>
               </div>
@@ -1535,7 +1535,7 @@ use case, and search for the best combination.</p>
             <td>
               <div class="doc-md-description">
                 <p>2-D Tile shape for the query token layout in the
-backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
+backward pass kernel. This is ignored by <code class="language-python highlight"><span class="s2">&quot;flex-fna&quot;</span></code>.
 You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
 search for the best combination.</p>
               </div>
@@ -1549,7 +1549,7 @@ search for the best combination.</p>
             <td>
               <div class="doc-md-description">
                 <p>2-D Tile shape for the key/value token layout in
-the backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
+the backward pass kernel. This is ignored by <code class="language-python highlight"><span class="s2">&quot;flex-fna&quot;</span></code>.
 You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
 search for the best combination.</p>
               </div>
@@ -2001,7 +2001,7 @@ use case, and search for the best combination.</p>
             <td>
               <div class="doc-md-description">
                 <p>3-D Tile shape for the query token layout in
-the backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code> backend.
+the backward pass kernel. This is ignored by <code class="language-python highlight"><span class="s2">&quot;flex-fna&quot;</span></code>.
 You can use <a href="../profiler/">profiler</a> to find valid choices for your use case, and
 search for the best combination.</p>
               </div>
@@ -2015,8 +2015,8 @@ search for the best combination.</p>
             <td>
               <div class="doc-md-description">
                 <p>3-D Tile shape for the key/value token
-layout in the backward pass kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fna&quot;</span></code>
-backend. You can use <a href="../profiler/">profiler</a> to find valid choices for your use case,
+layout in the backward pass kernel. This is ignored by <code class="language-python highlight"><span class="s2">&quot;flex-fna&quot;</span></code>.
+You can use <a href="../profiler/">profiler</a> to find valid choices for your use case,
 and search for the best combination.</p>
               </div>
             </td>
@@ -2368,8 +2368,7 @@ You can use <a href="../profiler/">profiler</a> to find valid choices for your u
             <td>
               <div class="doc-md-description">
                 <p>Tile size along query sequence length in the backward pass
-kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code>, <code class="language-python highlight"><span class="s2">&quot;hopper-fmha&quot;</span></code>, and
-<code class="language-python highlight"><span class="s2">&quot;blackwell-fmha&quot;</span></code> backends.
+kernel. This is ignored by <code class="language-python highlight"><span class="s2">&quot;flex-fmha&quot;</span></code>.
 You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
               </div>
             </td>
@@ -2382,8 +2381,7 @@ You can use <a href="../profiler/">profiler</a> to find valid choices for your u
             <td>
               <div class="doc-md-description">
                 <p>Tile size along key/value sequence length in the backward pass
-kernel. This is only respected by the <code class="language-python highlight"><span class="s2">&quot;cutlass-fmha&quot;</span></code>, <code class="language-python highlight"><span class="s2">&quot;hopper-fmha&quot;</span></code>, and
-<code class="language-python highlight"><span class="s2">&quot;blackwell-fmha&quot;</span></code> backends.
+kernel. This is ignored by <code class="language-python highlight"><span class="s2">&quot;flex-fmha&quot;</span></code>.
 You can use <a href="../profiler/">profiler</a> to find valid choices for your use case.</p>
               </div>
             </td>
