@@ -1600,7 +1600,7 @@ corresponding to query and KV tile sizes, and a kernel schedule enum type.</p>
 <p>Checks first if a CUDA tensor, and on a Hopper GPU (SM90; compute capability 9.0), and if so,
 returns <em>backward pass</em> configurations compatible with the tensor dtype and head dim.</p>
 <p>Each configuration for this operation is an integer tuple:
-<code class="language-python highlight"><span class="p">((</span><span class="n">backward_q_tile_size</span><span class="p">,</span> <span class="n">backward_kv_tile_size</span><span class="p">),</span> <span class="n">kernel_schedule</span><span class="p">)</span></code>. These are arguments to
+<code class="language-python highlight"><span class="p">(</span><span class="n">backward_q_tile_size</span><span class="p">,</span> <span class="n">backward_kv_tile_size</span><span class="p">)</span></code>. These are arguments to
 <a class="autorefs autorefs-internal" title="            natten.attention" href="../operations/#natten.attention">natten.attention</a>.</p>
 <p>Note that unlike forward pass, kernel schedule is not part of the configuration. All backward
 pass kernels are persistent warp-specialized.
