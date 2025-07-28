@@ -746,12 +746,13 @@
 
 <p><a href="https://natten.org/install/"><img src="assets/external/img.shields.io/pypi/v/natten.svg"></a></p>
 <p>NATTEN is an open-source project dedicated to providing infrastructure for
+<strong>multi-dimensional</strong> sparse attention methods, specifically
 <a href="https://openaccess.thecvf.com/content/CVPR2023/html/Hassani_Neighborhood_Attention_Transformer_CVPR_2023_paper.html">Neighborhood Attention (NA)</a>,
 a sliding window self-attention mechanism, and its extensions
 (<a href="https://arxiv.org/abs/2209.15001">dilated NA</a>,
 <a href="https://arxiv.org/abs/2403.04690">causal NA</a>,
 <a href="https://arxiv.org/abs/2504.16922">strided NA</a>).
-Specifically, we provide Fused Multi-Headed Attention (FMHA) and
+We provide Fused Multi-Headed Attention (FMHA) and
 <a href="https://arxiv.org/abs/2403.04690">Fused Neighborhood Attention (FNA)</a>
 training and inference kernels, for all NVIDIA architectures since Maxwell (SM50).
 We also ship
@@ -761,7 +762,7 @@ speedups proportional to reduction in FLOPs over cuDNN and Flash Attention 3.</p
 convolution.
 This means for any self attention problem, you will be able to specify a <code class="language-python highlight"><span class="n">kernel_size</span></code>, <code class="language-python highlight"><span class="n">stride</span></code>,
 and <code class="language-python highlight"><span class="n">dilation</span></code>. Because it's attention, you can also toggle causal masking.</p>
-<p>NATTEN is dedicated to <strong>multi-dimensional</strong> layouts of tokens (i.e.
+<p>NATTEN is dedicated to multi-dimensional layouts of tokens (i.e.
 <a class="autorefs autorefs-internal" title="            natten.na2d" href="operations/#natten.na2d">2-D</a> and
 <a class="autorefs autorefs-internal" title="            natten.na3d" href="operations/#natten.na3d">3-D</a> feature maps).
 Users have the freedom to explore the massive parameter space that NATTEN offers, in which the
