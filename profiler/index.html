@@ -764,9 +764,13 @@ required.</p>
 <p>For example, let's say we want to profile a 3D use case, where our token layout (feature map) shape
 is 8 x 16 x 24, and we have head dim 128:</p>
 <div class="language-bash highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">8</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">24</span><span class="w"> </span><span class="se">\ </span><span class="c1">#(1)!</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w"> </span><span class="c1">#(2)!</span>
 </span></code></pre></div>
+<ol>
+<li>Token layout (feature map) shape: <code class="language-python highlight"><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">24</span><span class="p">)</span></code></li>
+<li>Head dim 128</li>
+</ol>
 <p>This will report the default <a class="autorefs autorefs-internal" title="            natten.attention" href="../operations/#natten.attention">self attention</a> time.
 Now let's say we want to profile this with window size 2 x 4 x 3.
 We can use <code class="language-python highlight"><span class="o">-</span><span class="n">w</span></code> to specify <code class="language-python highlight"><span class="n">kernel_size</span></code>:</p>
@@ -906,10 +910,12 @@ number of elements as in <code class="language-bash highlight">--input-size</cod
 </tr>
 <tr>
 <td colspan="1" rowspan="1">
-<p><code class="language-python highlight"><span class="o">--</span><span class="n">dtype</span></code></p>
+<p><code class="language-python highlight"><span class="o">--</span><span class="n">dtype</span></code>
+</p>
 </td>
 <td colspan="1" rowspan="1">
-<p>Element (data) type. Choices: <code class="language-python highlight"><span class="n">fp32</span></code>, <code class="language-python highlight"><span class="n">bf16</span></code>, <code class="language-python highlight"><span class="n">fp16</span></code>.</p>
+<p>Element (data) type. Choices: <code class="language-python highlight"><span class="n">fp32</span></code>, <code class="language-python highlight"><span class="n">bf16</span></code>, <code class="language-python highlight"><span class="n">fp16</span></code>, <code class="language-python highlight"><span class="n">e4m3</span></code>,
+<code class="language-python highlight"><span class="n">e5m2</span></code>.</p>
 </td>
 </tr>
 <tr>
@@ -1102,12 +1108,16 @@ Factors that determine those include, but are not limited to:</p>
 </ol>
 <p>Due to this, we highly recommend first trying to understand what options you have, by using the
 profiler's <em>dry run</em> mode:</p>
-<div class="language-shell highlight"><span class="filename">Dry run for bf16 3D problem (16x16x16 feature map), with head dim 128</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
+<div class="language-shell highlight"><span class="filename">Dry run for bf16 3D problem, with head dim 128</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>python<span class="w"> </span>-m<span class="w"> </span>natten.profiler<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">    </span>--dry-run<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">    </span>--dtype<span class="w"> </span>bf16<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">    </span>-i<span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="m">16</span><span class="w"> </span><span class="se">\ </span><span class="c1">#(1)!</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="w">    </span>-d<span class="w"> </span><span class="m">128</span><span class="w">   </span><span class="c1">#(2)!</span>
 </span></code></pre></div>
+<ol>
+<li>Sample feature map shape <code class="language-python highlight"><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span></code></li>
+<li>128 head dim</li>
+</ol>
 <p>Since a backend was not specified, profiler will first detect all compatible backends with the
 specified options for your default GPU, and print out compatible tile shapes for each available
 backend in a separate table.</p>
