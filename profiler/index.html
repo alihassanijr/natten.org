@@ -840,12 +840,20 @@ with token layout shape (feature map shape) <code class="language-python highlig
 </tr>
 <tr>
 <td colspan="1" rowspan="1">
-<p><code class="language-python highlight"><span class="o">-</span><span class="n">n</span></code>, <code class="language-python highlight"><span class="o">--</span><span class="n">heads</span></code>
+<p><code class="language-python highlight"><span class="o">-</span><span class="n">n</span></code>, <code class="language-python highlight"><span class="o">--</span><span class="n">heads</span></code></p>
+</td>
+<td colspan="1" rowspan="1">
+<p>Number of Q heads. Default: <code class="language-python highlight"><span class="mi">1</span></code>.</p>
+</td>
+</tr>
+<tr>
+<td colspan="1" rowspan="1">
+<p><code class="language-python highlight"><span class="o">--</span><span class="n">heads</span><span class="o">-</span><span class="n">kv</span></code>
 </p>
 </td>
 <td colspan="1" rowspan="1">
-<p>QKV number of heads (GQA/MQA are not supported in NATTEN at this
-time). Default: <code class="language-python highlight"><span class="mi">1</span></code>.</p>
+<p>Number of KV heads (GQA/MQA). Defaults to the value of <code class="language-python highlight"><span class="o">--</span><span class="n">heads</span></code>
+(standard MHA).</p>
 </td>
 </tr>
 <tr>
@@ -2021,7 +2029,7 @@ measurements, and more.</p>
       <div class="md-copyright">
   
     <div class="md-copyright__highlight">
-      Copyright &copy; 2022 - 2025 Ali Hassani
+      Copyright &copy; 2022 - 2026 Ali Hassani
     </div>
   
   
