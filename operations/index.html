@@ -797,12 +797,16 @@ best configuration.</p>
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">run_persistent_kernel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">kernel_schedule</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">torch_compile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">return_lse</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Computes 1-D neighborhood attention.</p>
+<p>GQA/MQA support (<code class="language-python highlight"><span class="n">heads</span> <span class="o">!=</span> <span class="n">heads_kv</span></code>) is available. For now, <code class="language-python highlight"><span class="n">blackwell</span><span class="o">-</span><span class="n">fna</span></code> and
+<code class="language-python highlight"><span class="n">flex</span><span class="o">-</span><span class="n">fna</span></code> support GQA/MQA natively, and <code class="language-python highlight"><span class="n">cutlass</span><span class="o">-</span><span class="n">fna</span></code> and <code class="language-python highlight"><span class="n">hopper</span><span class="o">-</span><span class="n">fna</span></code> support it with
+explicit repeats (increases memory usage and runtime).</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -843,7 +847,7 @@ best configuration.</p>
             <td>
               <div class="doc-md-description">
                 <p>4-D key tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
               </div>
             </td>
             <td>
@@ -860,7 +864,7 @@ best configuration.</p>
             <td>
               <div class="doc-md-description">
                 <p>4-D value tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>)</p>
               </div>
             </td>
             <td>
@@ -975,7 +979,7 @@ which is equivalent to blocked attention (a.k.a.
             <td>
               <div class="doc-md-description">
                 <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D key tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to key tokens from some
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to key tokens from some
 additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
 tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
               </div>
@@ -994,7 +998,7 @@ tokens attend to their neighborhood, as well as some fixed additional set of tok
             <td>
               <div class="doc-md-description">
                 <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D value tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to value tokens from some
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>), corresponding to value tokens from some
 additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
 tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
 <div class="admonition note">
@@ -1191,6 +1195,18 @@ dictionary here.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code>return_lse</code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether or not to return the <code class="language-python highlight"><span class="n">logsumexp</span></code> tensor. <code class="language-python highlight"><span class="n">logsumexp</span></code> can be used
+in the backward pass, and for <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">attention merging</a>.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -1211,7 +1227,18 @@ dictionary here.</p>
             <td>
               <div class="doc-md-description">
                 <p>4-D output tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>).</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td><code>logsumexp</code></td>            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>only returned when <code class="language-python highlight"><span class="n">return_lse</span><span class="o">=</span><span class="kc">True</span></code>. 3-D logsumexp tensor, with the
+heads last layout (<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen</span><span class="p">,</span> <span class="n">heads</span><span class="p">]</span></code>).</p>
               </div>
             </td>
           </tr>
@@ -1253,12 +1280,16 @@ dictionary here.</p>
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">run_persistent_kernel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">kernel_schedule</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">torch_compile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">return_lse</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Computes 2-D neighborhood attention.</p>
+<p>GQA/MQA support (<code class="language-python highlight"><span class="n">heads</span> <span class="o">!=</span> <span class="n">heads_kv</span></code>) is available. For now, <code class="language-python highlight"><span class="n">blackwell</span><span class="o">-</span><span class="n">fna</span></code> and
+<code class="language-python highlight"><span class="n">flex</span><span class="o">-</span><span class="n">fna</span></code> support GQA/MQA natively, and <code class="language-python highlight"><span class="n">cutlass</span><span class="o">-</span><span class="n">fna</span></code> and <code class="language-python highlight"><span class="n">hopper</span><span class="o">-</span><span class="n">fna</span></code> support it with
+explicit repeats (increases memory usage and runtime).</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1300,7 +1331,7 @@ dictionary here.</p>
             <td>
               <div class="doc-md-description">
                 <p>2-D key tensor, with the heads last layout:
-<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>, where token layout shape (feature map shape) is
+<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>, where token layout shape (feature map shape) is
 <code class="language-python highlight"><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span></code>.</p>
               </div>
             </td>
@@ -1318,7 +1349,7 @@ dictionary here.</p>
             <td>
               <div class="doc-md-description">
                 <p>2-D value tensor, with the heads last layout:
-<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>, where token layout shape (feature map shape) is
+<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>, where token layout shape (feature map shape) is
 <code class="language-python highlight"><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">)</span></code>.</p>
               </div>
             </td>
@@ -1441,7 +1472,7 @@ token layout shape (<code class="language-python highlight"><span class="p">(</s
             <td>
               <div class="doc-md-description">
                 <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D key tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to key tokens from some
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to key tokens from some
 additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
 tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
               </div>
@@ -1460,7 +1491,7 @@ tokens attend to their neighborhood, as well as some fixed additional set of tok
             <td>
               <div class="doc-md-description">
                 <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D value tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to value tokens from some
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>), corresponding to value tokens from some
 additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
 tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
 <div class="admonition note">
@@ -1657,6 +1688,18 @@ dictionary here.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code>return_lse</code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether or not to return the <code class="language-python highlight"><span class="n">logsumexp</span></code> tensor. <code class="language-python highlight"><span class="n">logsumexp</span></code> can be used
+in the backward pass, and for <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">attention merging</a>.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -1677,7 +1720,18 @@ dictionary here.</p>
             <td>
               <div class="doc-md-description">
                 <p>5-D output tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>).</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td><code>logsumexp</code></td>            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>only returned when <code class="language-python highlight"><span class="n">return_lse</span><span class="o">=</span><span class="kc">True</span></code>. 4-D logsumexp tensor, with the
+heads last layout (<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">heads</span><span class="p">]</span></code>).</p>
               </div>
             </td>
           </tr>
@@ -1719,12 +1773,16 @@ dictionary here.</p>
 </span><span id="__span-0-20"><a id="__codelineno-0-20" name="__codelineno-0-20" href="#__codelineno-0-20"></a>    <span class="n">run_persistent_kernel</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
 </span><span id="__span-0-21"><a id="__codelineno-0-21" name="__codelineno-0-21" href="#__codelineno-0-21"></a>    <span class="n">kernel_schedule</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span>
 </span><span id="__span-0-22"><a id="__codelineno-0-22" name="__codelineno-0-22" href="#__codelineno-0-22"></a>    <span class="n">torch_compile</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a><span class="p">)</span>
+</span><span id="__span-0-23"><a id="__codelineno-0-23" name="__codelineno-0-23" href="#__codelineno-0-23"></a>    <span class="n">return_lse</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
+</span><span id="__span-0-24"><a id="__codelineno-0-24" name="__codelineno-0-24" href="#__codelineno-0-24"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
 
         <p>Computes 3-D neighborhood attention.</p>
+<p>GQA/MQA support (<code class="language-python highlight"><span class="n">heads</span> <span class="o">!=</span> <span class="n">heads_kv</span></code>) is available. For now, <code class="language-python highlight"><span class="n">blackwell</span><span class="o">-</span><span class="n">fna</span></code> and
+<code class="language-python highlight"><span class="n">flex</span><span class="o">-</span><span class="n">fna</span></code> support GQA/MQA natively, and <code class="language-python highlight"><span class="n">cutlass</span><span class="o">-</span><span class="n">fna</span></code> and <code class="language-python highlight"><span class="n">hopper</span><span class="o">-</span><span class="n">fna</span></code> support it with
+explicit repeats (increases memory usage and runtime).</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -1766,7 +1824,7 @@ dictionary here.</p>
             <td>
               <div class="doc-md-description">
                 <p>3-D key tensor, with the heads last layout:
-<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>, where token layout shape (feature map shape) is
+<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>, where token layout shape (feature map shape) is
 <code class="language-python highlight"><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">)</span></code>.</p>
               </div>
             </td>
@@ -1784,7 +1842,7 @@ dictionary here.</p>
             <td>
               <div class="doc-md-description">
                 <p>3-D value tensor, with the heads last layout:
-<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>, where token layout shape (feature map shape) is
+<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim_V</span><span class="p">]</span></code>, where token layout shape (feature map shape) is
 <code class="language-python highlight"><span class="p">(</span><span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">)</span></code>.</p>
               </div>
             </td>
@@ -1907,7 +1965,7 @@ token layout shape (<code class="language-python highlight"><span class="p">(</s
             <td>
               <div class="doc-md-description">
                 <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D key tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to key tokens from some
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>), corresponding to key tokens from some
 additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
 tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
               </div>
@@ -1926,7 +1984,7 @@ tokens attend to their neighborhood, as well as some fixed additional set of tok
             <td>
               <div class="doc-md-description">
                 <p><code class="language-python highlight"><span class="kc">None</span></code> or 4-D value tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>), corresponding to value tokens from some
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>), corresponding to value tokens from some
 additional context. Used when performing neighborhood cross-attention, where <code class="language-python highlight"><span class="n">query</span></code>
 tokens attend to their neighborhood, as well as some fixed additional set of tokens.</p>
 <div class="admonition note">
@@ -2123,6 +2181,18 @@ dictionary here.</p>
               </div>
             </td>
           </tr>
+          <tr class="doc-section-item">
+            <td><code>return_lse</code></td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>Whether or not to return the <code class="language-python highlight"><span class="n">logsumexp</span></code> tensor. <code class="language-python highlight"><span class="n">logsumexp</span></code> can be used
+in the backward pass, and for <a class="autorefs autorefs-internal" title="            natten.merge_attentions" href="#natten.merge_attentions">attention merging</a>.</p>
+              </div>
+            </td>
+          </tr>
       </tbody>
     </table>
 
@@ -2143,7 +2213,18 @@ dictionary here.</p>
             <td>
               <div class="doc-md-description">
                 <p>6-D output tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>).</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>).</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td><code>logsumexp</code></td>            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>only returned when <code class="language-python highlight"><span class="n">return_lse</span><span class="o">=</span><span class="kc">True</span></code>. 5-D logsumexp tensor, with the
+heads last layout (<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">X</span><span class="p">,</span> <span class="n">Y</span><span class="p">,</span> <span class="n">Z</span><span class="p">,</span> <span class="n">heads</span><span class="p">]</span></code>).</p>
               </div>
             </td>
           </tr>
@@ -2244,6 +2325,8 @@ dimension. Sequence lengths for different batches can be provided in two ways:
     1. <code class="language-python highlight"><span class="n">seqlens_Q</span></code> and <code class="language-python highlight"><span class="n">seqlens_KV</span></code> (less efficient): only provide the sequence lengths as
         integer tensors (must be on the same device as QKV), and NATTEN will compute cumulative
         and maximum sequence lengths on each call.
+        This is <strong>incompatible</strong> with full-graph <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code> since it requires a
+        synchronization.
     2. <code class="language-python highlight"><span class="n">cumulative_seqlen_</span><span class="p">{</span><span class="n">Q</span><span class="p">,</span><span class="n">KV</span><span class="p">}</span></code> and <code class="language-python highlight"><span class="n">max_seqlen_</span><span class="p">{</span><span class="n">Q</span><span class="p">,</span><span class="n">KV</span><span class="p">}</span></code> (more efficient):
         compute cumulative and maximum sequence lengths. <code class="language-python highlight"><span class="n">cumulative_seqlen_</span><span class="p">{</span><span class="n">Q</span><span class="p">,</span><span class="n">KV</span><span class="p">}</span></code> are integer
         tensors on the same device as QKV containing the cumulative sum of <code class="language-python highlight"><span class="n">seqlens_</span><span class="p">{</span><span class="n">Q</span><span class="p">,</span><span class="n">KV</span><span class="p">}</span></code>,
@@ -2259,7 +2342,12 @@ dimension. Sequence lengths for different batches can be provided in two ways:
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">max_seqlen_Q</span><span class="p">,</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>    <span class="n">max_seqlen_KV</span><span class="p">,</span>
 </span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7" href="#__codelineno-0-7"></a><span class="p">)</span> <span class="o">=</span> <span class="n">generate_varlen_parameters</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span><span class="p">,</span> <span class="n">seqlens_Q</span><span class="p">,</span> <span class="n">seqlens_KV</span><span class="p">)</span>
-</span></code></pre></div></p>
+</span></code></pre></div>
+        As long as <code class="language-python highlight"><span class="n">generate_varlen_parameters</span></code> is called ahead of torch.compiling the model, it
+        is supported without any graph breaks.</p>
+<p>GQA/MQA support (<code class="language-python highlight"><span class="n">heads</span> <span class="o">!=</span> <span class="n">heads_kv</span></code>) is available. For now, <code class="language-python highlight"><span class="n">blackwell</span><span class="o">-</span><span class="n">fmha</span></code> and
+<code class="language-python highlight"><span class="n">flex</span><span class="o">-</span><span class="n">fmha</span></code> support GQA/MQA natively, and <code class="language-python highlight"><span class="n">cutlass</span><span class="o">-</span><span class="n">fmha</span></code> and <code class="language-python highlight"><span class="n">hopper</span><span class="o">-</span><span class="n">fmha</span></code> support it with
+explicit repeats (increases memory usage and runtime).</p>
 
 
 <p><span class="doc-section-title">Parameters:</span></p>
@@ -2300,7 +2388,7 @@ dimension. Sequence lengths for different batches can be provided in two ways:
             <td>
               <div class="doc-md-description">
                 <p>4-D key tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim</span><span class="p">]</span></code>)</p>
               </div>
             </td>
             <td>
@@ -2317,7 +2405,7 @@ dimension. Sequence lengths for different batches can be provided in two ways:
             <td>
               <div class="doc-md-description">
                 <p>4-D value tensor, with the heads last layout
-(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>)</p>
+(<code class="language-python highlight"><span class="p">[</span><span class="n">batch</span><span class="p">,</span> <span class="n">seqlen_kv</span><span class="p">,</span> <span class="n">heads_kv</span><span class="p">,</span> <span class="n">head_dim_v</span><span class="p">]</span></code>)</p>
               </div>
             </td>
             <td>
@@ -2672,7 +2760,12 @@ heads last layout (<code class="language-python highlight"><span class="p">[</sp
 
 
 </h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">merge_attentions</span><span class="p">(</span><span class="n">outputs</span><span class="p">,</span> <span class="n">lse_tensors</span><span class="p">,</span> <span class="n">torch_compile</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">merge_attentions</span><span class="p">(</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>    <span class="n">outputs</span><span class="p">,</span>
+</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>    <span class="n">lse_tensors</span><span class="p">,</span>
+</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>    <span class="n">torch_compile</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>    <span class="n">use_autograd_fix</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2741,7 +2834,30 @@ can be disabled by passing <code class="language-python highlight"><span class="
             <td>
               <div class="doc-md-description">
                 <p>Attempt to use <code class="language-python highlight"><span class="n">torch</span><span class="o">.</span><span class="n">compile</span></code> to fuse the underlying elementwise
-operations.</p>
+operations. Default: True.</p>
+              </div>
+            </td>
+            <td>
+                  <code>True</code>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+            <td>
+                <code>use_autograd_fix</code>
+            </td>
+            <td>
+                  <code><span title="bool">bool</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>fix backpropagation by using a custom autograd function. Only
+compatible with fused attention operations (Flash/FMHA/FNA), only as long as the inputs
+of this function are (views) of outputs from said attention operation.
+NATTEN's tests (tests/test_attn_merge.py) only verify correctness for when using
+attention operations from NATTEN. Integration for non-NATTEN ops must be verified by the
+end user.
+This must be disabled when using unfused Attention, which includes Flex without
+torch.compile. Default: True.</p>
               </div>
             </td>
             <td>
@@ -2768,6 +2884,16 @@ operations.</p>
             <td>
               <div class="doc-md-description">
                 <p>merged attention output.</p>
+              </div>
+            </td>
+          </tr>
+          <tr class="doc-section-item">
+<td><code>logsumexp</code></td>            <td>
+                  <code><span title="torch.Tensor">Tensor</span></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>updated logsumexp.</p>
               </div>
             </td>
           </tr>
